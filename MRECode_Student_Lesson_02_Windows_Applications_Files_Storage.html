@@ -773,7 +773,8 @@
             }
         }
     </style>
-<script>document.documentElement.classList.add("access-checking");</script><style>html.access-checking body{visibility:hidden}</style><script src="access-control.js" defer></script><style id="course-content-style">
+<script>document.documentElement.classList.add("access-checking");</script><style>html.access-checking body{visibility:hidden}</style><script src="access-control.js" defer></script><style id="student-path-style">.student-path h2{margin:0 0 10px;font-size:1.15rem}.student-path ol{display:flex;flex-wrap:wrap;gap:8px 24px;margin:0;padding-inline-start:24px}.student-path li{padding:4px}.student-path a{color:#2855d9;font-weight:700}#student-practice,#student-summary,#student-quiz{scroll-margin-top:80px}.two{grid-template-columns:1fr!important}</style>
+<style id="course-content-style">
 .syllabus-coverage{scroll-margin-top:80px;overflow-wrap:anywhere}
 .syllabus-coverage h2{line-height:1.5;margin:0 0 20px}
 .syllabus-coverage h3{margin:30px 0 12px;padding-top:14px;border-top:1px solid #e1e6ef;color:#203b8e;line-height:1.6}
@@ -803,6 +804,11 @@
 .teacher-toc a{display:inline-block;padding:8px 12px;background:#edf2ff;border-radius:8px}
 @media(max-width:760px){.syllabus-coverage h3{font-size:20px}.syllabus-coverage .complete-practice{padding:12px}.course-reader-note{font-size:14px}}
 @media print{.syllabus-coverage,.teacher-action{break-inside:auto!important;box-shadow:none!important}.syllabus-coverage h2,.syllabus-coverage h3{break-after:avoid}.syllabus-coverage table{min-width:0;font-size:10pt}.course-table{overflow:visible}.course-figure{break-inside:avoid}.course-figure img{min-width:0;max-height:280px}.syllabus-coverage code{white-space:normal}.teacher-toc{display:none}}
+
+.lesson-toc{background:#f4f7ff;border:1px solid #dfe5ef;border-radius:12px;padding:14px 18px;margin:20px 0}.syllabus-coverage .lesson-toc h3{border:0;padding:0;margin:0 0 8px}.lesson-toc ol{columns:2;column-gap:28px;margin:0}.lesson-toc li{break-inside:avoid}.lesson-toc a,.image-reference a{color:#2855d9}.syllabus-coverage h3[id]{scroll-margin-top:85px}.image-reference{background:#f4f7ff;padding:12px 16px;border-radius:8px}@media(max-width:760px){.lesson-toc ol{columns:1}}@media print{.lesson-toc{display:none}}
+
+/* Clear separation between concepts, worked steps and practice. */
+.syllabus-coverage h3[id^="lesson-"]{background:#f0f4ff;border:1px solid #dce5f6;border-right:5px solid #315bc0;border-radius:10px;padding:12px 16px;margin:36px 0 12px}.syllabus-coverage .topic-goal{color:#344568;background:#f8faff;border-radius:8px;padding:10px 14px;margin:10px 0 18px}.syllabus-coverage .steps-label{font-weight:700;color:#176448;margin:20px 0 4px}.syllabus-coverage .topic-steps{background:#f5faf7;border:1px solid #dbeee3;border-radius:10px;padding:12px 40px 12px 18px;margin:6px 0 20px}.syllabus-coverage .topic-steps li{padding:4px 0}.syllabus-coverage .complete-practice h3{background:transparent;border:0;padding:0}.syllabus-coverage p{margin-block:10px 14px}
 </style>
 </head>
 
@@ -825,6 +831,7 @@
         </section>
         <div class="notice"><b>طريقة المذاكرة:</b> لا تفتح الإجابات مباشرة. حاول تجاوب/تنفذ أولًا، ثم استخدم زر
             <b>الإجابة النموذجية</b> للمراجعة.</div>
+        <nav class="student-path card" aria-label="خطوات مذاكرة الدرس"><h2>امشِ في الدرس بالترتيب</h2><ol><li><a href="#learn-02">افهم الشرح ونفّذ أمثلته</a></li><li><a href="#student-practice">طبّق داخل الحصة وحل الواجب</a></li><li><a href="#student-summary">راجع الملخص والمصطلحات</a></li><li><a href="#student-quiz">اختبر نفسك ثم راجع الإجابات</a></li></ol></nav>
         <section class="card leadq">
             <div class="section-title"><span class="n">؟</span>
                 <div><small>قبل بداية الدرس</small>
@@ -856,25 +863,61 @@
 <section class="card lesson-body syllabus-coverage" id="learn-02">
 <h2>Windows والتطبيقات والملفات: شرح وتنفيذ كامل</h2>
 <p>المتطلب السابق: تعرف تشغيل الجهاز واستخدام الفأرة من الدرس 1. كل تدريب الحذف والنقل هنا داخل مجلد <code>L02</code> تجريبي. نستخدم Windows 11؛ بعض قوائم Windows 10 تحمل الاسم نفسه في مكان مختلف.</p>
-<h3>1. واجهة Windows وإدارة التطبيقات</h3>
-<p>سطح المكتب مساحة تظهر عليها أيقونات، وشريط المهام يعرض التطبيقات المفتوحة والمثبتة. Start يفتح قائمة التطبيقات والبحث، وSettings يغير إعدادات الجهاز. الاختصار Shortcut يشير إلى برنامج أو ملف؛ حذف الاختصار لا يحذف البرنامج نفسه. <kbd>Alt+Tab</kbd> يبدل بين التطبيقات المفتوحة و<kbd>Win+E</kbd> يفتح File Explorer.</p>
-<ol><li>افتح Notepad من Start واكتب سطرًا. صغّر النافذة بزر −، ثم أعدها من شريط المهام؛ النص لم يُحذف.</li><li>اسحب حافة النافذة لتغيير حجمها، ثم <kbd>Win+Left</kbd> لوضعها في نصف الشاشة واختر Explorer في النصف الآخر.</li><li>إذا توقف تطبيق عن الاستجابة، انتظر قليلًا ثم افتح <kbd>Ctrl+Shift+Esc</kbd> لعرض Task Manager. حدد التطبيق المتوقف فقط ثم End task كحل أخير؛ التغييرات غير المحفوظة قد تضيع.</li></ol>
-<p>للتثبيت، استخدم Microsoft Store أو موقع الناشر الرسمي، واقرأ الاسم والصلاحيات ولا توافق على برامج إضافية غير لازمة. للإزالة اذهب إلى <b>Settings → Apps → Installed apps</b> ثم قائمة التطبيق → Uninstall. مسح أيقونة سطح المكتب لا يزيل البرنامج. تحديث التطبيق يصلح أخطاء وقد يغير الواجهة؛ التراخيص تمنح حق الاستخدام وفق شروطها، وليست كل نسخة مجانية مباحة إعادة توزيعها.</p>
-<h3>2. تغيير الخلفية والمظهر والصوت</h3>
-<ol><li>انقر يمينًا في مكان فارغ بسطح المكتب واختر <b>Personalize → Background</b>. Picture صورة واحدة؛ Solid color لون؛ Slideshow مجموعة صور تتغير.</li><li>اختر Picture ثم Browse photos وحدد صورة من جهازك. من Choose a fit جرّب Fill وFit: الأول يملأ الشاشة وقد يقص الأطراف، والثاني يُظهر الصورة كاملة وقد يترك مساحة فارغة.</li><li>اختر Solid color ثم لونًا واضحًا. هذا يغير خلفية العرض فقط ولا ينقل ملفاتك ولا يحذفها. أعد اختيارك الأصلي بعد التجربة.</li><li>من <b>Settings → System → Display</b> غيّر Scale لتكبير عناصر الواجهة، واترك Display resolution على Recommended ما لم توجد حاجة محددة. Theme يغير عدة عناصر مظهر معًا، وBackground يغير الخلفية.</li><li>من Sound اختر جهاز Output الصحيح واضبط مستوى الصوت. من <b>Time &amp; language</b> راجع اللغة ولوحة المفاتيح والتوقيت؛ <kbd>Win+Space</kbd> يبدل تخطيط الكتابة المثبت.</li></ol>
-<h3>3. الملف والمجلد والمسار والامتداد</h3>
-<p>الملف وحدة محتوى مثل نص أو صورة، والمجلد وعاء لتنظيم ملفات ومجلدات. المسار عنوان المكان مثل <code>Documents\MRECode_Practice\L02\Notes.txt</code>. الاسم يعرّف المستند، والامتداد بعد آخر نقطة يساعد النظام على معرفة نوعه: TXT نص، DOCX مستند Word، XLSX جدول، PPTX عرض، PDF نسخة عرض، PNG/JPG صورة، ZIP حزمة مضغوطة. تغيير <code>.txt</code> إلى <code>.pdf</code> لا يحول نوع المحتوى؛ التحويل يتم من Save As أو Export في التطبيق.</p>
+<nav class="lesson-toc" aria-label="محتويات الدرس"><h3>محتويات الدرس</h3><ol><li><a href="#lesson-02-topic-1">1. واجهة Windows وإدارة التطبيقات</a></li><li><a href="#lesson-02-topic-2">2. تغيير الخلفية والمظهر والصوت</a></li><li><a href="#lesson-02-topic-3">3. الملف والمجلد والمسار والامتداد</a></li><li><a href="#lesson-02-topic-4">4. التحديد والبحث والفرز والخصائص</a></li><li><a href="#lesson-02-topic-5">5. النسخ والنقل والاستعادة والضغط</a></li><li><a href="#lesson-02-shortcuts">اختصارات مهمة في هذا الدرس</a></li><li><a href="#lesson-02-topic-6">مشروع محلول: نظم ملفات دورة</a></li><li><a href="#lesson-02-topic-7">أخطاء شائعة</a></li></ol></nav>
+<h3 id="lesson-02-topic-1">1. واجهة Windows وإدارة التطبيقات</h3>
+<p class="topic-goal"><b>في هذا الجزء:</b> تعرف أجزاء واجهة Windows أولًا، ثم تدرب على إدارة النوافذ والتطبيقات.</p>
+<p>سطح المكتب مساحة تظهر عليها أيقونات، وشريط المهام يعرض التطبيقات المفتوحة والمثبتة. Start يفتح قائمة التطبيقات والبحث، وSettings يغير إعدادات الجهاز.</p>
+<p>الاختصار Shortcut يشير إلى برنامج أو ملف؛ حذف الاختصار لا يحذف البرنامج نفسه. <kbd>Alt+Tab</kbd> يبدل بين التطبيقات المفتوحة و<kbd>Win+E</kbd> يفتح File Explorer.</p>
+<p class="steps-label">خطوات وأمثلة عملية</p>
+<ol class="topic-steps"><li>افتح Notepad من Start واكتب سطرًا. صغّر النافذة بزر −، ثم أعدها من شريط المهام؛ النص لم يُحذف.</li><li>اسحب حافة النافذة لتغيير حجمها، ثم <kbd>Win+Left</kbd> لوضعها في نصف الشاشة واختر Explorer في النصف الآخر.</li><li>إذا توقف تطبيق عن الاستجابة، انتظر قليلًا ثم افتح <kbd>Ctrl+Shift+Esc</kbd> لعرض Task Manager. حدد التطبيق المتوقف فقط ثم End task كحل أخير؛ التغييرات غير المحفوظة قد تضيع.</li></ol>
+<p>للتثبيت، استخدم Microsoft Store أو موقع الناشر الرسمي، واقرأ الاسم والصلاحيات ولا توافق على برامج إضافية غير لازمة.</p>
+<p>للإزالة اذهب إلى <b>Settings → Apps → Installed apps</b> ثم قائمة التطبيق → Uninstall.</p>
+<p>مسح أيقونة سطح المكتب لا يزيل البرنامج.</p>
+<p>تحديث التطبيق يصلح أخطاء وقد يغير الواجهة؛ التراخيص تمنح حق الاستخدام وفق شروطها، وليست كل نسخة مجانية مباحة إعادة توزيعها.</p>
+<h3 id="lesson-02-topic-2">2. تغيير الخلفية والمظهر والصوت</h3>
+<p class="topic-goal"><b>في هذا الجزء:</b> غيّر إعدادًا واحدًا في كل مرة ولاحظ أثره: الخلفية، ثم العرض، ثم الصوت واللغة.</p>
+<p class="steps-label">خطوات وأمثلة عملية</p>
+<ol class="topic-steps"><li>انقر يمينًا في مكان فارغ بسطح المكتب واختر <b>Personalize → Background</b>. Picture صورة واحدة؛ Solid color لون؛ Slideshow مجموعة صور تتغير.</li><li>اختر Picture ثم Browse photos وحدد صورة من جهازك. من Choose a fit جرّب Fill وFit: الأول يملأ الشاشة وقد يقص الأطراف، والثاني يُظهر الصورة كاملة وقد يترك مساحة فارغة.</li><li>اختر Solid color ثم لونًا واضحًا. هذا يغير خلفية العرض فقط ولا ينقل ملفاتك ولا يحذفها. أعد اختيارك الأصلي بعد التجربة.</li><li>من <b>Settings → System → Display</b> غيّر Scale لتكبير عناصر الواجهة، واترك Display resolution على Recommended ما لم توجد حاجة محددة. Theme يغير عدة عناصر مظهر معًا، وBackground يغير الخلفية.</li><li>من Sound اختر جهاز Output الصحيح واضبط مستوى الصوت. من <b>Time &amp; language</b> راجع اللغة ولوحة المفاتيح والتوقيت؛ <kbd>Win+Space</kbd> يبدل تخطيط الكتابة المثبت.</li></ol>
+<h3 id="lesson-02-topic-3">3. الملف والمجلد والمسار والامتداد</h3>
+<p class="topic-goal"><b>في هذا الجزء:</b> افهم الفرق بين الملف والمجلد ومسار الوصول وامتداد الملف قبل تنظيم الملفات.</p>
+<p>الملف وحدة محتوى مثل نص أو صورة، والمجلد وعاء لتنظيم ملفات ومجلدات.</p>
+<p>المسار عنوان المكان مثل <code>Documents\MRECode_Practice\L02\Notes.txt</code>.</p>
+<p>الاسم يعرّف المستند، والامتداد بعد آخر نقطة يساعد النظام على معرفة نوعه: TXT نص، DOCX مستند Word، XLSX جدول، PPTX عرض، PDF نسخة عرض، PNG/JPG صورة، ZIP حزمة مضغوطة.</p>
+<p>تغيير <code>.txt</code> إلى <code>.pdf</code> لا يحول نوع المحتوى؛ التحويل يتم من Save As أو Export في التطبيق.</p>
 <figure class="course-figure"><img src="../assets/course/02.svg" alt="مجلد التدريب يحتوي المستندات والصور ومجلد نسخة احتياطية منفصل على وحدة أخرى"><figcaption>رسم تعليمي: مكان الملف واسم الملف شيئان مختلفان.</figcaption></figure>
-<ol><li>افتح Explorer ثم Documents. اضغط <kbd>Ctrl+Shift+N</kbd> لإنشاء مجلد وسمّه MRECode_Practice، وافتحه وأنشئ L02.</li><li>أنشئ داخله Documents وImages. لتعديل اسم حدد العنصر ثم <kbd>F2</kbd>؛ اكتب الاسم الجديد واضغط Enter.</li><li>من <b>View → Show → File name extensions</b> أظهر الامتدادات. في Windows 10 قد تجد خانتها مباشرة في View.</li><li>استخدم شريط العنوان لقراءة المسار. Back يرجع للموقع السابق، وUp يصعد للمجلد الأب؛ ليستا دائمًا النتيجة نفسها.</li></ol>
-<h3>4. التحديد والبحث والفرز والخصائص</h3>
+<p class="image-reference">صورة خارجية مرتبطة بالدرس: <a href="https://www.oreilly.com/api/v2/epubs/9780137841752/files/graphics/f0306-01.jpg">مستكشف الملفات في Windows 11</a> (تحتاج اتصالًا بالإنترنت؛ قد تختلف الواجهة حسب الإصدار).</p>
+<p class="steps-label">خطوات وأمثلة عملية</p>
+<ol class="topic-steps"><li>افتح Explorer ثم Documents. اضغط <kbd>Ctrl+Shift+N</kbd> لإنشاء مجلد وسمّه MRECode_Practice، وافتحه وأنشئ L02.</li><li>أنشئ داخله Documents وImages. لتعديل اسم حدد العنصر ثم <kbd>F2</kbd>؛ اكتب الاسم الجديد واضغط Enter.</li><li>من <b>View → Show → File name extensions</b> أظهر الامتدادات. في Windows 10 قد تجد خانتها مباشرة في View.</li><li>استخدم شريط العنوان لقراءة المسار. Back يرجع للموقع السابق، وUp يصعد للمجلد الأب؛ ليستا دائمًا النتيجة نفسها.</li></ol>
+<h3 id="lesson-02-topic-4">4. التحديد والبحث والفرز والخصائص</h3>
+<p class="topic-goal"><b>في هذا الجزء:</b> حدد العناصر ثم تعلم البحث والفرز وفحص الخصائص، وبعدها قارن وحدات ووسائط التخزين.</p>
 <p>حدد ملفًا بنقرة؛ حدد ملفات متفرقة مع Ctrl، أو مدى متصل بالنقر على الأول ثم Shift مع الأخير. <kbd>Ctrl+A</kbd> يحدد الجميع داخل المكان الحالي. انتبه للتحديد قبل أي أمر.</p>
-<ol><li>بدّل View إلى Details لرؤية Name وDate modified وType وSize. انقر رأس عمود الاسم أو التاريخ للفرز وصعّد/اعكس الترتيب بالنقر مرة أخرى.</li><li>ابحث داخل L02 عن <code>*.txt</code> لملفات النص أو جزء من الاسم مثل Notes. البحث يبدأ من المكان المفتوح؛ عدم العثور على ملف قد يعني أنك تبحث في مجلد آخر.</li><li>انقر يمينًا على ملف ثم Properties لقراءة النوع والموقع والحجم وتاريخ التعديل. لا تعتمد على الأيقونة وحدها.</li></ol>
-<p>Bit أصغر وحدة ثنائية، وByte يساوي 8 bits. KB وMB وGB وTB أحجام متزايدة. قد يستخدم النظام والقيمة المطبوعة على القرص حسابات عشرية/ثنائية مختلفة، كما تستهلك التهيئة مساحة؛ لذلك لا تتوقع تطابق الأرقام حرفيًا. التخزين قد يكون داخليًا أو خارجيًا أو سحابيًا أو شبكيًا. ملفات السحابة قد تكون متاحة Online-only؛ استخدم خيار إبقائها على الجهاز إن احتجتها بلا إنترنت.</p>
-<h3>5. النسخ والنقل والاستعادة والضغط</h3>
-<ol><li>حدد ملفًا ثم <kbd>Ctrl+C</kbd>، افتح الوجهة واضغط <kbd>Ctrl+V</kbd>: أصبح لديك أصل ونسخة. استخدم <kbd>Ctrl+X</kbd> ثم Paste للنقل، وافحص الوجهة قبل متابعة العمل.</li><li>لو ظهر ملف بالاسم نفسه، قارن التاريخ والمحتوى قبل Replace. يمكنك إعادة تسمية النسخة لتجنب فقد نسخة مختلفة.</li><li>احذف نسخة تدريبية بـDelete. افتح Recycle Bin، حددها واختر Restore؛ ترجع لمكانها الأصلي. لا تستخدم Shift+Delete في التدريب. الحذف من شبكة أو USB أو بعض التطبيقات قد لا يمر بسلة Windows.</li><li>لضغط المجلد: يمين → Compress to ZIP file، أو Send to → Compressed folder. لفكه: يمين على ZIP → Extract All → اختر الوجهة → Extract. افتح الملف من المجلد المفكوك للتحرير.</li></ol>
-<p>ZIP يجمع الملفات وقد يقلل حجمها؛ الصور والفيديو المضغوطان قد لا يصغران كثيرًا. الضغط ليس تشفيرًا تلقائيًا ولا نسخة احتياطية كافية. Backup نسخة على مكان منفصل يمكنك الاسترجاع منه، أما Sync فقد ينقل حذفك إلى الأجهزة الأخرى. جرّب استعادة ملف غير حساس لتتأكد من عمل النسخة الاحتياطية.</p>
-<section class="complete-practice"><h3>مشروع محلول: نظم ملفات دورة</h3><ol><li>في Notepad اكتب «ملاحظات الدرس الثاني» واحفظ <code>Notes.txt</code> داخل L02/Documents.</li><li>أنشئ نسخة باسم <code>Notes_v2.txt</code> وأضف سطرًا لها. انسخ الأصل إلى مجلد Backup تجريبي، مع فهم أن النسخة الحقيقية يجب أن تكون على وحدة أو خدمة منفصلة.</li><li>احفظ Screenshot لجزء غير حساس عبر Win+Shift+S ثم إشعار أداة القص → Save داخل Images باسم <code>Folder_View.png</code>.</li><li>انقل Notes_v2 إلى مجلد Documents إن كان خارجه. احذف نسخة زائدة ثم استعدها؛ افحص المسار بعد الاستعادة.</li><li>اعرض Details، ابحث عن <code>*.txt</code>، ودوّن حجم الملف ونوعه. اضغط L02 إلى ZIP ثم Extract All لمجلد Test_Restore.</li><li>افتح النص والصورة من Test_Restore وتحقق أنهما يعملان. سلّم ZIP بعد إزالة الملفات التجريبية غير المطلوبة من نسخة التسليم فقط.</li></ol><p><b>النتيجة:</b> مجلدات واضحة وملفات لا تتوه، وZIP يمكن فكه، وصورة تثبت التنظيم دون كشف بيانات شخصية.</p></section>
-<h3>أخطاء شائعة</h3><p>لا تجد ملفًا؟ راجع Downloads وRecent ثم البحث والمسار. لا تستطيع تغيير الاسم؟ أغلقه في التطبيق وتحقق من الصلاحية. ظهر امتدادان مثل Notes.txt.txt؟ أظهر الامتدادات وأعد تسمية الجزء الصحيح. اختفت نافذة؟ افحص شريط المهام قبل إعادة فتح البرنامج. عُطّل تغيير الخلفية؟ قد يكون الجهاز مُدارًا بسياسة مؤسسة؛ لا تحاول تجاوزها.</p>
+<p class="steps-label">خطوات وأمثلة عملية</p>
+<ol class="topic-steps"><li>بدّل View إلى Details لرؤية Name وDate modified وType وSize. انقر رأس عمود الاسم أو التاريخ للفرز وصعّد/اعكس الترتيب بالنقر مرة أخرى.</li><li>ابحث داخل L02 عن <code>*.txt</code> لملفات النص أو جزء من الاسم مثل Notes. البحث يبدأ من المكان المفتوح؛ عدم العثور على ملف قد يعني أنك تبحث في مجلد آخر.</li><li>انقر يمينًا على ملف ثم Properties لقراءة النوع والموقع والحجم وتاريخ التعديل. لا تعتمد على الأيقونة وحدها.</li></ol>
+<p>Bit أصغر وحدة ثنائية، وByte يساوي 8 bits. KB وMB وGB وTB أحجام متزايدة.</p>
+<p>قد يستخدم النظام والقيمة المطبوعة على القرص حسابات عشرية/ثنائية مختلفة، كما تستهلك التهيئة مساحة؛ لذلك لا تتوقع تطابق الأرقام حرفيًا.</p>
+<p>التخزين قد يكون داخليًا أو خارجيًا أو سحابيًا أو شبكيًا.</p>
+<p>ملفات السحابة قد تكون متاحة Online-only؛ استخدم خيار إبقائها على الجهاز إن احتجتها بلا إنترنت.</p>
+<h3 id="lesson-02-topic-5">5. النسخ والنقل والاستعادة والضغط</h3>
+<p class="topic-goal"><b>في هذا الجزء:</b> نفذ النسخ والنقل والحذف والاستعادة والضغط على ملفات تجريبية، ثم افهم النسخ الاحتياطي.</p>
+<p class="steps-label">خطوات وأمثلة عملية</p>
+<ol class="topic-steps"><li>حدد ملفًا ثم <kbd>Ctrl+C</kbd>، افتح الوجهة واضغط <kbd>Ctrl+V</kbd>: أصبح لديك أصل ونسخة. استخدم <kbd>Ctrl+X</kbd> ثم Paste للنقل، وافحص الوجهة قبل متابعة العمل.</li><li>لو ظهر ملف بالاسم نفسه، قارن التاريخ والمحتوى قبل Replace. يمكنك إعادة تسمية النسخة لتجنب فقد نسخة مختلفة.</li><li>احذف نسخة تدريبية بـDelete. افتح Recycle Bin، حددها واختر Restore؛ ترجع لمكانها الأصلي. لا تستخدم Shift+Delete في التدريب. الحذف من شبكة أو USB أو بعض التطبيقات قد لا يمر بسلة Windows.</li><li>لضغط المجلد: يمين → Compress to ZIP file، أو Send to → Compressed folder. لفكه: يمين على ZIP → Extract All → اختر الوجهة → Extract. افتح الملف من المجلد المفكوك للتحرير.</li></ol>
+<p>ZIP يجمع الملفات وقد يقلل حجمها؛ الصور والفيديو المضغوطان قد لا يصغران كثيرًا.</p>
+<p>الضغط ليس تشفيرًا تلقائيًا ولا نسخة احتياطية كافية. Backup نسخة على مكان منفصل يمكنك الاسترجاع منه، أما Sync فقد ينقل حذفك إلى الأجهزة الأخرى.</p>
+<p>جرّب استعادة ملف غير حساس لتتأكد من عمل النسخة الاحتياطية.</p>
+<h3 id="lesson-02-shortcuts">اختصارات مهمة في هذا الدرس</h3>
+<p>الاختصار طريقة أسرع لتنفيذ أمر؛ استخدمه في البرنامج أو المكان المذكور بعد تحديد العنصر المطلوب.</p>
+<div class="course-table" tabindex="0" role="region" aria-label="جدول بيانات الدرس"><table><caption>الاختصار ووظيفته ومتى تستخدمه</caption><tr><th>الاختصار</th><th>الوظيفة</th><th>مكان الاستخدام</th></tr><tr><td><kbd>Win + E</kbd></td><td>فتح مستكشف الملفات</td><td>للوصول إلى الملفات والمجلدات.</td></tr><tr><td><kbd>Ctrl + Shift + N</kbd></td><td>إنشاء مجلد جديد</td><td>داخل المجلد المفتوح في File Explorer.</td></tr><tr><td><kbd>F2</kbd></td><td>إعادة تسمية العنصر المحدد</td><td>حدد ملفًا أو مجلدًا أولًا.</td></tr><tr><td><kbd>Ctrl + C / Ctrl + V</kbd></td><td>نسخ ثم لصق</td><td>لإنشاء نسخة في الوجهة.</td></tr><tr><td><kbd>Ctrl + X / Ctrl + V</kbd></td><td>قص ثم لصق</td><td>لنقل العنصر إلى الوجهة.</td></tr><tr><td><kbd>Alt + Tab</kbd></td><td>التبديل بين التطبيقات</td><td>للتنقل بين النوافذ المفتوحة.</td></tr></table></div>
+<section class="complete-practice"><h3 id="lesson-02-topic-6">مشروع محلول: نظم ملفات دورة</h3><ol><li>في Notepad اكتب «ملاحظات الدرس الثاني» واحفظ <code>Notes.txt</code> داخل L02/Documents.</li><li>أنشئ نسخة باسم <code>Notes_v2.txt</code> وأضف سطرًا لها. انسخ الأصل إلى مجلد Backup تجريبي، مع فهم أن النسخة الحقيقية يجب أن تكون على وحدة أو خدمة منفصلة.</li><li>احفظ Screenshot لجزء غير حساس عبر Win+Shift+S ثم إشعار أداة القص → Save داخل Images باسم <code>Folder_View.png</code>.</li><li>انقل Notes_v2 إلى مجلد Documents إن كان خارجه. احذف نسخة زائدة ثم استعدها؛ افحص المسار بعد الاستعادة.</li><li>اعرض Details، ابحث عن <code>*.txt</code>، ودوّن حجم الملف ونوعه. اضغط L02 إلى ZIP ثم Extract All لمجلد Test_Restore.</li><li>افتح النص والصورة من Test_Restore وتحقق أنهما يعملان. سلّم ZIP بعد إزالة الملفات التجريبية غير المطلوبة من نسخة التسليم فقط.</li></ol><p><b>النتيجة:</b> مجلدات واضحة وملفات لا تتوه، وZIP يمكن فكه، وصورة تثبت التنظيم دون كشف بيانات شخصية.</p></section>
+<h3 id="lesson-02-topic-7">أخطاء شائعة</h3><p>لا تجد ملفًا؟</p>
+<p>راجع Downloads وRecent ثم البحث والمسار.</p>
+<p>لا تستطيع تغيير الاسم؟</p>
+<p>أغلقه في التطبيق وتحقق من الصلاحية.</p>
+<p>ظهر امتدادان مثل Notes.txt.txt؟</p>
+<p>أظهر الامتدادات وأعد تسمية الجزء الصحيح.</p>
+<p>اختفت نافذة؟</p>
+<p>افحص شريط المهام قبل إعادة فتح البرنامج.</p>
+<p>عُطّل تغيير الخلفية؟</p>
+<p>قد يكون الجهاز مُدارًا بسياسة مؤسسة؛ لا تحاول تجاوزها.</p>
 <p class="mastery-check"><b>الإتقان:</b> تشرح فرق Copy وMove، تنفذ تنظيمًا واستعادة وضغطًا، تقرأ المسار والحجم، تغير الخلفية وحجم العرض، وتعرف متى تحتاج Backup منفصلًا.</p>
 <p class="course-sources">مرجع: <a href="https://icdl.org/wp-content/uploads/ICDL-Computer-Online-Essentials-Syllabus-1.0.pdf">ICDL Computer &amp; Online Essentials</a>؛ <a href="https://support.microsoft.com/windows/file-explorer-in-windows-ef370130-1cca-9dc5-e0df-2f7416fe1cb1">File Explorer</a>؛ <a href="https://support.microsoft.com/en-US/Windows/Experience/Personalization/change-the-desktop-background-in-windows">Microsoft: تغيير خلفية Windows</a>.</p>
 </section>
@@ -883,14 +926,14 @@
 <section class="card">
             <div class="section-title"><span class="n">02</span>
                 <div><small>خلاصة ثابتة للمراجعة في البيت</small>
-                    <h2>خلاصة بصرية + صورة توضيحية</h2>
+                    <h2>خلاصة للمراجعة</h2>
                 </div>
             </div>
             <div class="visual">
                 <div class="board">
                     <h3>✦ اكتب وافتكر</h3>
                     <ul>
-                        <li>Win+E = File Explorer • Win+D = Desktop • Alt+Tab = Switch apps</li>
+                        <li>Win+E: افتح مستكشف الملفات. Win+D: أظهر سطح المكتب. Alt+Tab: بدّل بين التطبيقات المفتوحة.</li>
                         <li>Copy يحتفظ بالأصل • Move ينقل الأصل</li>
                         <li>امتداد الملف يحدد النوع، وليس مجرد جزء شكلي من الاسم.</li>
                         <li>اسم ملف جيد = معنى + تاريخ/نسخة عند الحاجة.</li>
@@ -899,7 +942,7 @@
                 
             </div>
         </section>
-        <section class="two">
+        <section class="two" id="student-practice">
             <div class="card">
                 <div class="section-title"><span class="n">03</span>
                     <div><small>نفّذ بإيدك</small>
@@ -937,7 +980,7 @@
                     ZIP يفتح بدون أخطاء.</div>
             </div>
         </section>
-        <section class="card">
+        <section class="card" id="student-summary">
             <div class="section-title"><span class="n">04</span>
                 <div><small>قبل الامتحان أو المراجعة</small>
                     <h2>ملخص المذاكرة</h2>
@@ -958,7 +1001,7 @@
                 <div class="term"><b>Backup</b><br>نسخة إضافية للاستعادة عند الفقد.</div>
             </div>
         </section>
-        <section class="card">
+        <section class="card" id="student-quiz">
             <div class="section-title"><span class="n">05</span>
                 <div><small>حاول أولًا ثم افتح الإجابة</small>
                     <h2>اختيار من متعدد</h2>

@@ -773,7 +773,8 @@
             }
         }
     </style>
-<script>document.documentElement.classList.add("access-checking");</script><style>html.access-checking body{visibility:hidden}</style><script src="access-control.js" defer></script><style id="course-content-style">
+<script>document.documentElement.classList.add("access-checking");</script><style>html.access-checking body{visibility:hidden}</style><script src="access-control.js" defer></script><style id="student-path-style">.student-path h2{margin:0 0 10px;font-size:1.15rem}.student-path ol{display:flex;flex-wrap:wrap;gap:8px 24px;margin:0;padding-inline-start:24px}.student-path li{padding:4px}.student-path a{color:#2855d9;font-weight:700}#student-practice,#student-summary,#student-quiz{scroll-margin-top:80px}.two{grid-template-columns:1fr!important}</style>
+<style id="course-content-style">
 .syllabus-coverage{scroll-margin-top:80px;overflow-wrap:anywhere}
 .syllabus-coverage h2{line-height:1.5;margin:0 0 20px}
 .syllabus-coverage h3{margin:30px 0 12px;padding-top:14px;border-top:1px solid #e1e6ef;color:#203b8e;line-height:1.6}
@@ -803,6 +804,11 @@
 .teacher-toc a{display:inline-block;padding:8px 12px;background:#edf2ff;border-radius:8px}
 @media(max-width:760px){.syllabus-coverage h3{font-size:20px}.syllabus-coverage .complete-practice{padding:12px}.course-reader-note{font-size:14px}}
 @media print{.syllabus-coverage,.teacher-action{break-inside:auto!important;box-shadow:none!important}.syllabus-coverage h2,.syllabus-coverage h3{break-after:avoid}.syllabus-coverage table{min-width:0;font-size:10pt}.course-table{overflow:visible}.course-figure{break-inside:avoid}.course-figure img{min-width:0;max-height:280px}.syllabus-coverage code{white-space:normal}.teacher-toc{display:none}}
+
+.lesson-toc{background:#f4f7ff;border:1px solid #dfe5ef;border-radius:12px;padding:14px 18px;margin:20px 0}.syllabus-coverage .lesson-toc h3{border:0;padding:0;margin:0 0 8px}.lesson-toc ol{columns:2;column-gap:28px;margin:0}.lesson-toc li{break-inside:avoid}.lesson-toc a,.image-reference a{color:#2855d9}.syllabus-coverage h3[id]{scroll-margin-top:85px}.image-reference{background:#f4f7ff;padding:12px 16px;border-radius:8px}@media(max-width:760px){.lesson-toc ol{columns:1}}@media print{.lesson-toc{display:none}}
+
+/* Clear separation between concepts, worked steps and practice. */
+.syllabus-coverage h3[id^="lesson-"]{background:#f0f4ff;border:1px solid #dce5f6;border-right:5px solid #315bc0;border-radius:10px;padding:12px 16px;margin:36px 0 12px}.syllabus-coverage .topic-goal{color:#344568;background:#f8faff;border-radius:8px;padding:10px 14px;margin:10px 0 18px}.syllabus-coverage .steps-label{font-weight:700;color:#176448;margin:20px 0 4px}.syllabus-coverage .topic-steps{background:#f5faf7;border:1px solid #dbeee3;border-radius:10px;padding:12px 40px 12px 18px;margin:6px 0 20px}.syllabus-coverage .topic-steps li{padding:4px 0}.syllabus-coverage .complete-practice h3{background:transparent;border:0;padding:0}.syllabus-coverage p{margin-block:10px 14px}
 </style>
 </head>
 
@@ -825,6 +831,7 @@
         </section>
         <div class="notice"><b>طريقة المذاكرة:</b> لا تفتح الإجابات مباشرة. حاول تجاوب/تنفذ أولًا، ثم استخدم زر
             <b>الإجابة النموذجية</b> للمراجعة.</div>
+        <nav class="student-path card" aria-label="خطوات مذاكرة الدرس"><h2>امشِ في الدرس بالترتيب</h2><ol><li><a href="#learn-01">افهم الشرح ونفّذ أمثلته</a></li><li><a href="#student-practice">طبّق داخل الحصة وحل الواجب</a></li><li><a href="#student-summary">راجع الملخص والمصطلحات</a></li><li><a href="#student-quiz">اختبر نفسك ثم راجع الإجابات</a></li></ol></nav>
         <section class="card leadq">
             <div class="section-title"><span class="n">؟</span>
                 <div><small>قبل بداية الدرس</small>
@@ -855,26 +862,64 @@
         <!-- COURSE-CONTENT-START -->
 <section class="card lesson-body syllabus-coverage" id="learn-01">
 <h2>الكمبيوتر والأجهزة: من الفكرة إلى الاستخدام</h2>
-<p>تبدأ من الصفر: تحتاج جهازًا يعمل بنظام Windows، وفأرة أو لوحة لمس، ومجلدًا تحفظ فيه تدريبك. اقرأ الشرح ثم نفّذ الخطوات على جهازك. أسماء الأوامر الإنجليزية بجانب معناها تساعدك لو اختلفت لغة الواجهة. هذا الدرس يغطي أساسيات الأجهزة؛ التدريب لا يتطلب فتح جسم الجهاز أو فك أي قطعة.</p>
-<h3>1. معنى المهارة الرقمية وICDL</h3>
-<p>المهارة الرقمية هي أن تنجز مهمة باستخدام جهاز وبرنامج مناسبين: تكتب خطابًا، تحفظه في مكان تعرفه، تبحث عن معلومة وتتحقق منها، وتشارك الملف بصلاحية صحيحة. ICDL يحدد مهارات يمكن تقييمها نظريًا وعمليًا، ولا يقتصر على برنامج بعينه. كورسنا يوزع وحدات CORE على 16 درسًا؛ وحدات الكمبيوتر والإنترنت، المستندات، الجداول، العروض، العمل الجماعي، الأمن والذكاء الاصطناعي موجودة في بروشور 2026. هذا تدريب على المهارات، والشهادة الرسمية لها اختبارها وإجراءاتها لدى ICDL.</p>
-<h3>2. كيف تتحول الكتابة إلى ملف؟</h3>
-<p>عندما تضغط حرفًا تدخل لوحة المفاتيح إشارة <b>Input</b>، وتعالج وحدة المعالجة <b>CPU</b> التعليمات، وتظهر النتيجة على الشاشة <b>Output</b>. أثناء العمل يحتفظ البرنامج بالبيانات في ذاكرة <b>RAM</b> المؤقتة، وعند الحفظ تُكتب على وحدة التخزين <b>Storage</b>. إغلاق الكهرباء قد يضيع التغييرات غير المحفوظة، لكنه لا يمحو الملفات المحفوظة عادة. لذلك لا تخلط بين حفظ ملف وإبقاء نافذته مفتوحة.</p>
+<p>تبدأ من الصفر: تحتاج جهازًا يعمل بنظام Windows، وفأرة أو لوحة لمس، ومجلدًا تحفظ فيه تدريبك.</p>
+<p>اقرأ الشرح ثم نفّذ الخطوات على جهازك.</p>
+<p>أسماء الأوامر الإنجليزية بجانب معناها تساعدك لو اختلفت لغة الواجهة.</p>
+<p>هذا الدرس يغطي أساسيات الأجهزة؛ التدريب لا يتطلب فتح جسم الجهاز أو فك أي قطعة.</p>
+<nav class="lesson-toc" aria-label="محتويات الدرس"><h3>محتويات الدرس</h3><ol><li><a href="#lesson-01-topic-1">1. معنى المهارة الرقمية وICDL</a></li><li><a href="#lesson-01-topic-2">2. كيف تتحول الكتابة إلى ملف؟</a></li><li><a href="#lesson-01-topic-3">3. العتاد والبرامج وأنواع الأجهزة</a></li><li><a href="#lesson-01-topic-4">4. أجهزة الإدخال والإخراج والمنافذ</a></li><li><a href="#lesson-01-topic-5">5. التحكم الأساسي والنوافذ والحسابات</a></li><li><a href="#lesson-01-topic-6">6. صحة الاستخدام وإتاحة الوصول والبيئة</a></li><li><a href="#lesson-01-shortcuts">اختصارات مهمة في هذا الدرس</a></li><li><a href="#lesson-01-topic-7">تطبيق محلول: تقرير جهازي</a></li><li><a href="#lesson-01-topic-8">لو واجهتك مشكلة</a></li></ol></nav>
+<h3 id="lesson-01-topic-1">1. معنى المهارة الرقمية وICDL</h3>
+<p class="topic-goal"><b>في هذا الجزء:</b> ابدأ بتحديد معنى المهارة الرقمية وعلاقة الدورة بمهارات ICDL.</p>
+<p>المهارة الرقمية هي أن تنجز مهمة باستخدام جهاز وبرنامج مناسبين: تكتب خطابًا، تحفظه في مكان تعرفه، تبحث عن معلومة وتتحقق منها، وتشارك الملف بصلاحية صحيحة. ICDL يحدد مهارات يمكن تقييمها نظريًا وعمليًا، ولا يقتصر على برنامج بعينه.</p>
+<p>كورسنا يوزع وحدات CORE على 16 درسًا؛ وحدات الكمبيوتر والإنترنت، المستندات، الجداول، العروض، العمل الجماعي، الأمن والذكاء الاصطناعي موجودة في بروشور 2026.</p>
+<p>هذا تدريب على المهارات، والشهادة الرسمية لها اختبارها وإجراءاتها لدى ICDL.</p>
+<h3 id="lesson-01-topic-2">2. كيف تتحول الكتابة إلى ملف؟</h3>
+<p class="topic-goal"><b>في هذا الجزء:</b> تتبع رحلة البيانات من الإدخال إلى المعالجة ثم العرض والحفظ، وافرق بين الذاكرة والتخزين.</p>
+<p>عندما تضغط حرفًا تدخل لوحة المفاتيح إشارة <b>Input</b>، وتعالج وحدة المعالجة <b>CPU</b> التعليمات، وتظهر النتيجة على الشاشة <b>Output</b>.</p>
+<p>أثناء العمل يحتفظ البرنامج بالبيانات في ذاكرة <b>RAM</b> المؤقتة، وعند الحفظ تُكتب على وحدة التخزين <b>Storage</b>.</p>
+<p>إغلاق الكهرباء قد يضيع التغييرات غير المحفوظة، لكنه لا يمحو الملفات المحفوظة عادة.</p>
+<p>لذلك لا تخلط بين حفظ ملف وإبقاء نافذته مفتوحة.</p>
 <figure class="course-figure"><img src="../assets/course/01.svg" alt="لوحة المفاتيح تدخل البيانات، المعالج والذاكرة يعالجانها، الشاشة تعرضها والتخزين يحتفظ بها"><figcaption>رسم تعليمي: مسار البيانات داخل الكمبيوتر.</figcaption></figure>
-<h3>3. العتاد والبرامج وأنواع الأجهزة</h3>
-<p><b>Hardware</b> هو الأجزاء المادية: الشاشة والمعالج والقرص. <b>Software</b> تعليمات تعمل على هذه الأجزاء. نظام التشغيل مثل Windows يدير الملفات والذاكرة والأجهزة والحسابات؛ التطبيق مثل Word ينفذ غرضًا للمستخدم. المتصفح تطبيق، أما محرك البحث فهو خدمة تستخدمها من المتصفح. التطبيق قد يعمل محليًا أو عبر الإنترنت؛ وجوده في المتصفح لا يعني أن بياناته محفوظة على جهازك.</p>
-<p>Desktop مناسب لمكان ثابت، وLaptop يجمع الشاشة ولوحة المفاتيح والبطارية للتنقل. Tablet وSmartphone يعتمدان غالبًا على اللمس. اختر حسب المهمة: كتابة تقرير طويل تحتاج لوحة مفاتيح مريحة؛ اجتماع يحتاج كاميرا وميكروفون واتصالًا مناسبًا. قوة الجهاز ليست رقمًا واحدًا: CPU يؤثر في الحسابات، RAM في القدرة على تشغيل أعمال متعددة، وسرعة SSD تؤثر في فتح البرامج والملفات. سعة التخزين تحدد ما تستطيع الاحتفاظ به، ولا تساوي سرعة المعالج.</p>
-<h3>4. أجهزة الإدخال والإخراج والمنافذ</h3>
+<p class="image-reference">صورة خارجية مرتبطة بالدرس: <a href="https://cdn.firstcry.com/education/2022/12/11101606/List-Of-Input-And-Output-Device-Of-Computer-System-696x476.jpg">أجهزة الإدخال والإخراج</a> (تحتاج اتصالًا بالإنترنت؛ قد تختلف الواجهة حسب الإصدار).</p>
+<h3 id="lesson-01-topic-3">3. العتاد والبرامج وأنواع الأجهزة</h3>
+<p class="topic-goal"><b>في هذا الجزء:</b> ميّز بين القطع المادية والبرامج، ثم اربط اختيار الجهاز بطبيعة المهمة.</p>
+<p><b>Hardware</b> هو الأجزاء المادية: الشاشة والمعالج والقرص. <b>Software</b> تعليمات تعمل على هذه الأجزاء.</p>
+<p>نظام التشغيل مثل Windows يدير الملفات والذاكرة والأجهزة والحسابات؛ التطبيق مثل Word ينفذ غرضًا للمستخدم.</p>
+<p>المتصفح تطبيق، أما محرك البحث فهو خدمة تستخدمها من المتصفح.</p>
+<p>التطبيق قد يعمل محليًا أو عبر الإنترنت؛ وجوده في المتصفح لا يعني أن بياناته محفوظة على جهازك.</p>
+<p>Desktop مناسب لمكان ثابت، وLaptop يجمع الشاشة ولوحة المفاتيح والبطارية للتنقل. Tablet وSmartphone يعتمدان غالبًا على اللمس.</p>
+<p>اختر حسب المهمة: كتابة تقرير طويل تحتاج لوحة مفاتيح مريحة؛ اجتماع يحتاج كاميرا وميكروفون واتصالًا مناسبًا.</p>
+<p>قوة الجهاز ليست رقمًا واحدًا: CPU يؤثر في الحسابات، RAM في القدرة على تشغيل أعمال متعددة، وسرعة SSD تؤثر في فتح البرامج والملفات.</p>
+<p>سعة التخزين تحدد ما تستطيع الاحتفاظ به، ولا تساوي سرعة المعالج.</p>
+<h3 id="lesson-01-topic-4">4. أجهزة الإدخال والإخراج والمنافذ</h3>
+<p class="topic-goal"><b>في هذا الجزء:</b> صنّف الأجهزة حسب وظيفة كل منها، ثم تعرّف المنافذ وخطوات توصيل الملحقات.</p>
 <div class="course-table" tabindex="0" role="region" aria-label="جدول بيانات الدرس"><table><caption>صنّف الجهاز بحسب وظيفة البيانات</caption><tr><th>وظيفته</th><th>أمثلة</th><th>مثال استخدام</th></tr><tr><td>إدخال</td><td>Keyboard، Mouse، Scanner، Camera، Microphone</td><td>إدخال نص أو صورة أو صوت</td></tr><tr><td>إخراج</td><td>Monitor، Printer، Speakers</td><td>عرض النتيجة أو طباعتها أو سماعها</td></tr><tr><td>إدخال وإخراج</td><td>Touchscreen، Headset بميكروفون</td><td>عرض ولمس، أو استماع وتسجيل</td></tr><tr><td>تخزين</td><td>SSD، HDD، USB flash</td><td>حفظ واسترجاع الملفات</td></tr></table></div>
-<p>USB يوصل ملحقات وتخزينًا؛ HDMI ينقل الصورة والصوت لشاشة؛ Ethernet يوصل شبكة سلكية؛ منفذ الصوت يوصل سماعة إذا كان الجهاز يدعمه. USB‑C يصف شكل موصل، لكن قدراته تختلف: ليس كل منفذ يدعم الفيديو أو الشحن نفسه. Docking station يجمع توصيلات عدة في نقطة واحدة. لا تدفع موصلًا بالقوة ولا توصل وحدة USB مجهولة.</p>
-<ol><li>لتوصيل فأرة USB: أدخل الموصل الموافق، انتظر تعرف Windows، ثم حرّك الفأرة واختبر النقر.</li><li>لتوصيل سماعة Bluetooth: شغّل وضع الاقتران في السماعة، ثم <b>Settings → Bluetooth &amp; devices → Add device → Bluetooth</b>، واختر اسمها. طابق رمز التأكيد إن ظهر.</li><li>إن اتصلت السماعة ولم يخرج صوت، افتح <b>Settings → System → Sound</b> واخترها في Output، وتحقق من مستوى الصوت.</li><li>قبل فصل تخزين خارجي أغلق الملفات المفتوحة عليه، ثم استخدم <b>Eject</b> أو Safely Remove إن توفر وانتظر رسالة السماح.</li></ol>
-<h3>5. التحكم الأساسي والنوافذ والحسابات</h3>
-<p>النقرة تحدد عنصرًا، والنقرتان تفتحان ملفًا في الإعداد الشائع، والنقر الأيمن يعرض أوامره. السحب ينقل عنصرًا أو يحدد نصًا حسب المكان. عجلة الفأرة تمرر الصفحة. في لوحة اللمس، تحريك إصبع يحرك المؤشر والتمرير بإصبعين يمرر غالبًا؛ يمكن تغيير ذلك في الإعدادات. Enter يؤكد، وEsc يلغي نافذة أو وضعًا، وTab ينتقل بين عناصر واجهة.</p>
-<p>زر Minimize يخفي النافذة في شريط المهام دون إغلاقها، وMaximize يوسعها، وClose يغلقها وقد يسأل عن حفظ التغييرات. Lock يقفل الشاشة ويترك العمل؛ Sign out يغلق جلسة المستخدم؛ Sleep يضع الجهاز في حالة توفير طاقة؛ Restart يعيد تشغيل النظام؛ Shut down ينهي التشغيل. احفظ عملك قبل تسجيل الخروج أو إعادة التشغيل. <kbd>Win+L</kbd> يقفل الشاشة عند ترك الجهاز.</p>
-<h3>6. صحة الاستخدام وإتاحة الوصول والبيئة</h3>
-<p>اجلس بحيث الظهر مدعوم والقدم مستقرة والرسغ غير ملتوي، وضع الشاشة بمسافة وارتفاع مريحين وخفف الانعكاس. خذ فواصل منتظمة من النظر والجلوس ولا ترفع الصوت لتغطية ضوضاء المكان. من <b>Settings → Accessibility</b> جرّب تكبير النص أو Magnifier أو Contrast themes أو Narrator حسب الحاجة. هذه أدوات وصول وليست علامات ضعف في المهارة. فعّل وقت إطفاء الشاشة من إعدادات الطاقة، واطبع عند الحاجة فقط، وسلّم الأجهزة القديمة لجهة تدوير مناسبة بعد معالجة بياناتها.</p>
-<section class="complete-practice"><h3>تطبيق محلول: تقرير جهازي</h3><ol><li>اضغط <kbd>Win+I</kbd> ثم <b>System → About</b>. اكتب اسم المعالج وحجم Installed RAM ونوع النظام. لا تحتاج نسخ رقم الجهاز أو مفاتيح المنتج.</li><li>افتح <b>System → Storage</b> وسجل سعة التخزين والمتاح. اكتب جملة: «RAM للعمل الجاري؛ التخزين لحفظ الملفات».</li><li>افتح Start وابحث عن Notepad، واكتب المواصفات وثلاثة أمثلة Hardware وثلاثة Software.</li><li>اختر <b>File → Save As</b>، افتح Documents، أنشئ مجلد <code>MRECode_Practice</code> ثم <code>L01</code>، واحفظ <code>My_Computer.txt</code>.</li><li>اضغط <kbd>Win+Shift+S</kbd>، حدد جزء المواصفات فقط، ثم افتح إشعار Snipping Tool واحفظ صورة باسم <code>Device.png</code> في المجلد.</li><li>أغلق Notepad وأعد فتح الملف من المجلد؛ ظهور النص يثبت الحفظ. ضغط المجلد للتسليم: انقر يمينًا عليه واختر <b>Compress to ZIP file</b> أو <b>Send to → Compressed folder</b>.</li></ol><p><b>الناتج المتوقع:</b> ZIP يحتوي النص والصورة، وفي النص مواصفات جهازك الحقيقية وتصنيف صحيح. مثال التصنيف: Windows وWord وNotepad برامج؛ Keyboard وSSD وCPU عتاد.</p></section>
-<h3>لو واجهتك مشكلة</h3><p>إذا الشاشة لا تعرض شيئًا، افحص الطاقة ومصدر الإدخال وتوصيل الشاشة قبل اتهام الكمبيوتر بالتلف. إذا لم يعمل ملحق، جرّب منفذًا آخر معروفًا وتحقق من الطاقة أو البطارية. إذا لم تجد About ابحث عنها في مربع البحث داخل Settings. لا تغير إعدادات عتاد متقدمة لمجرد تجربة؛ ابدأ بالملاحظة ووصف المشكلة.</p>
+<p>USB يوصل ملحقات وتخزينًا؛ HDMI ينقل الصورة والصوت لشاشة؛ Ethernet يوصل شبكة سلكية؛ منفذ الصوت يوصل سماعة إذا كان الجهاز يدعمه. USB‑C يصف شكل موصل، لكن قدراته تختلف: ليس كل منفذ يدعم الفيديو أو الشحن نفسه. Docking station يجمع توصيلات عدة في نقطة واحدة.</p>
+<p>لا تدفع موصلًا بالقوة ولا توصل وحدة USB مجهولة.</p>
+<p class="steps-label">خطوات وأمثلة عملية</p>
+<ol class="topic-steps"><li>لتوصيل فأرة USB: أدخل الموصل الموافق، انتظر تعرف Windows، ثم حرّك الفأرة واختبر النقر.</li><li>لتوصيل سماعة Bluetooth: شغّل وضع الاقتران في السماعة، ثم <b>Settings → Bluetooth &amp; devices → Add device → Bluetooth</b>، واختر اسمها. طابق رمز التأكيد إن ظهر.</li><li>إن اتصلت السماعة ولم يخرج صوت، افتح <b>Settings → System → Sound</b> واخترها في Output، وتحقق من مستوى الصوت.</li><li>قبل فصل تخزين خارجي أغلق الملفات المفتوحة عليه، ثم استخدم <b>Eject</b> أو Safely Remove إن توفر وانتظر رسالة السماح.</li></ol>
+<h3 id="lesson-01-topic-5">5. التحكم الأساسي والنوافذ والحسابات</h3>
+<p class="topic-goal"><b>في هذا الجزء:</b> تدرب على الفأرة والنوافذ، ثم افهم الفرق بين قفل الجهاز والخروج وإيقاف التشغيل.</p>
+<p>النقرة تحدد عنصرًا، والنقرتان تفتحان ملفًا في الإعداد الشائع، والنقر الأيمن يعرض أوامره.</p>
+<p>السحب ينقل عنصرًا أو يحدد نصًا حسب المكان.</p>
+<p>عجلة الفأرة تمرر الصفحة.</p>
+<p>في لوحة اللمس، تحريك إصبع يحرك المؤشر والتمرير بإصبعين يمرر غالبًا؛ يمكن تغيير ذلك في الإعدادات. Enter يؤكد، وEsc يلغي نافذة أو وضعًا، وTab ينتقل بين عناصر واجهة.</p>
+<p>زر Minimize يخفي النافذة في شريط المهام دون إغلاقها، وMaximize يوسعها، وClose يغلقها وقد يسأل عن حفظ التغييرات. Lock يقفل الشاشة ويترك العمل؛ Sign out يغلق جلسة المستخدم؛ Sleep يضع الجهاز في حالة توفير طاقة؛ Restart يعيد تشغيل النظام؛ Shut down ينهي التشغيل.</p>
+<p>احفظ عملك قبل تسجيل الخروج أو إعادة التشغيل. <kbd>Win+L</kbd> يقفل الشاشة عند ترك الجهاز.</p>
+<h3 id="lesson-01-topic-6">6. صحة الاستخدام وإتاحة الوصول والبيئة</h3>
+<p class="topic-goal"><b>في هذا الجزء:</b> تعرف وضعية العمل المريحة وخيارات تسهيل الوصول وتقليل الهدر.</p>
+<p>اجلس بحيث الظهر مدعوم والقدم مستقرة والرسغ غير ملتوي، وضع الشاشة بمسافة وارتفاع مريحين وخفف الانعكاس.</p>
+<p>خذ فواصل منتظمة من النظر والجلوس ولا ترفع الصوت لتغطية ضوضاء المكان.</p>
+<p>من <b>Settings → Accessibility</b> جرّب تكبير النص أو Magnifier أو Contrast themes أو Narrator حسب الحاجة.</p>
+<p>هذه أدوات وصول وليست علامات ضعف في المهارة.</p>
+<p>فعّل وقت إطفاء الشاشة من إعدادات الطاقة، واطبع عند الحاجة فقط، وسلّم الأجهزة القديمة لجهة تدوير مناسبة بعد معالجة بياناتها.</p>
+<h3 id="lesson-01-shortcuts">اختصارات مهمة في هذا الدرس</h3>
+<p>الاختصار طريقة أسرع لتنفيذ أمر؛ استخدمه في البرنامج أو المكان المذكور بعد تحديد العنصر المطلوب.</p>
+<div class="course-table" tabindex="0" role="region" aria-label="جدول بيانات الدرس"><table><caption>الاختصار ووظيفته ومتى تستخدمه</caption><tr><th>الاختصار</th><th>الوظيفة</th><th>مكان الاستخدام</th></tr><tr><td><kbd>Win + I</kbd></td><td>فتح الإعدادات</td><td>من Windows للوصول إلى System → About.</td></tr><tr><td><kbd>Win + L</kbd></td><td>قفل الشاشة</td><td>عند ترك الجهاز دون إغلاق البرامج.</td></tr><tr><td><kbd>Win + Shift + S</kbd></td><td>التقاط جزء من الشاشة</td><td>حدد المنطقة ثم احفظ الصورة من أداة القص.</td></tr></table></div>
+<section class="complete-practice"><h3 id="lesson-01-topic-7">تطبيق محلول: تقرير جهازي</h3><ol><li>اضغط <kbd>Win+I</kbd> ثم <b>System → About</b>. اكتب اسم المعالج وحجم Installed RAM ونوع النظام. لا تحتاج نسخ رقم الجهاز أو مفاتيح المنتج.</li><li>افتح <b>System → Storage</b> وسجل سعة التخزين والمتاح. اكتب جملة: «RAM للعمل الجاري؛ التخزين لحفظ الملفات».</li><li>افتح Start وابحث عن Notepad، واكتب المواصفات وثلاثة أمثلة Hardware وثلاثة Software.</li><li>اختر <b>File → Save As</b>، افتح Documents، أنشئ مجلد <code>MRECode_Practice</code> ثم <code>L01</code>، واحفظ <code>My_Computer.txt</code>.</li><li>اضغط <kbd>Win+Shift+S</kbd>، حدد جزء المواصفات فقط، ثم افتح إشعار Snipping Tool واحفظ صورة باسم <code>Device.png</code> في المجلد.</li><li>أغلق Notepad وأعد فتح الملف من المجلد؛ ظهور النص يثبت الحفظ. ضغط المجلد للتسليم: انقر يمينًا عليه واختر <b>Compress to ZIP file</b> أو <b>Send to → Compressed folder</b>.</li></ol><p><b>الناتج المتوقع:</b> ZIP يحتوي النص والصورة، وفي النص مواصفات جهازك الحقيقية وتصنيف صحيح. مثال التصنيف: Windows وWord وNotepad برامج؛ Keyboard وSSD وCPU عتاد.</p></section>
+<h3 id="lesson-01-topic-8">لو واجهتك مشكلة</h3><p>إذا الشاشة لا تعرض شيئًا، افحص الطاقة ومصدر الإدخال وتوصيل الشاشة قبل اتهام الكمبيوتر بالتلف.</p>
+<p>إذا لم يعمل ملحق، جرّب منفذًا آخر معروفًا وتحقق من الطاقة أو البطارية.</p>
+<p>إذا لم تجد About ابحث عنها في مربع البحث داخل Settings.</p>
+<p>لا تغير إعدادات عتاد متقدمة لمجرد تجربة؛ ابدأ بالملاحظة ووصف المشكلة.</p>
 <p class="mastery-check"><b>تأكد أنك أتقنت:</b> تصنف الأجهزة والبرامج، تشرح RAM والتخزين، تقرأ مواصفاتك، تحفظ ملفًا وتفتحه، وتختار Lock أو Restart أو Shut down بسبب واضح.</p>
 <p class="course-sources">مرجع الدرس: <a href="https://icdl.org/wp-content/uploads/ICDL-Computer-Online-Essentials-Syllabus-1.0.pdf">Computer &amp; Online Essentials 1.0</a>؛ <a href="https://icdl.org/wp-content/uploads/ICDL-CORE-PROF-Brochure-2026-1.pdf">بروشور ICDL 2026</a>.</p>
 </section>
@@ -883,7 +928,7 @@
 <section class="card">
             <div class="section-title"><span class="n">02</span>
                 <div><small>خلاصة ثابتة للمراجعة في البيت</small>
-                    <h2>خلاصة بصرية + صورة توضيحية</h2>
+                    <h2>خلاصة للمراجعة</h2>
                 </div>
             </div>
             <div class="visual">
@@ -899,7 +944,7 @@
                 
             </div>
         </section>
-        <section class="two">
+        <section class="two" id="student-practice">
             <div class="card">
                 <div class="section-title"><span class="n">03</span>
                     <div><small>نفّذ بإيدك</small>
@@ -936,7 +981,7 @@
                     وصورة شاشة مناسبة. لا يشترط أن تكون المواصفات قوية؛ المهم قراءة البيانات وتصنيفها بشكل صحيح.</div>
             </div>
         </section>
-        <section class="card">
+        <section class="card" id="student-summary">
             <div class="section-title"><span class="n">04</span>
                 <div><small>قبل الامتحان أو المراجعة</small>
                     <h2>ملخص المذاكرة</h2>
@@ -957,7 +1002,7 @@
                 <div class="term"><b>Storage</b><br>مساحة حفظ البيانات بشكل دائم.</div>
             </div>
         </section>
-        <section class="card">
+        <section class="card" id="student-quiz">
             <div class="section-title"><span class="n">05</span>
                 <div><small>حاول أولًا ثم افتح الإجابة</small>
                     <h2>اختيار من متعدد</h2>
