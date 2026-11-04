@@ -1,0 +1,1144 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+    <meta name="theme-color" content="#2855d9">
+    <meta name="format-detection" content="telephone=no">
+    <title>الدرس 09 — Microsoft Excel 1 — الخلايا والبيانات وأوراق العمل والتنسيق | Computer Skills & Microsoft Office —
+        MRECode</title>
+    <style>
+        :root {
+            --bg: #f5f7fb;
+            --surface: #fff;
+            --ink: #172033;
+            --muted: #657084;
+            --line: #e1e6ef;
+            --brand: #2855d9;
+            --brand2: #6338c6;
+            --green: #0b7a53;
+            --red: #b42318;
+            --amber: #a15c00;
+            --cyan: #087f9c;
+            --radius: 20px;
+            --shadow: 0 14px 38px rgba(20, 34, 66, .08)
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        html {
+            scroll-behavior: smooth
+        }
+
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+            background: var(--bg);
+            color: var(--ink);
+            line-height: 1.85
+        }
+
+        .top {
+            position: sticky;
+            top: 0;
+            z-index: 30;
+            background: rgba(255, 255, 255, .95);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--line)
+        }
+
+        .topin {
+            width: min(1100px, calc(100% - 28px));
+            margin: auto;
+            min-height: 64px;
+            display: flex;
+            align-items: center;
+            gap: 10px
+        }
+
+        .brand {
+            font-weight: 900;
+            margin-left: auto
+        }
+
+        .brand small {
+            display: block;
+            color: var(--muted);
+            font-weight: 600;
+            font-size: 11px
+        }
+
+        .top a,
+        .top button {
+            border: 1px solid var(--line);
+            background: #fff;
+            color: var(--ink);
+            text-decoration: none;
+            padding: 8px 11px;
+            border-radius: 11px;
+            font-weight: 700
+        }
+
+        .top a.primary {
+            background: var(--brand);
+            color: #fff;
+            border-color: var(--brand)
+        }
+
+        .wrap {
+            width: min(1100px, calc(100% - 28px));
+            margin: auto;
+            padding: 24px 0 90px
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #13204a, #2855d9 55%, #6338c6);
+            color: #fff;
+            border-radius: 28px;
+            padding: 38px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            position: relative
+        }
+
+        .hero:after {
+            content: "";
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: #ffffff10;
+            left: -110px;
+            top: -150px
+        }
+
+        .eyebrow {
+            font-size: 13px;
+            color: #dfe6ff;
+            font-weight: 800
+        }
+
+        .hero h1 {
+            font-size: clamp(29px, 5vw, 54px);
+            line-height: 1.18;
+            margin: 7px 0 12px
+        }
+
+        .hero p {
+            max-width: 850px;
+            color: #eef2ff;
+            margin: 0
+        }
+
+        .chips {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 18px
+        }
+
+        .chip {
+            background: #ffffff17;
+            border: 1px solid #ffffff2b;
+            padding: 7px 10px;
+            border-radius: 999px;
+            font-size: 12px
+        }
+
+        .notice {
+            margin-top: 14px;
+            background: #fff9e9;
+            border: 1px solid #f3dda0;
+            color: #654400;
+            border-radius: 16px;
+            padding: 13px 15px
+        }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 24px;
+            margin-top: 18px
+        }
+
+        .section-title {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            margin-bottom: 12px
+        }
+
+        .section-title .n {
+            width: 42px;
+            height: 42px;
+            display: grid;
+            place-items: center;
+            border-radius: 13px;
+            background: #edf2ff;
+            color: var(--brand);
+            font-weight: 900;
+            flex: 0 0 auto
+        }
+
+        .section-title h2 {
+            margin: 0;
+            font-size: clamp(21px, 3vw, 28px)
+        }
+
+        .section-title small {
+            color: var(--muted)
+        }
+
+        .leadq {
+            background: linear-gradient(135deg, #fff7df, #fff);
+            border-color: #f1d68f
+        }
+
+        .question-text {
+            font-size: 20px;
+            font-weight: 850;
+            margin: 7px 0 14px
+        }
+
+        .reveal {
+            border: 0;
+            background: #172033;
+            color: #fff;
+            border-radius: 11px;
+            padding: 9px 13px;
+            font-weight: 800
+        }
+
+        .answer {
+            display: none;
+            margin-top: 12px;
+            border-radius: 14px;
+            background: #edf9f3;
+            border: 1px solid #bce5d1;
+            padding: 14px;
+            color: #15533d
+        }
+
+        .answer.show {
+            display: block
+        }
+
+        .objectives {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 9px
+        }
+
+        .objective {
+            background: #f8faff;
+            border: 1px solid #e5eafb;
+            border-radius: 14px;
+            padding: 12px
+        }
+
+        .objective:before {
+            content: "✓";
+            color: var(--green);
+            font-weight: 900;
+            margin-left: 7px
+        }
+
+        .lesson-body .topic {
+            border-top: 1px dashed var(--line);
+            padding-top: 18px;
+            margin-top: 18px
+        }
+
+        .lesson-body .topic:first-child {
+            border-top: 0;
+            padding-top: 0;
+            margin-top: 0
+        }
+
+        .lesson-body h3 {
+            font-size: 22px;
+            margin: 0 0 6px;
+            color: #203b8e
+        }
+
+        .lesson-body p {
+            margin: 6px 0 10px
+        }
+
+        .lesson-body ul {
+            margin-top: 7px
+        }
+
+        .blue {
+            color: #1558b0
+        }
+
+        .purple {
+            color: #6b37ba
+        }
+
+        .note {
+            background: #f1f6ff;
+            border-right: 4px solid var(--brand);
+            padding: 12px 14px;
+            border-radius: 10px;
+            margin: 10px 0
+        }
+
+        .note.warning {
+            background: #fff7df;
+            border-color: #e6a700
+        }
+
+        .note.danger {
+            background: #fff0ee;
+            border-color: #d92d20
+        }
+
+        .flow {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+            margin: 14px 0
+        }
+
+        .flow b {
+            background: #eef3ff;
+            border: 1px solid #d8e2ff;
+            padding: 9px 11px;
+            border-radius: 12px
+        }
+
+        .flow span {
+            color: var(--brand);
+            font-weight: 900
+        }
+
+        kbd,
+        code {
+            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+            background: #f2f4f7;
+            border: 1px solid #e2e6ec;
+            border-radius: 6px;
+            padding: 2px 5px;
+            direction: ltr;
+            display: inline-block
+        }
+
+        .visual {
+            display: grid;
+            grid-template-columns: 1.1fr .9fr;
+            gap: 16px;
+            align-items: stretch
+        }
+
+        .board {
+            background: #112017;
+            color: #f4fff7;
+            border-radius: 18px;
+            padding: 22px;
+            min-height: 100%;
+            box-shadow: inset 0 0 0 1px #ffffff0d
+        }
+
+        .board h3 {
+            margin-top: 0;
+            color: #a8f0bd
+        }
+
+        .board ul {
+            padding-right: 20px
+        }
+
+        .board li {
+            margin: 10px 0
+        }
+
+        .board b {
+            color: #ffec99
+        }
+
+        .figure {
+            margin: 0;
+            border-radius: 18px;
+            overflow: hidden;
+            background: #e9eef7;
+            border: 1px solid var(--line);
+            position: relative
+        }
+
+        .figure img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            min-height: 260px;
+            object-fit: cover
+        }
+
+        .figure figcaption {
+            background: #fff;
+            padding: 9px 12px;
+            font-size: 11px;
+            color: var(--muted)
+        }
+
+        .figure figcaption a {
+            color: var(--brand)
+        }
+
+        .imgfallback {
+            display: none;
+            padding: 30px
+        }
+
+        .figure.failed img {
+            display: none
+        }
+
+        .figure.failed .imgfallback {
+            display: block
+        }
+
+        .two {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px
+        }
+
+        .steps {
+            counter-reset: s
+        }
+
+        .steps li {
+            margin: 10px 0
+        }
+
+        .homework {
+            border-right: 5px solid #805ad5;
+            background: #fff
+        }
+
+        .deliver {
+            background: #f7f0ff;
+            border: 1px dashed #c9a9ef;
+            border-radius: 12px;
+            padding: 10px 12px;
+            margin-top: 12px
+        }
+
+        .rubric {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 8px;
+            margin-top: 12px
+        }
+
+        .rubric span {
+            background: #faf7ff;
+            border: 1px solid #eadffc;
+            border-radius: 10px;
+            padding: 8px
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 8px
+        }
+
+        .summary-grid div {
+            background: #f7fafc;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            padding: 11px
+        }
+
+        .vocab {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 8px
+        }
+
+        .term {
+            background: #f8faff;
+            border: 1px solid #e4e9f5;
+            border-radius: 12px;
+            padding: 10px
+        }
+
+        .term b {
+            color: #284bad
+        }
+
+        .qgrid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px
+        }
+
+        .q {
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            padding: 16px;
+            background: #fff
+        }
+
+        .q h4 {
+            margin: 0 0 12px;
+            font-size: 17px
+        }
+
+        .choices {
+            display: grid;
+            gap: 7px
+        }
+
+        .choice {
+            border: 1px solid #d9e0ec;
+            background: #f9fbff;
+            border-radius: 10px;
+            padding: 9px 11px;
+            text-align: right
+        }
+
+        .choice:hover {
+            border-color: #9fb3ed
+        }
+
+        .choice.correct {
+            background: #eaf8f1;
+            border-color: #8ad1b0
+        }
+
+        .choice.wrong {
+            background: #fff0ee;
+            border-color: #ef9b92
+        }
+
+        .choice.locked {
+            pointer-events: none
+        }
+
+        .feedback {
+            font-size: 13px;
+            font-weight: 800;
+            margin-top: 8px
+        }
+
+        .feedback.ok {
+            color: var(--green)
+        }
+
+        .feedback.bad {
+            color: var(--red)
+        }
+
+        .q .reveal {
+            margin-top: 10px;
+            background: #334155
+        }
+
+        .essay {
+            background: #fcfcff
+        }
+
+        .writebox {
+            border: 1px dashed #b9c3d3;
+            border-radius: 12px;
+            min-height: 90px;
+            padding: 12px;
+            color: #97a0af;
+            margin: 10px 0
+        }
+
+        .refs a {
+            display: block;
+            color: var(--brand);
+            margin: 5px 0;
+            word-break: break-word
+        }
+
+        .footer {
+            background: #0f172a;
+            color: #dbe5f4;
+            padding: 24px 14px;
+            margin-top: 30px
+        }
+
+        .footerin {
+            width: min(1100px, calc(100% - 20px));
+            margin: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap
+        }
+
+        .footer a {
+            color: #fff;
+            background: #1f9d65;
+            text-decoration: none;
+            font-weight: 900;
+            padding: 10px 14px;
+            border-radius: 12px
+        }
+
+        .mobile-nav {
+            display: none
+        }
+
+        .printonly {
+            display: none
+        }
+
+        @media(max-width:760px) {
+            body {
+                line-height: 1.75
+            }
+
+            .topin {
+                width: calc(100% - 18px);
+                min-height: 58px
+            }
+
+            .top .brand {
+                font-size: 13px
+            }
+
+            .top .brand small {
+                display: none
+            }
+
+            .top a:not(.primary) {
+                display: none
+            }
+
+            .wrap {
+                width: calc(100% - 18px);
+                padding-top: 12px
+            }
+
+            .hero {
+                border-radius: 20px;
+                padding: 24px 18px
+            }
+
+            .hero h1 {
+                font-size: 31px
+            }
+
+            .card {
+                padding: 17px;
+                border-radius: 16px
+            }
+
+            .objectives,
+            .two,
+            .qgrid,
+            .summary-grid,
+            .vocab,
+            .rubric,
+            .visual {
+                grid-template-columns: 1fr
+            }
+
+            .figure img {
+                min-height: 190px
+            }
+
+            .question-text {
+                font-size: 18px
+            }
+
+            .section-title h2 {
+                font-size: 21px
+            }
+
+            .lesson-body h3 {
+                font-size: 19px
+            }
+
+            .footer {
+                padding-bottom: 82px
+            }
+
+            .mobile-nav {
+                position: fixed;
+                display: grid;
+                grid-template-columns: 1fr auto 1fr;
+                align-items: center;
+                bottom: 0;
+                left: 0;
+                right: 0;
+                z-index: 50;
+                background: #fff;
+                border-top: 1px solid var(--line);
+                padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
+                gap: 8px
+            }
+
+            .mobile-nav a {
+                text-decoration: none;
+                text-align: center;
+                background: #f1f4f9;
+                color: #172033;
+                border-radius: 10px;
+                padding: 9px 5px;
+                font-weight: 800;
+                font-size: 12px
+            }
+
+            .mobile-nav a.primary {
+                background: var(--brand);
+                color: #fff
+            }
+
+            .mobile-nav span {
+                text-align: center;
+                font-size: 11px;
+                color: var(--muted)
+            }
+        }
+
+        @media(max-width:390px) {
+            .hero h1 {
+                font-size: 27px
+            }
+
+            .chips {
+                gap: 5px
+            }
+
+            .chip {
+                font-size: 10px;
+                padding: 5px 7px
+            }
+
+            .card {
+                padding: 14px
+            }
+
+            .section-title .n {
+                width: 36px;
+                height: 36px
+            }
+
+            .top a.primary {
+                font-size: 11px;
+                padding: 7px 8px
+            }
+        }
+
+        @media print {
+
+            .top,
+            .mobile-nav,
+            .reveal,
+            .choice,
+            .footer a {
+                display: none !important
+            }
+
+            body {
+                background: #fff
+            }
+
+            .wrap {
+                width: 100%;
+                padding: 0
+            }
+
+            .hero,
+            .card {
+                box-shadow: none;
+                break-inside: avoid
+            }
+
+            .answer {
+                display: block !important
+            }
+
+            .figure img {
+                max-height: 360px
+            }
+
+            .printonly {
+                display: block
+            }
+        }
+    </style>
+<script>document.documentElement.classList.add("access-checking");</script><style>html.access-checking body{visibility:hidden}</style><script src="access-control.js" defer></script><style id="student-path-style">.student-path h2{margin:0 0 10px;font-size:1.15rem}.student-path ol{display:flex;flex-wrap:wrap;gap:8px 24px;margin:0;padding-inline-start:24px}.student-path li{padding:4px}.student-path a{color:#2855d9;font-weight:700}#student-practice,#student-summary,#student-quiz{scroll-margin-top:80px}.two{grid-template-columns:1fr!important}</style>
+<style id="course-content-style">
+.syllabus-coverage{scroll-margin-top:80px;overflow-wrap:anywhere}
+.syllabus-coverage h2{line-height:1.5;margin:0 0 20px}
+.syllabus-coverage h3{margin:30px 0 12px;padding-top:14px;border-top:1px solid #e1e6ef;color:#203b8e;line-height:1.6}
+.syllabus-coverage p,.syllabus-coverage li{line-height:1.95}
+.syllabus-coverage li{margin:9px 0}
+.syllabus-coverage ol,.syllabus-coverage ul{padding-inline-start:26px;padding-inline-end:8px}
+.syllabus-coverage code,.syllabus-coverage kbd{direction:ltr;unicode-bidi:isolate;display:inline-block;max-width:100%;white-space:normal;overflow-wrap:anywhere;background:#edf2fa;border:1px solid #dfe5ef;border-radius:5px;padding:2px 5px;font-family:ui-monospace,SFMono-Regular,monospace;font-size:.92em}
+.course-table{max-width:100%;overflow-x:auto;margin:18px 0;border:1px solid #dfe5ef;border-radius:10px}
+.syllabus-coverage table{border-collapse:collapse;width:100%;min-width:480px;margin:0;font-size:.95em}
+.syllabus-coverage caption{text-align:right;font-weight:700;padding:12px;background:#f8faff}
+.syllabus-coverage td,.syllabus-coverage th{padding:11px;border:1px solid #e1e6ef;vertical-align:top;text-align:right}
+.syllabus-coverage th{background:#edf2ff;color:#203b8e}
+.course-figure{margin:24px 0;background:#f8faff;border:1px solid #dfe5ef;border-radius:14px;overflow-x:auto}
+.course-figure img{display:block;width:100%;min-width:560px;height:auto;object-fit:contain}
+.course-figure figcaption{padding:12px 16px;font-size:.9em;color:#526078;min-width:0}
+.syllabus-coverage .complete-practice{padding:18px;background:#eff8f4;border:1px solid #b9decf;border-radius:12px;margin:24px 0}
+.syllabus-coverage .complete-practice h3{margin-top:0;border:0;padding-top:0;color:#176448}
+.syllabus-coverage blockquote{margin:16px 0;padding:16px;border-right:4px solid #5575bd;background:#f1f5ff}
+.mastery-check{background:#fff7e6;border-right:4px solid #b8871a;padding:14px}
+.course-sources{font-size:.9em;border-top:1px solid #dfe5ef;padding-top:14px}
+.course-sources a{color:#2855d9}
+.visual{grid-template-columns:1fr!important}
+.course-reader-note{background:#edf2ff;border-right:4px solid #2855d9;padding:14px;margin:18px 0;border-radius:8px}
+.teacher-action{border-right:4px solid #805ad5;background:#f7f3ff;padding:20px;border-radius:12px;margin:20px 0;overflow-wrap:anywhere}
+.teacher-action h3{color:#493079;margin:16px 0 6px}
+.teacher-toc{display:flex;flex-wrap:wrap;gap:8px}
+.teacher-toc a{display:inline-block;padding:8px 12px;background:#edf2ff;border-radius:8px}
+@media(max-width:760px){.syllabus-coverage h3{font-size:20px}.syllabus-coverage .complete-practice{padding:12px}.course-reader-note{font-size:14px}}
+@media print{.syllabus-coverage,.teacher-action{break-inside:auto!important;box-shadow:none!important}.syllabus-coverage h2,.syllabus-coverage h3{break-after:avoid}.syllabus-coverage table{min-width:0;font-size:10pt}.course-table{overflow:visible}.course-figure{break-inside:avoid}.course-figure img{min-width:0;max-height:280px}.syllabus-coverage code{white-space:normal}.teacher-toc{display:none}}
+
+.lesson-toc{background:#f4f7ff;border:1px solid #dfe5ef;border-radius:12px;padding:14px 18px;margin:20px 0}.syllabus-coverage .lesson-toc h3{border:0;padding:0;margin:0 0 8px}.lesson-toc ol{columns:2;column-gap:28px;margin:0}.lesson-toc li{break-inside:avoid}.lesson-toc a,.image-reference a{color:#2855d9}.syllabus-coverage h3[id]{scroll-margin-top:85px}.image-reference{background:#f4f7ff;padding:12px 16px;border-radius:8px}@media(max-width:760px){.lesson-toc ol{columns:1}}@media print{.lesson-toc{display:none}}
+
+/* Clear separation between concepts, worked steps and practice. */
+.syllabus-coverage h3[id^="lesson-"]{background:#f0f4ff;border:1px solid #dce5f6;border-right:5px solid #315bc0;border-radius:10px;padding:12px 16px;margin:36px 0 12px}.syllabus-coverage .topic-goal{color:#344568;background:#f8faff;border-radius:8px;padding:10px 14px;margin:10px 0 18px}.syllabus-coverage .steps-label{font-weight:700;color:#176448;margin:20px 0 4px}.syllabus-coverage .topic-steps{background:#f5faf7;border:1px solid #dbeee3;border-radius:10px;padding:12px 40px 12px 18px;margin:6px 0 20px}.syllabus-coverage .topic-steps li{padding:4px 0}.syllabus-coverage .complete-practice h3{background:transparent;border:0;padding:0}.syllabus-coverage p{margin-block:10px 14px}
+</style>
+</head>
+
+<body>
+    <header class="top">
+        <div class="topin">
+            <div class="brand">Computer Skills & Microsoft Office — MRECode<small>Student Lesson 09</small></div><a
+                href="index.html">كل الدروس</a><a class="primary" href="https://wa.me/201553668845" target="_blank"
+                rel="noopener">تواصل</a>
+        </div>
+    </header>
+    <main class="wrap">
+        <section class="hero">
+            <div class="eyebrow">الأسبوع 5 • الحصة 9 • ICDL CORE: Spreadsheets</div>
+            <h1>Microsoft Excel 1 — الخلايا والبيانات وأوراق العمل والتنسيق</h1>
+            <p>Excel Cells, Data, Worksheets &amp; Formatting — الدرس مكتوب بحيث تقدر تراجعه حتى لو غبت عن الحصة: اقرأ
+                بالترتيب، جرّب الأمثلة على جهازك، وبعدها حل الأسئلة والواجب.</p>
+            <div class="chips"><span class="chip">مدة الحصة: ساعتان</span><span class="chip">شرح + تطبيق</span><span
+                    class="chip">أسئلة بإجابات نموذجية</span><span class="chip">Homework عملي</span></div>
+        </section>
+        <div class="notice"><b>طريقة المذاكرة:</b> لا تفتح الإجابات مباشرة. حاول تجاوب/تنفذ أولًا، ثم استخدم زر
+            <b>الإجابة النموذجية</b> للمراجعة.</div>
+        <nav class="student-path card" aria-label="خطوات مذاكرة الدرس"><h2>امشِ في الدرس بالترتيب</h2><ol><li><a href="#learn-09">افهم الشرح ونفّذ أمثلته</a></li><li><a href="#student-practice">طبّق داخل الحصة وحل الواجب</a></li><li><a href="#student-summary">راجع الملخص والمصطلحات</a></li><li><a href="#student-quiz">اختبر نفسك ثم راجع الإجابات</a></li></ol></nav>
+        <section class="card leadq">
+            <div class="section-title"><span class="n">؟</span>
+                <div><small>قبل بداية الدرس</small>
+                    <h2>السؤال التوجيهي</h2>
+                </div>
+            </div>
+            <div class="question-text">ليه كتابة رقم 010... أو تاريخ أو مبلغ في Excel ممكن تتصرف بشكل مختلف؟ وإزاي نختار
+                نوع البيانات/التنسيق الصح؟</div><button class="reveal" onclick="toggleAnswer(this)">الإجابة
+                النموذجية</button>
+            <div class="answer">Excel يفسر القيم حسب نوعها وتنسيق الخلية. أرقام الهواتف مثلًا ليست أرقامًا للحساب وقد
+                تحتاج Text، بينما الأموال Number/Currency والتواريخ Date. اختيار التنسيق الصحيح يمنع فقد أصفار أو عرض
+                غير مناسب.</div>
+        </section>
+        <section class="card">
+            <div class="section-title"><span class="n">◎</span>
+                <div><small>بعد نهاية الدرس</small>
+                    <h2>أهداف التعلم</h2>
+                </div>
+            </div>
+            <div class="objectives">
+                <div class="objective">تفهم Workbook وWorksheet وCell وRange.</div>
+                <div class="objective">تدخل وتعدل وتنسخ البيانات.</div>
+                <div class="objective">تدير Rows/Columns/Worksheets.</div>
+                <div class="objective">تستخدم AutoFill.</div>
+                <div class="objective">تطبق Number/Date/Currency وBorders وAlignment.</div>
+            </div>
+        </section>
+        <!-- COURSE-CONTENT-START -->
+<section class="card lesson-body syllabus-coverage" id="learn-09">
+<h2>Excel: الخلايا والبيانات وأوراق العمل</h2>
+<p>افتح Excel المكتبي على Windows واختر Blank workbook. هذا الدرس لا يفترض خبرة بالصيغ؛ يبني البيانات التي ستتعلم الحساب عليها. احفظ الملف منذ البداية في L09 باسم <code>Monthly_Expenses.xlsx</code>.</p>
+<nav class="lesson-toc" aria-label="محتويات الدرس"><h3>محتويات الدرس</h3><ol><li><a href="#lesson-09-topic-1">1. افهم المصنف وورقة العمل والخلية</a></li><li><a href="#lesson-09-topic-2">2. أنواع البيانات ولماذا تهم</a></li><li><a href="#lesson-09-topic-3">3. إدخال وتحرير وتحديد البيانات</a></li><li><a href="#lesson-09-topic-4">4. جدول تدريب جاهز</a></li><li><a href="#lesson-09-topic-5">5. الأعمدة والصفوف وAutoFill</a></li><li><a href="#lesson-09-topic-6">6. التنسيق الأولي وإدارة الأوراق والفرز</a></li><li><a href="#lesson-09-topic-7">7. الحفظ بصيغ مختلفة</a></li><li><a href="#lesson-09-shortcuts">اختصارات مهمة في هذا الدرس</a></li><li><a href="#lesson-09-topic-8">تطبيق ونتيجة</a></li></ol></nav>
+<h3 id="lesson-09-topic-1">1. افهم المصنف وورقة العمل والخلية</h3>
+<p class="topic-goal"><b>في هذا الجزء:</b> تعرف المصنف وورقة العمل والصف والعمود، ثم اقرأ عنوان الخلية.</p>
+<p>Workbook هو ملف Excel وقد يحتوي أوراقًا عدة. Worksheet شبكة: الأعمدة بحروف والصفوف بأرقام، فتقاطع العمود B والصف 3 هو B3.</p>
+<p>النطاق <code>B3:D7</code> مستطيل من B3 إلى D7. Name Box يسار Formula bar يعرض عنوان الخلية النشطة ويمكن كتابة عنوان داخله للانتقال إليه. Formula bar يعرض محتوى الخلية الكامل حتى لو ضاق عرضه داخل الشبكة.</p>
+<p class="steps-label">خطوات وأمثلة عملية</p>
+<ol class="topic-steps"><li>انقر C4 واقرأ Name Box. اكتب <code>A1:D7</code> في Name Box واضغط Enter لتحديد النطاق.</li><li>Home يعرض أدوات تنسيق وخلايا، وInsert للكائنات والرسوم، وData للفرز والتصفية، وFormulas للدوال، وPage Layout للطباعة.</li><li>من File → Open افتح ملفًا محفوظًا، وFile → New لإنشاء مصنف أو قالب. بدّل بين مصنفين بـAlt+Tab أو View → Switch Windows.</li><li>استخدم Help أو Search للعثور على أمر، وCtrl+G للانتقال لخلية، وZoom لتكبير العرض. Ctrl+F1 يطوي Ribbon في النسخة المكتبية.</li><li>File → Options يسمح بتعديل اسم المستخدم ومجلد الحفظ الافتراضي؛ عدّل الإعداد على جهازك أو حسب اتفاق المعمل فقط.</li></ol>
+<h3 id="lesson-09-topic-2">2. أنواع البيانات ولماذا تهم</h3>
+<p class="topic-goal"><b>في هذا الجزء:</b> ميز النص والرقم والتاريخ، وافهم تأثير التنسيق على عرض القيمة.</p>
+<p>النص يصف، والرقم يُحسب، والتاريخ قيمة يتعامل معها Excel كتاريخ عند تعرفه الصحيح، والصيغة تبدأ بـ=.</p>
+<p>رقم الهاتف أو كود المنتج قد يحتوي أرقامًا لكنه <b>معرّف</b> لا تريد جمعه؛ نسقه Text قبل الإدخال كي لا يفقد صفر البداية.</p>
+<p>كتابة رمز العملة داخل نص مثل «50 جنيه» قد تمنع الحساب؛ اكتب 50 ثم اختر Currency من Number Format.</p>
+<p>الفاصل العشري وترتيب التاريخ يتأثران بإعدادات المنطقة.</p>
+<p>لتجنب لبس 3/4، أدخل تاريخًا واضحًا من اختيار التاريخ المتاح أو بصيغة تتعرف عليها نسختك ثم غيّر العرض إلى شكل يوضح الشهر.</p>
+<p>تغيير Number Format يغير العرض لا القيمة الأصلية عادة. 0.25 بتنسيق Percentage يظهر 25%، أما 25 كنسبة يظهر 2500%؛ النسبة ليست مجرد رمز يضاف.</p>
+<h3 id="lesson-09-topic-3">3. إدخال وتحرير وتحديد البيانات</h3>
+<p class="topic-goal"><b>في هذا الجزء:</b> أدخل بيانات الخلية وعدّلها وحدد نطاقًا قبل تنفيذ الأوامر.</p>
+<p class="steps-label">خطوات وأمثلة عملية</p>
+<ol class="topic-steps"><li>اكتب قيمة ثم Enter للنزول، أو Tab للانتقال يمينًا في الورقة الإنجليزية. لتحرير جزء من قيمة حدد الخلية ثم F2 أو انقر Formula bar؛ الكتابة مباشرة تستبدل المحتوى كله.</li><li>اضغط Esc لإلغاء تحرير لم تؤكده، وCtrl+Z للتراجع عن تغيير. Delete يمسح المحتوى مع بقاء الخلية؛ Home → Delete Cells يحذف خلايا ويحرك غيرها.</li><li>حدد نطاقًا بالسحب أو Shift مع الأسهم. Ctrl يتيح نطاقات غير متجاورة. انقر حرف العمود لتحديده أو رقم الصف لتحديده.</li><li>Ctrl+C ثم Ctrl+V للنسخ، وCtrl+X ثم Ctrl+V للنقل. انتبه عند اللصق فوق بيانات موجودة.</li><li>Home → Find &amp; Select → Find يبحث عن قيمة، وReplace يغيرها بعد مراجعة. لا تستبدل جزءًا شائعًا من كل البيانات دون نسخة محفوظة.</li></ol>
+<h3 id="lesson-09-topic-4">4. جدول تدريب جاهز</h3>
+<p class="topic-goal"><b>في هذا الجزء:</b> أدخل جدول المصروفات كما هو لتستخدمه في بقية التدريب.</p>
+<p>اكتب رؤوس الأعمدة في الصف 1، والبيانات في الصفوف 2–7. التاريخ هنا للتدريب؛ تأكد أن Excel فهمه كتاريخ، لا كنص.</p>
+<div class="course-table" tabindex="0" role="region" aria-label="جدول بيانات الدرس"><table><caption>نطاق A1:D7</caption><tr><th>Date</th><th>Item</th><th>Category</th><th>Amount</th></tr><tr><td>2026-11-01</td><td>مواصلات</td><td>تنقل</td><td>25</td></tr><tr><td>2026-11-02</td><td>كتاب</td><td>تعليم</td><td>80</td></tr><tr><td>2026-11-03</td><td>مواصلات</td><td>تنقل</td><td>15</td></tr><tr><td>2026-11-04</td><td>إنترنت</td><td>اتصالات</td><td>60</td></tr><tr><td>2026-11-05</td><td>أدوات</td><td>تعليم</td><td>40</td></tr><tr><td>2026-11-06</td><td>وجبة</td><td>طعام</td><td>30</td></tr></table></div>
+<p>قاعدة البيانات النظيفة: قيمة واحدة في الخلية، سجل واحد في الصف، نوع واحد في العمود، رؤوس واضحة، ولا صف أو عمود فارغ داخل القائمة.</p>
+<p>لا تدمج خلايا البيانات ولا تكتب إجماليًا في منتصفها.</p>
+<p>هذه القواعد تحفظ ارتباط كل بند بتاريخه ومبلغه أثناء الفرز.</p>
+<figure class="course-figure"><img src="assets/course/09.svg" alt="رؤوس أعمدة ثابتة وكل صف يمثل سجلًا واحدًا وكل عمود نوع بيانات واحدًا"><figcaption>رسم تعليمي لبنية جدول يمكن تحليله.</figcaption></figure>
+<p class="image-reference">صورة خارجية مرتبطة بالدرس: <a href="https://iiab.live/modules/en-gcf_learn_2021/media.gcflearnfree.org/ctassets/topics/175/cell_intro_1000.png">الصف والعمود والخلية في Excel</a> — المصدر: iiab.live (تحتاج اتصالًا بالإنترنت؛ قد تختلف الواجهة حسب الإصدار).</p>
+<h3 id="lesson-09-topic-5">5. الأعمدة والصفوف وAutoFill</h3>
+<p class="topic-goal"><b>في هذا الجزء:</b> تعامل مع الصفوف والأعمدة واستخدم التعبئة التلقائية بحذر.</p>
+<p class="steps-label">خطوات وأمثلة عملية</p>
+<ol class="topic-steps"><li>حدد A:D ثم انقر مزدوجًا الحد بين حرفي عمودين لعمل AutoFit. أو Home → Format → AutoFit Column Width. استخدم Row Height لتغيير الارتفاع.</li><li>حدد صفًا ثم Home → Insert → Insert Sheet Rows لإضافة صف فوقه. حدد عمودًا ثم Insert Sheet Columns لإضافة عمود قبله؛ الحذف من القائمة نفسها.</li><li>في نطاق فارغ اكتب 1 ثم 2 في خليتين متتاليتين، حددهما واسحب المربع الصغير Fill Handle. يفهم Excel التسلسل؛ سحب خلية واحدة قد يكرر القيمة بدل العد. راجع Auto Fill Options.</li><li>جرّب سلسلة أيام أو تواريخ. لا تسحب فوق بيانات تريد الاحتفاظ بها. النسخ والتسلسل عمليتان مختلفتان رغم استخدام المقبض نفسه.</li><li>View → Freeze Panes → Freeze Top Row يثبت العناوين عند التمرير. لتثبيت الصف الأول والعمود الأول حدد B2 ثم Freeze Panes؛ ما أعلى ويسار الخلية هو الذي يثبت. استخدم Unfreeze Panes للإلغاء.</li></ol>
+<h3 id="lesson-09-topic-6">6. التنسيق الأولي وإدارة الأوراق والفرز</h3>
+<p class="topic-goal"><b>في هذا الجزء:</b> نسّق البيانات ونظم الأوراق، ثم افرز الجدول مع إبقاء الصفوف مترابطة.</p>
+<p class="steps-label">خطوات وأمثلة عملية</p>
+<ol class="topic-steps"><li>حدد A2:A7 واختر Short Date، وD2:D7 ثم Currency أو Number. حدد الرؤوس Bold واستخدم Fill Color هادئًا.</li><li>Home → Format as Table يطبق نمط جدول؛ تحقق من النطاق ومن My table has headers. الحدود وحدها لا تحول النطاق إلى Table.</li><li>انقر يمينًا على Sheet1 → Rename وسمها Expenses. اضغط + لورقة ثانية وسمها Categories، واكتب أسماء الفئات في عمود واحد.</li><li>من قائمة الورقة Move or Copy اختر Create a copy لإنشاء نسخة تدريبية. أعد تسميتها قبل التعديل. حذف ورقة قد لا يقبل Undo، فلا تحذف الأصل أثناء التدريب.</li><li>لفرز آمن، حدد الجدول كاملًا أو انقر داخله إذا كان Table، ثم Data → Sort → Amount → Smallest to Largest. عند Expand selection وافق ليظل كل صف مرتبطًا. أول مبلغ سيكون 15 لبند المواصلات الموافق له.</li></ol>
+<h3 id="lesson-09-topic-7">7. الحفظ بصيغ مختلفة</h3>
+<p class="topic-goal"><b>في هذا الجزء:</b> احفظ المصنف واختر الصيغة حسب الحاجة، مع فهم حدود CSV.</p>
+<p>XLSX يحتفظ بالأوراق والصيغ والتنسيق. CSV ينقل جدول نصي من الورقة النشطة ولا يحتفظ بكل أوراق المصنف أو تنسيقاته؛ قد تتأثر التواريخ والأكواد عند إعادة فتحه. PDF نسخة عرض لا مصدر حساب.</p>
+<p>احفظ الأصل XLSX أولًا ثم Save As/Export للصيغة المطلوبة.</p>
+<p>الملف المحلي لا يحفظ تلقائيًا لمجرد أن Excel مفتوح.</p>
+<h3 id="lesson-09-shortcuts">اختصارات مهمة في هذا الدرس</h3>
+<p>الاختصار طريقة أسرع لتنفيذ أمر؛ استخدمه في البرنامج أو المكان المذكور بعد تحديد العنصر المطلوب.</p>
+<div class="course-table" tabindex="0" role="region" aria-label="جدول بيانات الدرس"><table><caption>الاختصار ووظيفته ومتى تستخدمه</caption><tr><th>الاختصار</th><th>الوظيفة</th><th>مكان الاستخدام</th></tr><tr><td><kbd>F2</kbd></td><td>تحرير محتوى الخلية</td><td>حدد الخلية في Excel أولًا.</td></tr><tr><td><kbd>Ctrl + S</kbd></td><td>حفظ المصنف</td><td>احفظ التغييرات أثناء التدريب.</td></tr></table></div>
+<section class="complete-practice"><h3 id="lesson-09-topic-8">تطبيق ونتيجة</h3><p>أنشئ الجدول السابق، وورقة Categories، ونسخة Expenses_Copy. نسق الأصل ورتبه حسب التاريخ، وجمد الرأس. في النسخة جرّب الفرز بالمبلغ ثم امسح قيمة تدريبية وتراجع. احفظ وأغلق وأعد فتح المصنف.</p><p><b>التحقق:</b> توجد 6 سجلات و4 أعمدة في الأصل، Amount أرقام قابلة للجمع، إجماليها اليدوي 250.</p>
+<p>عند تحديد الأرقام قد يعرض Status bar مجموعًا؛ هذا تحقق مساعد لا بديلًا عن تعلم SUM في الدرس القادم.</p>
+<p>كود <code>010123</code> في خلية Text منفصلة يجب أن يبقى بصفره.</p></section>
+<p><b>حل المشاكل:</b> #### غالبًا عمود ضيق أو تاريخ/وقت غير قابل للعرض؛ وسّع العمود وافحص القيمة.</p>
+<p>نص طويل مختفٍ قد يحتاج Wrap Text أو عرضًا أكبر.</p>
+<p>رقم بلا صفر بداية يحتاج إدخاله كنص؛ تغيير التنسيق بعد فقد الصفر لا يعيد قيمة لا يعرفها Excel.</p>
+<p class="mastery-check"><b>الإتقان:</b> تبني قائمة نظيفة، تحدد وتحرر وتنسخ، تدير أوراقًا وصفوفًا وأعمدة، وتختار صيغة حفظ مناسبة.</p>
+<p class="course-sources">مراجع: <a href="https://icdl.org/wp-content/uploads/ICDL-Spreadsheets-Syllabus-6.0.pdf">Spreadsheets 6.0</a>؛ <a href="https://support.microsoft.com/excel">دليل Excel الرسمي</a>.</p>
+</section>
+<!-- COURSE-CONTENT-END -->
+        
+<section class="card">
+            <div class="section-title"><span class="n">02</span>
+                <div><small>خلاصة ثابتة للمراجعة في البيت</small>
+                    <h2>خلاصة للمراجعة</h2>
+                </div>
+            </div>
+            <div class="visual">
+                <div class="board">
+                    <h3>✦ اكتب وافتكر</h3>
+                    <ul>
+                        <li>Workbook = ملف • Worksheet = ورقة • Cell = خلية • Range = نطاق</li>
+                        <li>A1 = Column A + Row 1</li>
+                        <li>التنسيق يعرض القيمة؛ لا تغيّر البيانات لمجرد شكلها.</li>
+                        <li>جدول نظيف = Headers + أعمدة متجانسة + بدون فراغات عشوائية.</li>
+                    </ul>
+                </div>
+                
+            </div>
+        </section>
+        <section class="two" id="student-practice">
+            <div class="card">
+                <div class="section-title"><span class="n">03</span>
+                    <div><small>نفّذ بإيدك</small>
+                        <h2>تطبيق داخل الحصة</h2>
+                    </div>
+                </div>
+                <ol class="steps">
+                    <li>أنشئ جدول مبيعات: Date, Product, Qty, Unit Price.</li>
+                    <li>أدخل 10 صفوف بيانات.</li>
+                    <li>طبّق Date على التاريخ وCurrency على السعر.</li>
+                    <li>غيّر عرض الأعمدة واستخدم Borders خفيفة.</li>
+                    <li>أنشئ Sheet ثانية باسم Notes ثم أعد تسميتها.</li>
+                </ol><button class="reveal" onclick="toggleAnswer(this)">الإجابة النموذجية</button>
+                <div class="answer"><b>الناتج النموذجي:</b> نفّذ البنود بالترتيب وتأكد أن كل خطوة أنت قادر تكررها على
+                    مثال مختلف بدون تقليد حرفي. إذا كانت النتيجة ملفًا، استخدم اسمًا واضحًا واحفظه في مجلد الدرس.</div>
+            </div>
+            <div class="card homework">
+                <div class="section-title"><span class="n">🏠</span>
+                    <div><small>مرتبط بموضوع الدرس</small>
+                        <h2>جدول مصروفات شهرية</h2>
+                    </div>
+                </div>
+                <ol class="steps">
+                    <li>أنشئ Workbook باسم Monthly_Expenses.xlsx.</li>
+                    <li>Sheet باسم Expenses بأعمدة Date, Category, Description, Amount.</li>
+                    <li>أدخل 15 عملية على الأقل.</li>
+                    <li>طبّق Date وCurrency وتنسيق Header واضح.</li>
+                    <li>أنشئ Sheet ثانية باسم Categories تحتوي قائمة بالفئات فقط.</li>
+                </ol>
+                <div class="deliver"><b>التسليم:</b> StudentName_L09_Monthly_Expenses.xlsx</div>
+                <h3>معايير التقييم</h3>
+                <div class="rubric"><span>هيكل البيانات 30%</span><span>التنسيق الصحيح 25%</span><span>عدد/جودة البيانات
+                        25%</span><span>إدارة Sheets وأسماء واضحة 20%</span></div><button class="reveal"
+                    onclick="toggleAnswer(this)">الناتج/الإجابة النموذجية للواجب</button>
+                <div class="answer">ملف Excel بجدول متصل، عمود Amount رقمي، Date كتاريخ، Headers واضحة، وSheet ثانية
+                    منظمة.</div>
+            </div>
+        </section>
+        <section class="card" id="student-summary">
+            <div class="section-title"><span class="n">04</span>
+                <div><small>قبل الامتحان أو المراجعة</small>
+                    <h2>ملخص المذاكرة</h2>
+                </div>
+            </div>
+            <div class="summary-grid">
+                <div>✓ Cell لها عنوان مثل A1، وRange مجموعة خلايا.</div>
+                <div>✓ كل عمود يفضل أن يحتوي نوع بيانات متجانس.</div>
+                <div>✓ Number Format مهم لعرض التاريخ والعملة والنسب.</div>
+                <div>✓ Workbook قد يحتوي عدة Worksheets.</div>
+            </div>
+            <h3>مصطلحات الدرس</h3>
+            <div class="vocab">
+                <div class="term"><b>Workbook</b><br>ملف Excel.</div>
+                <div class="term"><b>Worksheet</b><br>ورقة داخل الملف.</div>
+                <div class="term"><b>Cell</b><br>خلية عند تقاطع صف وعمود.</div>
+                <div class="term"><b>Range</b><br>مجموعة خلايا.</div>
+                <div class="term"><b>Number Format</b><br>طريقة عرض رقم/تاريخ/عملة/نسبة.</div>
+            </div>
+        </section>
+        <section class="card" id="student-quiz">
+            <div class="section-title"><span class="n">05</span>
+                <div><small>حاول أولًا ثم افتح الإجابة</small>
+                    <h2>اختيار من متعدد</h2>
+                </div>
+            </div>
+            <div class="qgrid">
+                <div class="q">
+                    <h4>1. ما A1؟</h4>
+                    <div class="choices"><button class="choice" data-correct="false" onclick="checkChoice(this)">A — اسم
+                            Workbook</button><button class="choice" data-correct="true" onclick="checkChoice(this)">B —
+                            عنوان Cell</button><button class="choice" data-correct="false" onclick="checkChoice(this)">C
+                            — اسم Chart</button><button class="choice" data-correct="false"
+                            onclick="checkChoice(this)">D — امتداد Word</button></div>
+                    <div class="feedback"></div><button class="reveal" onclick="toggleAnswer(this)">الإجابة
+                        النموذجية</button>
+                    <div class="answer"><b>الإجابة:</b> عنوان Cell<br><b>السبب:</b> A1 = العمود A والصف 1.</div>
+                </div>
+                <div class="q">
+                    <h4>2. مجموعة A1:C10 تسمى؟</h4>
+                    <div class="choices"><button class="choice" data-correct="true" onclick="checkChoice(this)">A —
+                            Range</button><button class="choice" data-correct="false" onclick="checkChoice(this)">B —
+                            Router</button><button class="choice" data-correct="false" onclick="checkChoice(this)">C —
+                            Footer</button><button class="choice" data-correct="false" onclick="checkChoice(this)">D —
+                            Theme</button></div>
+                    <div class="feedback"></div><button class="reveal" onclick="toggleAnswer(this)">الإجابة
+                        النموذجية</button>
+                    <div class="answer"><b>الإجابة:</b> Range<br><b>السبب:</b> Range مجموعة خلايا.</div>
+                </div>
+                <div class="q">
+                    <h4>3. أفضل تنسيق لمبلغ مالي؟</h4>
+                    <div class="choices"><button class="choice" data-correct="true" onclick="checkChoice(this)">A —
+                            Currency/Accounting</button><button class="choice" data-correct="false"
+                            onclick="checkChoice(this)">B — Date</button><button class="choice" data-correct="false"
+                            onclick="checkChoice(this)">C — Text دائمًا</button><button class="choice"
+                            data-correct="false" onclick="checkChoice(this)">D — Percentage</button></div>
+                    <div class="feedback"></div><button class="reveal" onclick="toggleAnswer(this)">الإجابة
+                        النموذجية</button>
+                    <div class="answer"><b>الإجابة:</b> Currency/Accounting<br><b>السبب:</b> يعرض العملة بصورة مناسبة.
+                    </div>
+                </div>
+                <div class="q">
+                    <h4>4. Workbook يحتوي؟</h4>
+                    <div class="choices"><button class="choice" data-correct="true" onclick="checkChoice(this)">A —
+                            Worksheets</button><button class="choice" data-correct="false" onclick="checkChoice(this)">B
+                            — Emails فقط</button><button class="choice" data-correct="false"
+                            onclick="checkChoice(this)">C — Slides فقط</button><button class="choice"
+                            data-correct="false" onclick="checkChoice(this)">D — Folders فقط</button></div>
+                    <div class="feedback"></div><button class="reveal" onclick="toggleAnswer(this)">الإجابة
+                        النموذجية</button>
+                    <div class="answer"><b>الإجابة:</b> Worksheets<br><b>السبب:</b> Workbook ملف Excel وقد يحتوي أوراقًا
+                        متعددة.</div>
+                </div>
+            </div>
+        </section>
+        <section class="card">
+            <div class="section-title"><span class="n">06</span>
+                <div><small>صح أم خطأ</small>
+                    <h2>تثبيت المفاهيم</h2>
+                </div>
+            </div>
+            <div class="qgrid">
+                <div class="q">
+                    <h4>1. Cell لها عنوان مثل A1، وRange مجموعة خلايا.</h4>
+                    <div class="choices"><button class="choice" data-correct="true"
+                            onclick="checkChoice(this)">صح</button><button class="choice" data-correct="false"
+                            onclick="checkChoice(this)">خطأ</button></div>
+                    <div class="feedback"></div><button class="reveal" onclick="toggleAnswer(this)">الإجابة
+                        النموذجية</button>
+                    <div class="answer"><b>الإجابة:</b> صح<br>العبارة تتفق مع الفكرة الأساسية في الدرس.</div>
+                </div>
+                <div class="q">
+                    <h4>2. يمكن إتقان هذا الدرس من غير أي تطبيق عملي.</h4>
+                    <div class="choices"><button class="choice" data-correct="false"
+                            onclick="checkChoice(this)">صح</button><button class="choice" data-correct="true"
+                            onclick="checkChoice(this)">خطأ</button></div>
+                    <div class="feedback"></div><button class="reveal" onclick="toggleAnswer(this)">الإجابة
+                        النموذجية</button>
+                    <div class="answer"><b>الإجابة:</b> خطأ<br>المهارات الرقمية تحتاج تطبيقًا فعليًا وليس قراءة فقط.
+                    </div>
+                </div>
+                <div class="q">
+                    <h4>3. من الأفضل مراجعة النتيجة النهائية قبل تسليمها أو استخدامها.</h4>
+                    <div class="choices"><button class="choice" data-correct="true"
+                            onclick="checkChoice(this)">صح</button><button class="choice" data-correct="false"
+                            onclick="checkChoice(this)">خطأ</button></div>
+                    <div class="feedback"></div><button class="reveal" onclick="toggleAnswer(this)">الإجابة
+                        النموذجية</button>
+                    <div class="answer"><b>الإجابة:</b> صح<br>المراجعة تكشف أخطاء المحتوى أو التنسيق أو الإعدادات.</div>
+                </div>
+            </div>
+        </section>
+        <section class="card">
+            <div class="section-title"><span class="n">07</span>
+                <div><small>أسئلة مقالية وتفسير</small>
+                    <h2>اكتب بأسلوبك</h2>
+                </div>
+            </div>
+            <div class="qgrid">
+                <div class="q essay">
+                    <h4>اشرح أهم فكرة في هذا الدرس بكلماتك، ثم اذكر مثالًا من الدراسة أو العمل.</h4>
+                    <div class="writebox">اكتب إجابتك هنا على ورقة/مذكرة أو جاوب شفهيًا قبل فتح النموذج…</div><button
+                        class="reveal" onclick="toggleAnswer(this)">الإجابة النموذجية</button>
+                    <div class="answer">الإجابة النموذجية يجب أن تشرح فكرة أساسية من الدرس مثل: Cell لها عنوان مثل A1،
+                        وRange مجموعة خلايا.، ثم تربطها بموقف عملي واضح بدل تكرار التعريف فقط.</div>
+                </div>
+                <div class="q essay">
+                    <h4>لو زميل غاب عن الحصة، اكتب له خطوات مختصرة يبدأ بها لتطبيق مهارة أساسية من الدرس.</h4>
+                    <div class="writebox">اكتب إجابتك هنا على ورقة/مذكرة أو جاوب شفهيًا قبل فتح النموذج…</div><button
+                        class="reveal" onclick="toggleAnswer(this)">الإجابة النموذجية</button>
+                    <div class="answer">إجابة نموذجية: يبدأ بقراءة الأهداف والملخص، ثم ينفذ التطبيق العملي بالترتيب.
+                        يمكن استخدام هذا المسار: أنشئ جدول مبيعات: Date, Product, Qty, Unit Price. → أدخل 10 صفوف
+                        بيانات. → طبّق Date على التاريخ وCurrency على السعر.. المهم ذكر خطوات قابلة للتنفيذ والتحقق من
+                        النتيجة.</div>
+                </div>
+            </div>
+        </section>
+        <section class="card refs">
+            <div class="section-title"><span class="n">↗</span>
+                <div><small>للمراجعة الإضافية</small>
+                    <h2>مراجع وروابط موثوقة</h2>
+                </div>
+            </div><a href="https://icdl.org/workforce/spreadsheets/" target="_blank" rel="noopener">ICDL
+                Spreadsheets</a><a href="https://support.microsoft.com/excel" target="_blank" rel="noopener">Microsoft
+                Excel Help</a>
+        </section>
+        
+    </main>
+    <footer class="footer">
+        <div class="footerin">
+            <div><b>محمد الشوره</b><br><small>Computer Skills & Microsoft Office — MRECode • MRECode</small></div><a
+                href="https://wa.me/201553668845" target="_blank" rel="noopener">واتساب: 01553668845</a>
+        </div>
+    </footer>
+    <nav class="mobile-nav"><a href="MRECode_Student_Lesson_08_Word_Integrated_Project_Documents_Review.html">الدرس
+            السابق</a><span>9 / 16</span><a class="primary"
+            href="MRECode_Student_Lesson_10_Excel_Formulas_Functions_References.html">الدرس التالي</a></nav>
+    <script>
+        function toggleAnswer(btn) { const a = btn.nextElementSibling; if (!a) return; a.classList.toggle('show'); btn.textContent = a.classList.contains('show') ? 'إخفاء الإجابة النموذجية' : 'الإجابة النموذجية'; }
+        function checkChoice(btn) { const q = btn.closest('.q'); if (!q || q.dataset.done === '1') return; q.dataset.done = '1'; const ok = btn.dataset.correct === 'true'; q.querySelectorAll('.choice').forEach(x => { x.classList.add('locked'); if (x.dataset.correct === 'true') x.classList.add('correct') }); if (!ok) btn.classList.add('wrong'); const f = q.querySelector('.feedback'); if (f) { f.textContent = ok ? '✓ إجابة صحيحة. يمكنك فتح الإجابة النموذجية لقراءة السبب.' : '✗ الإجابة غير صحيحة. افتح الإجابة النموذجية واقرأ السبب.'; f.className = 'feedback ' + (ok ? 'ok' : 'bad') } }
+    </script>
+</body>
+
+</html>

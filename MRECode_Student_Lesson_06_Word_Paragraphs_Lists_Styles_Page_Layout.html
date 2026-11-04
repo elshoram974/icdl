@@ -1,0 +1,1145 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+    <meta name="theme-color" content="#2855d9">
+    <meta name="format-detection" content="telephone=no">
+    <title>الدرس 06 — Microsoft Word 2 — الفقرات والقوائم والـStyles وتخطيط الصفحة | Computer Skills & Microsoft Office
+        — MRECode</title>
+    <style>
+        :root {
+            --bg: #f5f7fb;
+            --surface: #fff;
+            --ink: #172033;
+            --muted: #657084;
+            --line: #e1e6ef;
+            --brand: #2855d9;
+            --brand2: #6338c6;
+            --green: #0b7a53;
+            --red: #b42318;
+            --amber: #a15c00;
+            --cyan: #087f9c;
+            --radius: 20px;
+            --shadow: 0 14px 38px rgba(20, 34, 66, .08)
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        html {
+            scroll-behavior: smooth
+        }
+
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+            background: var(--bg);
+            color: var(--ink);
+            line-height: 1.85
+        }
+
+        .top {
+            position: sticky;
+            top: 0;
+            z-index: 30;
+            background: rgba(255, 255, 255, .95);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--line)
+        }
+
+        .topin {
+            width: min(1100px, calc(100% - 28px));
+            margin: auto;
+            min-height: 64px;
+            display: flex;
+            align-items: center;
+            gap: 10px
+        }
+
+        .brand {
+            font-weight: 900;
+            margin-left: auto
+        }
+
+        .brand small {
+            display: block;
+            color: var(--muted);
+            font-weight: 600;
+            font-size: 11px
+        }
+
+        .top a,
+        .top button {
+            border: 1px solid var(--line);
+            background: #fff;
+            color: var(--ink);
+            text-decoration: none;
+            padding: 8px 11px;
+            border-radius: 11px;
+            font-weight: 700
+        }
+
+        .top a.primary {
+            background: var(--brand);
+            color: #fff;
+            border-color: var(--brand)
+        }
+
+        .wrap {
+            width: min(1100px, calc(100% - 28px));
+            margin: auto;
+            padding: 24px 0 90px
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #13204a, #2855d9 55%, #6338c6);
+            color: #fff;
+            border-radius: 28px;
+            padding: 38px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            position: relative
+        }
+
+        .hero:after {
+            content: "";
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: #ffffff10;
+            left: -110px;
+            top: -150px
+        }
+
+        .eyebrow {
+            font-size: 13px;
+            color: #dfe6ff;
+            font-weight: 800
+        }
+
+        .hero h1 {
+            font-size: clamp(29px, 5vw, 54px);
+            line-height: 1.18;
+            margin: 7px 0 12px
+        }
+
+        .hero p {
+            max-width: 850px;
+            color: #eef2ff;
+            margin: 0
+        }
+
+        .chips {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 18px
+        }
+
+        .chip {
+            background: #ffffff17;
+            border: 1px solid #ffffff2b;
+            padding: 7px 10px;
+            border-radius: 999px;
+            font-size: 12px
+        }
+
+        .notice {
+            margin-top: 14px;
+            background: #fff9e9;
+            border: 1px solid #f3dda0;
+            color: #654400;
+            border-radius: 16px;
+            padding: 13px 15px
+        }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 24px;
+            margin-top: 18px
+        }
+
+        .section-title {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            margin-bottom: 12px
+        }
+
+        .section-title .n {
+            width: 42px;
+            height: 42px;
+            display: grid;
+            place-items: center;
+            border-radius: 13px;
+            background: #edf2ff;
+            color: var(--brand);
+            font-weight: 900;
+            flex: 0 0 auto
+        }
+
+        .section-title h2 {
+            margin: 0;
+            font-size: clamp(21px, 3vw, 28px)
+        }
+
+        .section-title small {
+            color: var(--muted)
+        }
+
+        .leadq {
+            background: linear-gradient(135deg, #fff7df, #fff);
+            border-color: #f1d68f
+        }
+
+        .question-text {
+            font-size: 20px;
+            font-weight: 850;
+            margin: 7px 0 14px
+        }
+
+        .reveal {
+            border: 0;
+            background: #172033;
+            color: #fff;
+            border-radius: 11px;
+            padding: 9px 13px;
+            font-weight: 800
+        }
+
+        .answer {
+            display: none;
+            margin-top: 12px;
+            border-radius: 14px;
+            background: #edf9f3;
+            border: 1px solid #bce5d1;
+            padding: 14px;
+            color: #15533d
+        }
+
+        .answer.show {
+            display: block
+        }
+
+        .objectives {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 9px
+        }
+
+        .objective {
+            background: #f8faff;
+            border: 1px solid #e5eafb;
+            border-radius: 14px;
+            padding: 12px
+        }
+
+        .objective:before {
+            content: "✓";
+            color: var(--green);
+            font-weight: 900;
+            margin-left: 7px
+        }
+
+        .lesson-body .topic {
+            border-top: 1px dashed var(--line);
+            padding-top: 18px;
+            margin-top: 18px
+        }
+
+        .lesson-body .topic:first-child {
+            border-top: 0;
+            padding-top: 0;
+            margin-top: 0
+        }
+
+        .lesson-body h3 {
+            font-size: 22px;
+            margin: 0 0 6px;
+            color: #203b8e
+        }
+
+        .lesson-body p {
+            margin: 6px 0 10px
+        }
+
+        .lesson-body ul {
+            margin-top: 7px
+        }
+
+        .blue {
+            color: #1558b0
+        }
+
+        .purple {
+            color: #6b37ba
+        }
+
+        .note {
+            background: #f1f6ff;
+            border-right: 4px solid var(--brand);
+            padding: 12px 14px;
+            border-radius: 10px;
+            margin: 10px 0
+        }
+
+        .note.warning {
+            background: #fff7df;
+            border-color: #e6a700
+        }
+
+        .note.danger {
+            background: #fff0ee;
+            border-color: #d92d20
+        }
+
+        .flow {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+            margin: 14px 0
+        }
+
+        .flow b {
+            background: #eef3ff;
+            border: 1px solid #d8e2ff;
+            padding: 9px 11px;
+            border-radius: 12px
+        }
+
+        .flow span {
+            color: var(--brand);
+            font-weight: 900
+        }
+
+        kbd,
+        code {
+            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+            background: #f2f4f7;
+            border: 1px solid #e2e6ec;
+            border-radius: 6px;
+            padding: 2px 5px;
+            direction: ltr;
+            display: inline-block
+        }
+
+        .visual {
+            display: grid;
+            grid-template-columns: 1.1fr .9fr;
+            gap: 16px;
+            align-items: stretch
+        }
+
+        .board {
+            background: #112017;
+            color: #f4fff7;
+            border-radius: 18px;
+            padding: 22px;
+            min-height: 100%;
+            box-shadow: inset 0 0 0 1px #ffffff0d
+        }
+
+        .board h3 {
+            margin-top: 0;
+            color: #a8f0bd
+        }
+
+        .board ul {
+            padding-right: 20px
+        }
+
+        .board li {
+            margin: 10px 0
+        }
+
+        .board b {
+            color: #ffec99
+        }
+
+        .figure {
+            margin: 0;
+            border-radius: 18px;
+            overflow: hidden;
+            background: #e9eef7;
+            border: 1px solid var(--line);
+            position: relative
+        }
+
+        .figure img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            min-height: 260px;
+            object-fit: cover
+        }
+
+        .figure figcaption {
+            background: #fff;
+            padding: 9px 12px;
+            font-size: 11px;
+            color: var(--muted)
+        }
+
+        .figure figcaption a {
+            color: var(--brand)
+        }
+
+        .imgfallback {
+            display: none;
+            padding: 30px
+        }
+
+        .figure.failed img {
+            display: none
+        }
+
+        .figure.failed .imgfallback {
+            display: block
+        }
+
+        .two {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px
+        }
+
+        .steps {
+            counter-reset: s
+        }
+
+        .steps li {
+            margin: 10px 0
+        }
+
+        .homework {
+            border-right: 5px solid #805ad5;
+            background: #fff
+        }
+
+        .deliver {
+            background: #f7f0ff;
+            border: 1px dashed #c9a9ef;
+            border-radius: 12px;
+            padding: 10px 12px;
+            margin-top: 12px
+        }
+
+        .rubric {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 8px;
+            margin-top: 12px
+        }
+
+        .rubric span {
+            background: #faf7ff;
+            border: 1px solid #eadffc;
+            border-radius: 10px;
+            padding: 8px
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 8px
+        }
+
+        .summary-grid div {
+            background: #f7fafc;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            padding: 11px
+        }
+
+        .vocab {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 8px
+        }
+
+        .term {
+            background: #f8faff;
+            border: 1px solid #e4e9f5;
+            border-radius: 12px;
+            padding: 10px
+        }
+
+        .term b {
+            color: #284bad
+        }
+
+        .qgrid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px
+        }
+
+        .q {
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            padding: 16px;
+            background: #fff
+        }
+
+        .q h4 {
+            margin: 0 0 12px;
+            font-size: 17px
+        }
+
+        .choices {
+            display: grid;
+            gap: 7px
+        }
+
+        .choice {
+            border: 1px solid #d9e0ec;
+            background: #f9fbff;
+            border-radius: 10px;
+            padding: 9px 11px;
+            text-align: right
+        }
+
+        .choice:hover {
+            border-color: #9fb3ed
+        }
+
+        .choice.correct {
+            background: #eaf8f1;
+            border-color: #8ad1b0
+        }
+
+        .choice.wrong {
+            background: #fff0ee;
+            border-color: #ef9b92
+        }
+
+        .choice.locked {
+            pointer-events: none
+        }
+
+        .feedback {
+            font-size: 13px;
+            font-weight: 800;
+            margin-top: 8px
+        }
+
+        .feedback.ok {
+            color: var(--green)
+        }
+
+        .feedback.bad {
+            color: var(--red)
+        }
+
+        .q .reveal {
+            margin-top: 10px;
+            background: #334155
+        }
+
+        .essay {
+            background: #fcfcff
+        }
+
+        .writebox {
+            border: 1px dashed #b9c3d3;
+            border-radius: 12px;
+            min-height: 90px;
+            padding: 12px;
+            color: #97a0af;
+            margin: 10px 0
+        }
+
+        .refs a {
+            display: block;
+            color: var(--brand);
+            margin: 5px 0;
+            word-break: break-word
+        }
+
+        .footer {
+            background: #0f172a;
+            color: #dbe5f4;
+            padding: 24px 14px;
+            margin-top: 30px
+        }
+
+        .footerin {
+            width: min(1100px, calc(100% - 20px));
+            margin: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap
+        }
+
+        .footer a {
+            color: #fff;
+            background: #1f9d65;
+            text-decoration: none;
+            font-weight: 900;
+            padding: 10px 14px;
+            border-radius: 12px
+        }
+
+        .mobile-nav {
+            display: none
+        }
+
+        .printonly {
+            display: none
+        }
+
+        @media(max-width:760px) {
+            body {
+                line-height: 1.75
+            }
+
+            .topin {
+                width: calc(100% - 18px);
+                min-height: 58px
+            }
+
+            .top .brand {
+                font-size: 13px
+            }
+
+            .top .brand small {
+                display: none
+            }
+
+            .top a:not(.primary) {
+                display: none
+            }
+
+            .wrap {
+                width: calc(100% - 18px);
+                padding-top: 12px
+            }
+
+            .hero {
+                border-radius: 20px;
+                padding: 24px 18px
+            }
+
+            .hero h1 {
+                font-size: 31px
+            }
+
+            .card {
+                padding: 17px;
+                border-radius: 16px
+            }
+
+            .objectives,
+            .two,
+            .qgrid,
+            .summary-grid,
+            .vocab,
+            .rubric,
+            .visual {
+                grid-template-columns: 1fr
+            }
+
+            .figure img {
+                min-height: 190px
+            }
+
+            .question-text {
+                font-size: 18px
+            }
+
+            .section-title h2 {
+                font-size: 21px
+            }
+
+            .lesson-body h3 {
+                font-size: 19px
+            }
+
+            .footer {
+                padding-bottom: 82px
+            }
+
+            .mobile-nav {
+                position: fixed;
+                display: grid;
+                grid-template-columns: 1fr auto 1fr;
+                align-items: center;
+                bottom: 0;
+                left: 0;
+                right: 0;
+                z-index: 50;
+                background: #fff;
+                border-top: 1px solid var(--line);
+                padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
+                gap: 8px
+            }
+
+            .mobile-nav a {
+                text-decoration: none;
+                text-align: center;
+                background: #f1f4f9;
+                color: #172033;
+                border-radius: 10px;
+                padding: 9px 5px;
+                font-weight: 800;
+                font-size: 12px
+            }
+
+            .mobile-nav a.primary {
+                background: var(--brand);
+                color: #fff
+            }
+
+            .mobile-nav span {
+                text-align: center;
+                font-size: 11px;
+                color: var(--muted)
+            }
+        }
+
+        @media(max-width:390px) {
+            .hero h1 {
+                font-size: 27px
+            }
+
+            .chips {
+                gap: 5px
+            }
+
+            .chip {
+                font-size: 10px;
+                padding: 5px 7px
+            }
+
+            .card {
+                padding: 14px
+            }
+
+            .section-title .n {
+                width: 36px;
+                height: 36px
+            }
+
+            .top a.primary {
+                font-size: 11px;
+                padding: 7px 8px
+            }
+        }
+
+        @media print {
+
+            .top,
+            .mobile-nav,
+            .reveal,
+            .choice,
+            .footer a {
+                display: none !important
+            }
+
+            body {
+                background: #fff
+            }
+
+            .wrap {
+                width: 100%;
+                padding: 0
+            }
+
+            .hero,
+            .card {
+                box-shadow: none;
+                break-inside: avoid
+            }
+
+            .answer {
+                display: block !important
+            }
+
+            .figure img {
+                max-height: 360px
+            }
+
+            .printonly {
+                display: block
+            }
+        }
+    </style>
+<script>document.documentElement.classList.add("access-checking");</script><style>html.access-checking body{visibility:hidden}</style><script src="access-control.js" defer></script><style id="student-path-style">.student-path h2{margin:0 0 10px;font-size:1.15rem}.student-path ol{display:flex;flex-wrap:wrap;gap:8px 24px;margin:0;padding-inline-start:24px}.student-path li{padding:4px}.student-path a{color:#2855d9;font-weight:700}#student-practice,#student-summary,#student-quiz{scroll-margin-top:80px}.two{grid-template-columns:1fr!important}</style>
+<style id="course-content-style">
+.syllabus-coverage{scroll-margin-top:80px;overflow-wrap:anywhere}
+.syllabus-coverage h2{line-height:1.5;margin:0 0 20px}
+.syllabus-coverage h3{margin:30px 0 12px;padding-top:14px;border-top:1px solid #e1e6ef;color:#203b8e;line-height:1.6}
+.syllabus-coverage p,.syllabus-coverage li{line-height:1.95}
+.syllabus-coverage li{margin:9px 0}
+.syllabus-coverage ol,.syllabus-coverage ul{padding-inline-start:26px;padding-inline-end:8px}
+.syllabus-coverage code,.syllabus-coverage kbd{direction:ltr;unicode-bidi:isolate;display:inline-block;max-width:100%;white-space:normal;overflow-wrap:anywhere;background:#edf2fa;border:1px solid #dfe5ef;border-radius:5px;padding:2px 5px;font-family:ui-monospace,SFMono-Regular,monospace;font-size:.92em}
+.course-table{max-width:100%;overflow-x:auto;margin:18px 0;border:1px solid #dfe5ef;border-radius:10px}
+.syllabus-coverage table{border-collapse:collapse;width:100%;min-width:480px;margin:0;font-size:.95em}
+.syllabus-coverage caption{text-align:right;font-weight:700;padding:12px;background:#f8faff}
+.syllabus-coverage td,.syllabus-coverage th{padding:11px;border:1px solid #e1e6ef;vertical-align:top;text-align:right}
+.syllabus-coverage th{background:#edf2ff;color:#203b8e}
+.course-figure{margin:24px 0;background:#f8faff;border:1px solid #dfe5ef;border-radius:14px;overflow-x:auto}
+.course-figure img{display:block;width:100%;min-width:560px;height:auto;object-fit:contain}
+.course-figure figcaption{padding:12px 16px;font-size:.9em;color:#526078;min-width:0}
+.syllabus-coverage .complete-practice{padding:18px;background:#eff8f4;border:1px solid #b9decf;border-radius:12px;margin:24px 0}
+.syllabus-coverage .complete-practice h3{margin-top:0;border:0;padding-top:0;color:#176448}
+.syllabus-coverage blockquote{margin:16px 0;padding:16px;border-right:4px solid #5575bd;background:#f1f5ff}
+.mastery-check{background:#fff7e6;border-right:4px solid #b8871a;padding:14px}
+.course-sources{font-size:.9em;border-top:1px solid #dfe5ef;padding-top:14px}
+.course-sources a{color:#2855d9}
+.visual{grid-template-columns:1fr!important}
+.course-reader-note{background:#edf2ff;border-right:4px solid #2855d9;padding:14px;margin:18px 0;border-radius:8px}
+.teacher-action{border-right:4px solid #805ad5;background:#f7f3ff;padding:20px;border-radius:12px;margin:20px 0;overflow-wrap:anywhere}
+.teacher-action h3{color:#493079;margin:16px 0 6px}
+.teacher-toc{display:flex;flex-wrap:wrap;gap:8px}
+.teacher-toc a{display:inline-block;padding:8px 12px;background:#edf2ff;border-radius:8px}
+@media(max-width:760px){.syllabus-coverage h3{font-size:20px}.syllabus-coverage .complete-practice{padding:12px}.course-reader-note{font-size:14px}}
+@media print{.syllabus-coverage,.teacher-action{break-inside:auto!important;box-shadow:none!important}.syllabus-coverage h2,.syllabus-coverage h3{break-after:avoid}.syllabus-coverage table{min-width:0;font-size:10pt}.course-table{overflow:visible}.course-figure{break-inside:avoid}.course-figure img{min-width:0;max-height:280px}.syllabus-coverage code{white-space:normal}.teacher-toc{display:none}}
+
+.lesson-toc{background:#f4f7ff;border:1px solid #dfe5ef;border-radius:12px;padding:14px 18px;margin:20px 0}.syllabus-coverage .lesson-toc h3{border:0;padding:0;margin:0 0 8px}.lesson-toc ol{columns:2;column-gap:28px;margin:0}.lesson-toc li{break-inside:avoid}.lesson-toc a,.image-reference a{color:#2855d9}.syllabus-coverage h3[id]{scroll-margin-top:85px}.image-reference{background:#f4f7ff;padding:12px 16px;border-radius:8px}@media(max-width:760px){.lesson-toc ol{columns:1}}@media print{.lesson-toc{display:none}}
+
+/* Clear separation between concepts, worked steps and practice. */
+.syllabus-coverage h3[id^="lesson-"]{background:#f0f4ff;border:1px solid #dce5f6;border-right:5px solid #315bc0;border-radius:10px;padding:12px 16px;margin:36px 0 12px}.syllabus-coverage .topic-goal{color:#344568;background:#f8faff;border-radius:8px;padding:10px 14px;margin:10px 0 18px}.syllabus-coverage .steps-label{font-weight:700;color:#176448;margin:20px 0 4px}.syllabus-coverage .topic-steps{background:#f5faf7;border:1px solid #dbeee3;border-radius:10px;padding:12px 40px 12px 18px;margin:6px 0 20px}.syllabus-coverage .topic-steps li{padding:4px 0}.syllabus-coverage .complete-practice h3{background:transparent;border:0;padding:0}.syllabus-coverage p{margin-block:10px 14px}
+</style>
+</head>
+
+<body>
+    <header class="top">
+        <div class="topin">
+            <div class="brand">Computer Skills & Microsoft Office — MRECode<small>Student Lesson 06</small></div><a
+                href="index.html">كل الدروس</a><a class="primary" href="https://wa.me/201553668845" target="_blank"
+                rel="noopener">تواصل</a>
+        </div>
+    </header>
+    <main class="wrap">
+        <section class="hero">
+            <div class="eyebrow">الأسبوع 3 • الحصة 6 • ICDL CORE: Documents</div>
+            <h1>Microsoft Word 2 — الفقرات والقوائم والـStyles وتخطيط الصفحة</h1>
+            <p>Word Paragraphs, Lists, Styles &amp; Page Layout — الدرس مكتوب بحيث تقدر تراجعه حتى لو غبت عن الحصة: اقرأ
+                بالترتيب، جرّب الأمثلة على جهازك، وبعدها حل الأسئلة والواجب.</p>
+            <div class="chips"><span class="chip">مدة الحصة: ساعتان</span><span class="chip">شرح + تطبيق</span><span
+                    class="chip">أسئلة بإجابات نموذجية</span><span class="chip">Homework عملي</span></div>
+        </section>
+        <div class="notice"><b>طريقة المذاكرة:</b> لا تفتح الإجابات مباشرة. حاول تجاوب/تنفذ أولًا، ثم استخدم زر
+            <b>الإجابة النموذجية</b> للمراجعة.</div>
+        <nav class="student-path card" aria-label="خطوات مذاكرة الدرس"><h2>امشِ في الدرس بالترتيب</h2><ol><li><a href="#learn-06">افهم الشرح ونفّذ أمثلته</a></li><li><a href="#student-practice">طبّق داخل الحصة وحل الواجب</a></li><li><a href="#student-summary">راجع الملخص والمصطلحات</a></li><li><a href="#student-quiz">اختبر نفسك ثم راجع الإجابات</a></li></ol></nav>
+        <section class="card leadq">
+            <div class="section-title"><span class="n">؟</span>
+                <div><small>قبل بداية الدرس</small>
+                    <h2>السؤال التوجيهي</h2>
+                </div>
+            </div>
+            <div class="question-text">ليه الضغط على Space كتير أو Enter كتير علشان تزبط شكل الصفحة يعتبر عادة سيئة؟
+            </div><button class="reveal" onclick="toggleAnswer(this)">الإجابة النموذجية</button>
+            <div class="answer">لأن المسافات اليدوية غير ثابتة وتتأثر بتغيير الخط وحجم الصفحة والطباعة. استخدم Paragraph
+                spacing وIndent وTabs وPage Break وLayout بدل تكرار Space/Enter.</div>
+        </section>
+        <section class="card">
+            <div class="section-title"><span class="n">◎</span>
+                <div><small>بعد نهاية الدرس</small>
+                    <h2>أهداف التعلم</h2>
+                </div>
+            </div>
+            <div class="objectives">
+                <div class="objective">تنظم الفقرات والمحاذاة والمسافات.</div>
+                <div class="objective">تستخدم Bullets وNumbering.</div>
+                <div class="objective">تفهم Styles وفائدتها.</div>
+                <div class="objective">تتحكم في Margins وOrientation وPage Break.</div>
+                <div class="objective">تضيف Header/Footer/Page Number بطريقة صحيحة.</div>
+            </div>
+        </section>
+        <!-- COURSE-CONTENT-START -->
+<section class="card lesson-body syllabus-coverage" id="learn-06">
+<h2>Word: بناء فقرات وصفحات قابلة للتعديل</h2>
+<p>افتح نسخة من مستند الدرس 5 واحفظها باسم <code>L06_Guide.docx</code>.</p>
+<p>سنستخدم ثلاثة عناوين: «إدارة الملفات»، «البحث الموثوق»، «التواصل».</p>
+<p>تحت كل عنوان اكتب فقرتين قصيرتين؛ الهدف بناء دليل منظم من ثلاث صفحات، وليس ضبط الشكل بمسافات متكررة.</p>
+<nav class="lesson-toc" aria-label="محتويات الدرس"><h3>محتويات الدرس</h3><ol><li><a href="#lesson-06-topic-1">1. الفقرة والسطر وعلامات التنسيق</a></li><li><a href="#lesson-06-topic-2">2. المحاذاة والاتجاه والمسافات</a></li><li><a href="#lesson-06-topic-3">3. المسافة البادئة وTabs</a></li><li><a href="#lesson-06-topic-4">4. القوائم والحدود والتظليل</a></li><li><a href="#lesson-06-topic-5">5. Styles وFormat Painter</a></li><li><a href="#lesson-06-topic-6">6. إعداد الورق وفواصل الصفحات</a></li><li><a href="#lesson-06-topic-7">7. الرأس والتذييل والأرقام والحقول</a></li><li><a href="#lesson-06-shortcuts">اختصارات مهمة في هذا الدرس</a></li><li><a href="#lesson-06-topic-8">التطبيق النهائي وناتجه</a></li></ol></nav>
+<h3 id="lesson-06-topic-1">1. الفقرة والسطر وعلامات التنسيق</h3>
+<p class="topic-goal"><b>في هذا الجزء:</b> ميّز بين الفقرة والسطر وتعلم إظهار علامات التنسيق لفهم بنية النص.</p>
+<p>الفقرة وحدة ينهيها Enter وتحمل إعدادات المحاذاة والمسافات والنمط.</p>
+<p>السطر جزء بصري يتغير مع عرض الصفحة والخط. <b>Shift+Enter</b> يضيف سطرًا داخل الفقرة نفسها، و<b>Ctrl+Enter</b> يضيف Page Break لبداية صفحة جديدة.</p>
+<p>إذا احتجت عنوانًا في صفحة جديدة استخدم Page Break، لأن عشر ضغطات Enter قد تتغير أماكنها عند تعديل النص.</p>
+<p class="steps-label">خطوات وأمثلة عملية</p>
+<ol class="topic-steps"><li>من Home اضغط ¶ لإظهار العلامات غير المطبوعة. النقطة تمثل Space، والسهم Tab، وعلامة ¶ نهاية فقرة.</li><li>جرّب Enter ثم Shift+Enter وقارن العلامتين. احذف كسر السطر بوضع المؤشر قبله والضغط Delete.</li><li>حدد مسافات أو فقرات زائدة واحذفها. إذا اختفت مساحة تحتاجها، أعدها بإعداد Spacing بدل إعادة Enter مرارًا.</li></ol>
+<h3 id="lesson-06-topic-2">2. المحاذاة والاتجاه والمسافات</h3>
+<p class="topic-goal"><b>في هذا الجزء:</b> اضبط محاذاة الفقرة واتجاهها والمسافات بينها وبين السطور.</p>
+<p class="steps-label">خطوات وأمثلة عملية</p>
+<ol class="topic-steps"><li>انقر داخل فقرة عربية واختر Right-to-left ثم Align Right من Home → Paragraph. جرّب Center للعنوان وLeft للنص الإنجليزي وJustify للنص المستقيم من الجانبين إذا لم ينتج فراغات مزعجة.</li><li>افتح السهم الصغير في مجموعة Paragraph. من Indents and Spacing اضبط Line spacing إلى 1.15 أو 1.5 بحسب المحتوى.</li><li>اجعل Before = 0 pt وAfter = 6 pt للفقرات. هذه قيم تدريبية وليست قاعدة لكل وثيقة؛ الفكرة أن المسافة بين الفقرات تُدار صراحة.</li><li>حدد فقرتين لتطبيق الإعداد عليهما معًا. النقر داخل فقرة واحدة يغيرها فقط، أما تحديد عدة فقرات فيشملها.</li></ol>
+<p>Line spacing مسافة بين سطور الفقرة، وBefore/After مسافة خارجها.</p>
+<p>المحاذاة تنظم الحواف، والاتجاه يحدد تسلسل القراءة والرموز.</p>
+<p>إذا جاءت نقطة أو رقم في مكان غير متوقع داخل العربية، راجع اتجاه الفقرة قبل تحريكها بمسافات.</p>
+<h3 id="lesson-06-topic-3">3. المسافة البادئة وTabs</h3>
+<p class="topic-goal"><b>في هذا الجزء:</b> استخدم المسافات البادئة وعلامات الجدولة لضبط المواضع دون تكرار المسافات.</p>
+<p>Indent يزيح الفقرة عن الهامش. First line يزيح السطر الأول وحده، وHanging يترك الأول ويزيح البقية، مثل قوائم المراجع. Tab stop موضع ينتقل إليه المؤشر بضغطة Tab؛ يفيد لمحاذاة أسماء وقيم بسيطة.</p>
+<p>إذا أصبحت البيانات كثيرة استخدم جدولًا بدل شبكة Tabs معقدة.</p>
+<p class="steps-label">خطوات وأمثلة عملية</p>
+<ol class="topic-steps"><li>من View فعّل Ruler. افتح Paragraph، واضبط Left/Right indent أو Before/After text حسب اللغة إلى 1 cm لتلاحظ الفرق، ثم أعده.</li><li>في Special اختر First line وقيمة 0.5 cm، ثم جرّب Hanging. افحص البداية الفعلية للفقرة العربية والإنجليزية.</li><li>لجدول نص بسيط اكتب «البند» ثم Tab ثم «الموعد». افتح Home → Paragraph dialog → Tabs، حدد موضعًا مثل 8 cm واختر Alignment ثم Set ثم OK.</li><li>اكتب سطرًا ثانيًا بنفس Tab؛ يجب أن تصطف القيم. لإلغاء الموضع افتح Tabs واختر Clear أو Clear All. داخل خلية جدول استخدم Ctrl+Tab لإدخال Tab؛ Tab وحده ينتقل للخلية التالية.</li></ol>
+<h3 id="lesson-06-topic-4">4. القوائم والحدود والتظليل</h3>
+<p class="topic-goal"><b>في هذا الجزء:</b> اختر قائمة نقطية أو رقمية حسب المعنى، ثم طبّق الحدود والتظليل عند الحاجة.</p>
+<p class="steps-label">خطوات وأمثلة عملية</p>
+<ol class="topic-steps"><li>اكتب ثلاثة عناصر، كل عنصر في فقرة. حددها واضغط Bullets من Home لقائمة غير مرتبة، أو Numbering للخطوات المرتبة.</li><li>اضغط Enter بعد عنصر لإضافة التالي. Enter مرتين عند عنصر فارغ ينهي القائمة عادة. استخدم Increase/Decrease Indent للمستويات، ولا تكتب الرقم يدويًا قبل كل عنصر.</li><li>لتغيير البداية انقر يمينًا على رقم واستخدم Set Numbering Value أو Restart/Continue numbering حسب الحاجة؛ افحص استمرار الأرقام.</li><li>حدد فقرة ملاحظة، من Borders اختر Outside Borders، ومن Shading لونًا فاتحًا. الحدود تخص الفقرة لا الصفحة؛ أزلها بـNo Border حين لا تضيف معنى.</li></ol>
+<h3 id="lesson-06-topic-5">5. Styles وFormat Painter</h3>
+<p class="topic-goal"><b>في هذا الجزء:</b> استخدم نمطًا متكررًا للعناوين، وميّز بين النمط ونسخ التنسيق.</p>
+<p>Style مجموعة تنسيقات لها اسم ودور. Heading 1 عنوان رئيسي وHeading 2 فرعي وNormal متن. تغيير الشكل يدويًا لا يجعل النص عنوانًا بنيويًا تلقائيًا. الأنماط تساعد الاتساق والتنقل وإعداد فهرس عند الحاجة.</p>
+<p class="steps-label">خطوات وأمثلة عملية</p>
+<ol class="topic-steps"><li>حدد «إدارة الملفات» واختر Home → Styles → Heading 1. طبق Heading 1 على العنوانين الآخرين.</li><li>أضف عنوانًا فرعيًا واختر Heading 2. افتح View → Navigation Pane وشاهد العناوين في ترتيبها.</li><li>انقر يمينًا على Heading 1 في المعرض → Modify، غيّر الحجم واللون واضبط فقرة مناسبة. اختر تطبيق التغيير على هذا المستند، ثم افحص تحديث كل العناوين من النمط نفسه.</li><li>لنسخ تنسيق محدود، حدد النص النموذج → Home → Format Painter → حدد النص الهدف. النقر المزدوج يبقي الأداة لعدة مواضع وEsc ينهيها.</li></ol>
+<figure class="course-figure"><img src="assets/course/06.svg" alt="تعديل Heading 1 يغير ثلاثة عناوين من النمط نفسه"><figcaption>النمط الواحد يضبط عدة عناوين معًا.</figcaption></figure>
+<p class="image-reference">صورة خارجية مرتبطة بالدرس: <a href="https://static.wixstatic.com/media/f4430b_8a4ce6e62e5e4cac81211a6f31c14a6a~mv2.jpg/v1/fill/w_1000%2Ch_508%2Cal_c%2Cq_85%2Cusm_0.66_1.00_0.01/f4430b_8a4ce6e62e5e4cac81211a6f31c14a6a~mv2.jpg">أنماط العناوين في Word</a> — المصدر: static.wixstatic.com (تحتاج اتصالًا بالإنترنت؛ قد تختلف الواجهة حسب الإصدار).</p>
+<h3 id="lesson-06-topic-6">6. إعداد الورق وفواصل الصفحات</h3>
+<p class="topic-goal"><b>في هذا الجزء:</b> حدد حجم الورق والهوامش والاتجاه، واستخدم فاصل الصفحة لبداية صفحة جديدة.</p>
+<p class="steps-label">خطوات وأمثلة عملية</p>
+<ol class="topic-steps"><li>Layout → Size → A4، ثم Orientation → Portrait. جرّب Landscape إذا كان جدول واسع يحتاجه.</li><li>Layout → Margins → Normal أو Custom Margins؛ الهامش يحدد مساحة بعيدة عن حافة الورقة. تأكد أن الطابعة تدعم المنطقة المستخدمة.</li><li>ضع المؤشر قبل العنوان الثاني واضغط Ctrl+Enter، وكرر قبل الثالث. لديك ثلاث صفحات تبدأ بأقسام واضحة ولو تغير طول الفقرات قليلًا.</li><li>لعمودين في جزء نصي، حدد النص ثم Layout → Columns → Two. افحص حدود التطبيق؛ المستند قد يستخدم Section Break لفصل إعدادات الأقسام. لا تحذف هذه الفواصل عشوائيًا لأنها تحمل إعدادات تخطيط.</li></ol>
+<h3 id="lesson-06-topic-7">7. الرأس والتذييل والأرقام والحقول</h3>
+<p class="topic-goal"><b>في هذا الجزء:</b> أضف معلومات متكررة في الرأس أو التذييل، ثم تحقق من أرقام الصفحات والحقول.</p>
+<p class="steps-label">خطوات وأمثلة عملية</p>
+<ol class="topic-steps"><li>Insert → Header واكتب «دليل المهارات الرقمية». Insert → Footer واكتب اسم التدريب، ثم Close Header and Footer للرجوع للمتن.</li><li>Insert → Page Number واختر مكانًا أسفل الصفحة. الرقم Field يتحدث لكل صفحة، لا تكتب «1» كنص في التذييل لأن النص سيتكرر.</li><li>إذا أردت الغلاف دون رأس أو رقم، افتح الرأس/التذييل وفعل Different First Page، ثم افحص الصفحات التالية.</li><li>Insert → Date &amp; Time يضيف تاريخًا؛ Update automatically يجعله متغيرًا مع التحديث. لتاريخ إصدار ثابت لا تختَر التحديث التلقائي. لإضافة اسم الملف كحقل استخدم Insert → Quick Parts → Field → FileName في النسخة المكتبية.</li></ol>
+<h3 id="lesson-06-shortcuts">اختصارات مهمة في هذا الدرس</h3>
+<p>الاختصار طريقة أسرع لتنفيذ أمر؛ استخدمه في البرنامج أو المكان المذكور بعد تحديد العنصر المطلوب.</p>
+<div class="course-table" tabindex="0" role="region" aria-label="جدول بيانات الدرس"><table><caption>الاختصار ووظيفته ومتى تستخدمه</caption><tr><th>الاختصار</th><th>الوظيفة</th><th>مكان الاستخدام</th></tr><tr><td><kbd>Ctrl + L</kbd></td><td>محاذاة الفقرة إلى اليسار</td><td>في Word؛ اختر الفقرة أولًا.</td></tr><tr><td><kbd>Ctrl + E</kbd></td><td>توسيط الفقرة</td><td>في Word؛ اختر الفقرة أولًا.</td></tr><tr><td><kbd>Ctrl + R</kbd></td><td>محاذاة الفقرة إلى اليمين</td><td>في Word؛ اختر الفقرة أولًا.</td></tr></table></div>
+<section class="complete-practice"><h3 id="lesson-06-topic-8">التطبيق النهائي وناتجه</h3><p>اجعل لكل واحد من الأقسام الثلاثة Heading 1، وعنوانًا فرعيًا Heading 2، وفقرتين، وقائمة ذات معنى.</p>
+<p>استخدم 6 pt بعد الفقرات، وPage Break بين الأقسام، ورأسًا ثابتًا وأرقام صفحات تلقائية.</p>
+<p>أضف فقرة مظللة بعنوان «تنبيه» وجرّب Tab في سطر بند/موعد.</p><p><b>اختبار مهم:</b> أضف جملتين في أول فقرة.</p>
+<p>يجب ألا يتحول الدليل إلى مسافات عشوائية، وأن تظل العناوين متسقة والأرقام صحيحة.</p>
+<p>احفظ DOCX، وراجع File → Print ثم صدّر PDF.</p>
+<p>إذا ظهر فراغ كبير افحص ¶ وPage Break وإعداد Spacing قبل حذف محتوى.</p></section>
+<p class="mastery-check"><b>الإتقان:</b> تفرق بين السطر والفقرة والصفحة، تتحكم في المسافات والقوائم والأنماط، وتبني مستندًا يظل قابلًا للتعديل.</p>
+<p class="course-sources">مراجع: <a href="https://icdl.org/wp-content/uploads/ICDL-Documents-Syllabus-6.0.pdf">Documents 6.0</a>؛ <a href="https://support.microsoft.com/en-us/word/set-tabs-in-a-table">Microsoft: مواضع Tabs</a>.</p>
+</section>
+<!-- COURSE-CONTENT-END -->
+        
+<section class="card">
+            <div class="section-title"><span class="n">02</span>
+                <div><small>خلاصة ثابتة للمراجعة في البيت</small>
+                    <h2>خلاصة للمراجعة</h2>
+                </div>
+            </div>
+            <div class="visual">
+                <div class="board">
+                    <h3>✦ اكتب وافتكر</h3>
+                    <ul>
+                        <li>Paragraph ≠ Font: لكل منهما إعدادات مختلفة.</li>
+                        <li>Bullets = نقاط • Numbering = تسلسل</li>
+                        <li>Styles تعطي اتساقًا وتوفر وقتًا.</li>
+                        <li>Page Break أفضل من Enter × 20.</li>
+                    </ul>
+                </div>
+                
+            </div>
+        </section>
+        <section class="two" id="student-practice">
+            <div class="card">
+                <div class="section-title"><span class="n">03</span>
+                    <div><small>نفّذ بإيدك</small>
+                        <h2>تطبيق داخل الحصة</h2>
+                    </div>
+                </div>
+                <ol class="steps">
+                    <li>حوّل نصًا طويلًا إلى فقرات واضحة بمسافات صحيحة.</li>
+                    <li>أنشئ قائمة Bullets وقائمة Numbered.</li>
+                    <li>طبّق Heading 1 وHeading 2 على عناوين.</li>
+                    <li>غيّر صفحة إلى Landscape في نسخة تجريبية.</li>
+                    <li>أضف Header وPage Numbers.</li>
+                </ol><button class="reveal" onclick="toggleAnswer(this)">الإجابة النموذجية</button>
+                <div class="answer"><b>الناتج النموذجي:</b> نفّذ البنود بالترتيب وتأكد أن كل خطوة أنت قادر تكررها على
+                    مثال مختلف بدون تقليد حرفي. إذا كانت النتيجة ملفًا، استخدم اسمًا واضحًا واحفظه في مجلد الدرس.</div>
+            </div>
+            <div class="card homework">
+                <div class="section-title"><span class="n">🏠</span>
+                    <div><small>مرتبط بموضوع الدرس</small>
+                        <h2>دليل صغير من 3 صفحات</h2>
+                    </div>
+                </div>
+                <ol class="steps">
+                    <li>أنشئ مستند بعنوان «دليل تنظيم الملفات».</li>
+                    <li>استخدم Heading 1 للعنوان الرئيسي وHeading 2 لثلاثة أقسام.</li>
+                    <li>أضف قائمة مرقمة لخطوات تنظيم الملفات وقائمة Bullets للنصائح.</li>
+                    <li>ضع Header باسم الكورس وPage Number في Footer.</li>
+                    <li>استخدم Page Break بين جزءين بدل Enter المتكرر.</li>
+                </ol>
+                <div class="deliver"><b>التسليم:</b> StudentName_L06_DocumentGuide.docx + PDF اختياري</div>
+                <h3>معايير التقييم</h3>
+                <div class="rubric"><span>Styles 25%</span><span>Paragraphs والقوائم 25%</span><span>Page Layout
+                        20%</span><span>Header/Footer/Page Number 20%</span><span>التناسق 10%</span></div><button
+                    class="reveal" onclick="toggleAnswer(this)">الناتج/الإجابة النموذجية للواجب</button>
+                <div class="answer">3 صفحات منظمة، العناوين متسقة بواسطة Styles، القوائم في مكانها، والترقيم تلقائي. لا
+                    توجد مسافات أو Enter عشوائية لضبط الشكل.</div>
+            </div>
+        </section>
+        <section class="card" id="student-summary">
+            <div class="section-title"><span class="n">04</span>
+                <div><small>قبل الامتحان أو المراجعة</small>
+                    <h2>ملخص المذاكرة</h2>
+                </div>
+            </div>
+            <div class="summary-grid">
+                <div>✓ Paragraph tools تضبط المحاذاة والمسافات والـIndent.</div>
+                <div>✓ Styles أفضل من إعادة نفس التنسيق يدويًا.</div>
+                <div>✓ Page Break لبداية صفحة جديدة.</div>
+                <div>✓ Header/Footer/Page Number عناصر تلقائية للمستند.</div>
+            </div>
+            <h3>مصطلحات الدرس</h3>
+            <div class="vocab">
+                <div class="term"><b>Paragraph</b><br>كتلة نص تنتهي بعلامة فقرة.</div>
+                <div class="term"><b>Style</b><br>تنسيق مُسمى يمكن تطبيقه باتساق.</div>
+                <div class="term"><b>Page Break</b><br>فاصل يبدأ صفحة جديدة.</div>
+                <div class="term"><b>Header</b><br>منطقة أعلى الصفحة.</div>
+                <div class="term"><b>Footer</b><br>منطقة أسفل الصفحة.</div>
+            </div>
+        </section>
+        <section class="card" id="student-quiz">
+            <div class="section-title"><span class="n">05</span>
+                <div><small>حاول أولًا ثم افتح الإجابة</small>
+                    <h2>اختيار من متعدد</h2>
+                </div>
+            </div>
+            <div class="qgrid">
+                <div class="q">
+                    <h4>1. أفضل طريقة لبدء صفحة جديدة؟</h4>
+                    <div class="choices"><button class="choice" data-correct="false" onclick="checkChoice(this)">A —
+                            Enter مرات كثيرة</button><button class="choice" data-correct="true"
+                            onclick="checkChoice(this)">B — Page Break</button><button class="choice"
+                            data-correct="false" onclick="checkChoice(this)">C — Space مرات كثيرة</button><button
+                            class="choice" data-correct="false" onclick="checkChoice(this)">D — تكبير الخط</button>
+                    </div>
+                    <div class="feedback"></div><button class="reveal" onclick="toggleAnswer(this)">الإجابة
+                        النموذجية</button>
+                    <div class="answer"><b>الإجابة:</b> Page Break<br><b>السبب:</b> Page Break يحافظ على بنية مستقرة.
+                    </div>
+                </div>
+                <div class="q">
+                    <h4>2. Styles تفيد في؟</h4>
+                    <div class="choices"><button class="choice" data-correct="true" onclick="checkChoice(this)">A —
+                            الاتساق وتغيير التنسيق مركزيًا</button><button class="choice" data-correct="false"
+                            onclick="checkChoice(this)">B — حذف الإنترنت</button><button class="choice"
+                            data-correct="false" onclick="checkChoice(this)">C — تحويل Word إلى Excel</button><button
+                            class="choice" data-correct="false" onclick="checkChoice(this)">D — تشفير القرص</button>
+                    </div>
+                    <div class="feedback"></div><button class="reveal" onclick="toggleAnswer(this)">الإجابة
+                        النموذجية</button>
+                    <div class="answer"><b>الإجابة:</b> الاتساق وتغيير التنسيق مركزيًا<br><b>السبب:</b> Styles تنظم
+                        التنسيقات المتكررة.</div>
+                </div>
+                <div class="q">
+                    <h4>3. Bullets مناسبة لـ؟</h4>
+                    <div class="choices"><button class="choice" data-correct="true" onclick="checkChoice(this)">A —
+                            قائمة غير مرتبة</button><button class="choice" data-correct="false"
+                            onclick="checkChoice(this)">B — أرقام الصفحات</button><button class="choice"
+                            data-correct="false" onclick="checkChoice(this)">C — معادلات Excel</button><button
+                            class="choice" data-correct="false" onclick="checkChoice(this)">D — كلمات المرور</button>
+                    </div>
+                    <div class="feedback"></div><button class="reveal" onclick="toggleAnswer(this)">الإجابة
+                        النموذجية</button>
+                    <div class="answer"><b>الإجابة:</b> قائمة غير مرتبة<br><b>السبب:</b> Bullets للعناصر غير المتسلسلة
+                        غالبًا.</div>
+                </div>
+                <div class="q">
+                    <h4>4. Footer يوجد عادة؟</h4>
+                    <div class="choices"><button class="choice" data-correct="false" onclick="checkChoice(this)">A —
+                            أعلى الصفحة</button><button class="choice" data-correct="true" onclick="checkChoice(this)">B
+                            — أسفل الصفحة</button><button class="choice" data-correct="false"
+                            onclick="checkChoice(this)">C — داخل Taskbar</button><button class="choice"
+                            data-correct="false" onclick="checkChoice(this)">D — في Excel فقط</button></div>
+                    <div class="feedback"></div><button class="reveal" onclick="toggleAnswer(this)">الإجابة
+                        النموذجية</button>
+                    <div class="answer"><b>الإجابة:</b> أسفل الصفحة<br><b>السبب:</b> Footer أسفل الصفحة.</div>
+                </div>
+            </div>
+        </section>
+        <section class="card">
+            <div class="section-title"><span class="n">06</span>
+                <div><small>صح أم خطأ</small>
+                    <h2>تثبيت المفاهيم</h2>
+                </div>
+            </div>
+            <div class="qgrid">
+                <div class="q">
+                    <h4>1. Paragraph tools تضبط المحاذاة والمسافات والـIndent.</h4>
+                    <div class="choices"><button class="choice" data-correct="true"
+                            onclick="checkChoice(this)">صح</button><button class="choice" data-correct="false"
+                            onclick="checkChoice(this)">خطأ</button></div>
+                    <div class="feedback"></div><button class="reveal" onclick="toggleAnswer(this)">الإجابة
+                        النموذجية</button>
+                    <div class="answer"><b>الإجابة:</b> صح<br>العبارة تتفق مع الفكرة الأساسية في الدرس.</div>
+                </div>
+                <div class="q">
+                    <h4>2. يمكن إتقان هذا الدرس من غير أي تطبيق عملي.</h4>
+                    <div class="choices"><button class="choice" data-correct="false"
+                            onclick="checkChoice(this)">صح</button><button class="choice" data-correct="true"
+                            onclick="checkChoice(this)">خطأ</button></div>
+                    <div class="feedback"></div><button class="reveal" onclick="toggleAnswer(this)">الإجابة
+                        النموذجية</button>
+                    <div class="answer"><b>الإجابة:</b> خطأ<br>المهارات الرقمية تحتاج تطبيقًا فعليًا وليس قراءة فقط.
+                    </div>
+                </div>
+                <div class="q">
+                    <h4>3. من الأفضل مراجعة النتيجة النهائية قبل تسليمها أو استخدامها.</h4>
+                    <div class="choices"><button class="choice" data-correct="true"
+                            onclick="checkChoice(this)">صح</button><button class="choice" data-correct="false"
+                            onclick="checkChoice(this)">خطأ</button></div>
+                    <div class="feedback"></div><button class="reveal" onclick="toggleAnswer(this)">الإجابة
+                        النموذجية</button>
+                    <div class="answer"><b>الإجابة:</b> صح<br>المراجعة تكشف أخطاء المحتوى أو التنسيق أو الإعدادات.</div>
+                </div>
+            </div>
+        </section>
+        <section class="card">
+            <div class="section-title"><span class="n">07</span>
+                <div><small>أسئلة مقالية وتفسير</small>
+                    <h2>اكتب بأسلوبك</h2>
+                </div>
+            </div>
+            <div class="qgrid">
+                <div class="q essay">
+                    <h4>اشرح أهم فكرة في هذا الدرس بكلماتك، ثم اذكر مثالًا من الدراسة أو العمل.</h4>
+                    <div class="writebox">اكتب إجابتك هنا على ورقة/مذكرة أو جاوب شفهيًا قبل فتح النموذج…</div><button
+                        class="reveal" onclick="toggleAnswer(this)">الإجابة النموذجية</button>
+                    <div class="answer">الإجابة النموذجية يجب أن تشرح فكرة أساسية من الدرس مثل: Paragraph tools تضبط
+                        المحاذاة والمسافات والـIndent.، ثم تربطها بموقف عملي واضح بدل تكرار التعريف فقط.</div>
+                </div>
+                <div class="q essay">
+                    <h4>لو زميل غاب عن الحصة، اكتب له خطوات مختصرة يبدأ بها لتطبيق مهارة أساسية من الدرس.</h4>
+                    <div class="writebox">اكتب إجابتك هنا على ورقة/مذكرة أو جاوب شفهيًا قبل فتح النموذج…</div><button
+                        class="reveal" onclick="toggleAnswer(this)">الإجابة النموذجية</button>
+                    <div class="answer">إجابة نموذجية: يبدأ بقراءة الأهداف والملخص، ثم ينفذ التطبيق العملي بالترتيب.
+                        يمكن استخدام هذا المسار: حوّل نصًا طويلًا إلى فقرات واضحة بمسافات صحيحة. → أنشئ قائمة Bullets
+                        وقائمة Numbered. → طبّق Heading 1 وHeading 2 على عناوين.. المهم ذكر خطوات قابلة للتنفيذ والتحقق
+                        من النتيجة.</div>
+                </div>
+            </div>
+        </section>
+        <section class="card refs">
+            <div class="section-title"><span class="n">↗</span>
+                <div><small>للمراجعة الإضافية</small>
+                    <h2>مراجع وروابط موثوقة</h2>
+                </div>
+            </div><a href="https://support.microsoft.com/word" target="_blank" rel="noopener">Microsoft Word Help</a>
+        </section>
+        
+    </main>
+    <footer class="footer">
+        <div class="footerin">
+            <div><b>محمد الشوره</b><br><small>Computer Skills & Microsoft Office — MRECode • MRECode</small></div><a
+                href="https://wa.me/201553668845" target="_blank" rel="noopener">واتساب: 01553668845</a>
+        </div>
+    </footer>
+    <nav class="mobile-nav"><a href="MRECode_Student_Lesson_05_Word_Basics_Document_Creation_Editing.html">الدرس
+            السابق</a><span>6 / 16</span><a class="primary"
+            href="MRECode_Student_Lesson_07_Word_Tables_Images_Mail_Merge_Output.html">الدرس التالي</a></nav>
+    <script>
+        function toggleAnswer(btn) { const a = btn.nextElementSibling; if (!a) return; a.classList.toggle('show'); btn.textContent = a.classList.contains('show') ? 'إخفاء الإجابة النموذجية' : 'الإجابة النموذجية'; }
+        function checkChoice(btn) { const q = btn.closest('.q'); if (!q || q.dataset.done === '1') return; q.dataset.done = '1'; const ok = btn.dataset.correct === 'true'; q.querySelectorAll('.choice').forEach(x => { x.classList.add('locked'); if (x.dataset.correct === 'true') x.classList.add('correct') }); if (!ok) btn.classList.add('wrong'); const f = q.querySelector('.feedback'); if (f) { f.textContent = ok ? '✓ إجابة صحيحة. يمكنك فتح الإجابة النموذجية لقراءة السبب.' : '✗ الإجابة غير صحيحة. افتح الإجابة النموذجية واقرأ السبب.'; f.className = 'feedback ' + (ok ? 'ok' : 'bad') } }
+    </script>
+</body>
+
+</html>

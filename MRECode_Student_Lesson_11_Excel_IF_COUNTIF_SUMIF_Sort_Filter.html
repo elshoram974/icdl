@@ -1,0 +1,1149 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+    <meta name="theme-color" content="#2855d9">
+    <meta name="format-detection" content="telephone=no">
+    <title>الدرس 11 — Microsoft Excel 3 — IF وCOUNTIF وSUMIF والفرز والتصفية | Computer Skills & Microsoft Office —
+        MRECode</title>
+    <style>
+        :root {
+            --bg: #f5f7fb;
+            --surface: #fff;
+            --ink: #172033;
+            --muted: #657084;
+            --line: #e1e6ef;
+            --brand: #2855d9;
+            --brand2: #6338c6;
+            --green: #0b7a53;
+            --red: #b42318;
+            --amber: #a15c00;
+            --cyan: #087f9c;
+            --radius: 20px;
+            --shadow: 0 14px 38px rgba(20, 34, 66, .08)
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        html {
+            scroll-behavior: smooth
+        }
+
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+            background: var(--bg);
+            color: var(--ink);
+            line-height: 1.85
+        }
+
+        .top {
+            position: sticky;
+            top: 0;
+            z-index: 30;
+            background: rgba(255, 255, 255, .95);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--line)
+        }
+
+        .topin {
+            width: min(1100px, calc(100% - 28px));
+            margin: auto;
+            min-height: 64px;
+            display: flex;
+            align-items: center;
+            gap: 10px
+        }
+
+        .brand {
+            font-weight: 900;
+            margin-left: auto
+        }
+
+        .brand small {
+            display: block;
+            color: var(--muted);
+            font-weight: 600;
+            font-size: 11px
+        }
+
+        .top a,
+        .top button {
+            border: 1px solid var(--line);
+            background: #fff;
+            color: var(--ink);
+            text-decoration: none;
+            padding: 8px 11px;
+            border-radius: 11px;
+            font-weight: 700
+        }
+
+        .top a.primary {
+            background: var(--brand);
+            color: #fff;
+            border-color: var(--brand)
+        }
+
+        .wrap {
+            width: min(1100px, calc(100% - 28px));
+            margin: auto;
+            padding: 24px 0 90px
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #13204a, #2855d9 55%, #6338c6);
+            color: #fff;
+            border-radius: 28px;
+            padding: 38px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            position: relative
+        }
+
+        .hero:after {
+            content: "";
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: #ffffff10;
+            left: -110px;
+            top: -150px
+        }
+
+        .eyebrow {
+            font-size: 13px;
+            color: #dfe6ff;
+            font-weight: 800
+        }
+
+        .hero h1 {
+            font-size: clamp(29px, 5vw, 54px);
+            line-height: 1.18;
+            margin: 7px 0 12px
+        }
+
+        .hero p {
+            max-width: 850px;
+            color: #eef2ff;
+            margin: 0
+        }
+
+        .chips {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 18px
+        }
+
+        .chip {
+            background: #ffffff17;
+            border: 1px solid #ffffff2b;
+            padding: 7px 10px;
+            border-radius: 999px;
+            font-size: 12px
+        }
+
+        .notice {
+            margin-top: 14px;
+            background: #fff9e9;
+            border: 1px solid #f3dda0;
+            color: #654400;
+            border-radius: 16px;
+            padding: 13px 15px
+        }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 24px;
+            margin-top: 18px
+        }
+
+        .section-title {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            margin-bottom: 12px
+        }
+
+        .section-title .n {
+            width: 42px;
+            height: 42px;
+            display: grid;
+            place-items: center;
+            border-radius: 13px;
+            background: #edf2ff;
+            color: var(--brand);
+            font-weight: 900;
+            flex: 0 0 auto
+        }
+
+        .section-title h2 {
+            margin: 0;
+            font-size: clamp(21px, 3vw, 28px)
+        }
+
+        .section-title small {
+            color: var(--muted)
+        }
+
+        .leadq {
+            background: linear-gradient(135deg, #fff7df, #fff);
+            border-color: #f1d68f
+        }
+
+        .question-text {
+            font-size: 20px;
+            font-weight: 850;
+            margin: 7px 0 14px
+        }
+
+        .reveal {
+            border: 0;
+            background: #172033;
+            color: #fff;
+            border-radius: 11px;
+            padding: 9px 13px;
+            font-weight: 800
+        }
+
+        .answer {
+            display: none;
+            margin-top: 12px;
+            border-radius: 14px;
+            background: #edf9f3;
+            border: 1px solid #bce5d1;
+            padding: 14px;
+            color: #15533d
+        }
+
+        .answer.show {
+            display: block
+        }
+
+        .objectives {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 9px
+        }
+
+        .objective {
+            background: #f8faff;
+            border: 1px solid #e5eafb;
+            border-radius: 14px;
+            padding: 12px
+        }
+
+        .objective:before {
+            content: "✓";
+            color: var(--green);
+            font-weight: 900;
+            margin-left: 7px
+        }
+
+        .lesson-body .topic {
+            border-top: 1px dashed var(--line);
+            padding-top: 18px;
+            margin-top: 18px
+        }
+
+        .lesson-body .topic:first-child {
+            border-top: 0;
+            padding-top: 0;
+            margin-top: 0
+        }
+
+        .lesson-body h3 {
+            font-size: 22px;
+            margin: 0 0 6px;
+            color: #203b8e
+        }
+
+        .lesson-body p {
+            margin: 6px 0 10px
+        }
+
+        .lesson-body ul {
+            margin-top: 7px
+        }
+
+        .blue {
+            color: #1558b0
+        }
+
+        .purple {
+            color: #6b37ba
+        }
+
+        .note {
+            background: #f1f6ff;
+            border-right: 4px solid var(--brand);
+            padding: 12px 14px;
+            border-radius: 10px;
+            margin: 10px 0
+        }
+
+        .note.warning {
+            background: #fff7df;
+            border-color: #e6a700
+        }
+
+        .note.danger {
+            background: #fff0ee;
+            border-color: #d92d20
+        }
+
+        .flow {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+            margin: 14px 0
+        }
+
+        .flow b {
+            background: #eef3ff;
+            border: 1px solid #d8e2ff;
+            padding: 9px 11px;
+            border-radius: 12px
+        }
+
+        .flow span {
+            color: var(--brand);
+            font-weight: 900
+        }
+
+        kbd,
+        code {
+            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+            background: #f2f4f7;
+            border: 1px solid #e2e6ec;
+            border-radius: 6px;
+            padding: 2px 5px;
+            direction: ltr;
+            display: inline-block
+        }
+
+        .visual {
+            display: grid;
+            grid-template-columns: 1.1fr .9fr;
+            gap: 16px;
+            align-items: stretch
+        }
+
+        .board {
+            background: #112017;
+            color: #f4fff7;
+            border-radius: 18px;
+            padding: 22px;
+            min-height: 100%;
+            box-shadow: inset 0 0 0 1px #ffffff0d
+        }
+
+        .board h3 {
+            margin-top: 0;
+            color: #a8f0bd
+        }
+
+        .board ul {
+            padding-right: 20px
+        }
+
+        .board li {
+            margin: 10px 0
+        }
+
+        .board b {
+            color: #ffec99
+        }
+
+        .figure {
+            margin: 0;
+            border-radius: 18px;
+            overflow: hidden;
+            background: #e9eef7;
+            border: 1px solid var(--line);
+            position: relative
+        }
+
+        .figure img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            min-height: 260px;
+            object-fit: cover
+        }
+
+        .figure figcaption {
+            background: #fff;
+            padding: 9px 12px;
+            font-size: 11px;
+            color: var(--muted)
+        }
+
+        .figure figcaption a {
+            color: var(--brand)
+        }
+
+        .imgfallback {
+            display: none;
+            padding: 30px
+        }
+
+        .figure.failed img {
+            display: none
+        }
+
+        .figure.failed .imgfallback {
+            display: block
+        }
+
+        .two {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px
+        }
+
+        .steps {
+            counter-reset: s
+        }
+
+        .steps li {
+            margin: 10px 0
+        }
+
+        .homework {
+            border-right: 5px solid #805ad5;
+            background: #fff
+        }
+
+        .deliver {
+            background: #f7f0ff;
+            border: 1px dashed #c9a9ef;
+            border-radius: 12px;
+            padding: 10px 12px;
+            margin-top: 12px
+        }
+
+        .rubric {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 8px;
+            margin-top: 12px
+        }
+
+        .rubric span {
+            background: #faf7ff;
+            border: 1px solid #eadffc;
+            border-radius: 10px;
+            padding: 8px
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 8px
+        }
+
+        .summary-grid div {
+            background: #f7fafc;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            padding: 11px
+        }
+
+        .vocab {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 8px
+        }
+
+        .term {
+            background: #f8faff;
+            border: 1px solid #e4e9f5;
+            border-radius: 12px;
+            padding: 10px
+        }
+
+        .term b {
+            color: #284bad
+        }
+
+        .qgrid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px
+        }
+
+        .q {
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            padding: 16px;
+            background: #fff
+        }
+
+        .q h4 {
+            margin: 0 0 12px;
+            font-size: 17px
+        }
+
+        .choices {
+            display: grid;
+            gap: 7px
+        }
+
+        .choice {
+            border: 1px solid #d9e0ec;
+            background: #f9fbff;
+            border-radius: 10px;
+            padding: 9px 11px;
+            text-align: right
+        }
+
+        .choice:hover {
+            border-color: #9fb3ed
+        }
+
+        .choice.correct {
+            background: #eaf8f1;
+            border-color: #8ad1b0
+        }
+
+        .choice.wrong {
+            background: #fff0ee;
+            border-color: #ef9b92
+        }
+
+        .choice.locked {
+            pointer-events: none
+        }
+
+        .feedback {
+            font-size: 13px;
+            font-weight: 800;
+            margin-top: 8px
+        }
+
+        .feedback.ok {
+            color: var(--green)
+        }
+
+        .feedback.bad {
+            color: var(--red)
+        }
+
+        .q .reveal {
+            margin-top: 10px;
+            background: #334155
+        }
+
+        .essay {
+            background: #fcfcff
+        }
+
+        .writebox {
+            border: 1px dashed #b9c3d3;
+            border-radius: 12px;
+            min-height: 90px;
+            padding: 12px;
+            color: #97a0af;
+            margin: 10px 0
+        }
+
+        .refs a {
+            display: block;
+            color: var(--brand);
+            margin: 5px 0;
+            word-break: break-word
+        }
+
+        .footer {
+            background: #0f172a;
+            color: #dbe5f4;
+            padding: 24px 14px;
+            margin-top: 30px
+        }
+
+        .footerin {
+            width: min(1100px, calc(100% - 20px));
+            margin: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap
+        }
+
+        .footer a {
+            color: #fff;
+            background: #1f9d65;
+            text-decoration: none;
+            font-weight: 900;
+            padding: 10px 14px;
+            border-radius: 12px
+        }
+
+        .mobile-nav {
+            display: none
+        }
+
+        .printonly {
+            display: none
+        }
+
+        @media(max-width:760px) {
+            body {
+                line-height: 1.75
+            }
+
+            .topin {
+                width: calc(100% - 18px);
+                min-height: 58px
+            }
+
+            .top .brand {
+                font-size: 13px
+            }
+
+            .top .brand small {
+                display: none
+            }
+
+            .top a:not(.primary) {
+                display: none
+            }
+
+            .wrap {
+                width: calc(100% - 18px);
+                padding-top: 12px
+            }
+
+            .hero {
+                border-radius: 20px;
+                padding: 24px 18px
+            }
+
+            .hero h1 {
+                font-size: 31px
+            }
+
+            .card {
+                padding: 17px;
+                border-radius: 16px
+            }
+
+            .objectives,
+            .two,
+            .qgrid,
+            .summary-grid,
+            .vocab,
+            .rubric,
+            .visual {
+                grid-template-columns: 1fr
+            }
+
+            .figure img {
+                min-height: 190px
+            }
+
+            .question-text {
+                font-size: 18px
+            }
+
+            .section-title h2 {
+                font-size: 21px
+            }
+
+            .lesson-body h3 {
+                font-size: 19px
+            }
+
+            .footer {
+                padding-bottom: 82px
+            }
+
+            .mobile-nav {
+                position: fixed;
+                display: grid;
+                grid-template-columns: 1fr auto 1fr;
+                align-items: center;
+                bottom: 0;
+                left: 0;
+                right: 0;
+                z-index: 50;
+                background: #fff;
+                border-top: 1px solid var(--line);
+                padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
+                gap: 8px
+            }
+
+            .mobile-nav a {
+                text-decoration: none;
+                text-align: center;
+                background: #f1f4f9;
+                color: #172033;
+                border-radius: 10px;
+                padding: 9px 5px;
+                font-weight: 800;
+                font-size: 12px
+            }
+
+            .mobile-nav a.primary {
+                background: var(--brand);
+                color: #fff
+            }
+
+            .mobile-nav span {
+                text-align: center;
+                font-size: 11px;
+                color: var(--muted)
+            }
+        }
+
+        @media(max-width:390px) {
+            .hero h1 {
+                font-size: 27px
+            }
+
+            .chips {
+                gap: 5px
+            }
+
+            .chip {
+                font-size: 10px;
+                padding: 5px 7px
+            }
+
+            .card {
+                padding: 14px
+            }
+
+            .section-title .n {
+                width: 36px;
+                height: 36px
+            }
+
+            .top a.primary {
+                font-size: 11px;
+                padding: 7px 8px
+            }
+        }
+
+        @media print {
+
+            .top,
+            .mobile-nav,
+            .reveal,
+            .choice,
+            .footer a {
+                display: none !important
+            }
+
+            body {
+                background: #fff
+            }
+
+            .wrap {
+                width: 100%;
+                padding: 0
+            }
+
+            .hero,
+            .card {
+                box-shadow: none;
+                break-inside: avoid
+            }
+
+            .answer {
+                display: block !important
+            }
+
+            .figure img {
+                max-height: 360px
+            }
+
+            .printonly {
+                display: block
+            }
+        }
+    </style>
+<script>document.documentElement.classList.add("access-checking");</script><style>html.access-checking body{visibility:hidden}</style><script src="access-control.js" defer></script><style id="student-path-style">.student-path h2{margin:0 0 10px;font-size:1.15rem}.student-path ol{display:flex;flex-wrap:wrap;gap:8px 24px;margin:0;padding-inline-start:24px}.student-path li{padding:4px}.student-path a{color:#2855d9;font-weight:700}#student-practice,#student-summary,#student-quiz{scroll-margin-top:80px}.two{grid-template-columns:1fr!important}</style>
+<style id="course-content-style">
+.syllabus-coverage{scroll-margin-top:80px;overflow-wrap:anywhere}
+.syllabus-coverage h2{line-height:1.5;margin:0 0 20px}
+.syllabus-coverage h3{margin:30px 0 12px;padding-top:14px;border-top:1px solid #e1e6ef;color:#203b8e;line-height:1.6}
+.syllabus-coverage p,.syllabus-coverage li{line-height:1.95}
+.syllabus-coverage li{margin:9px 0}
+.syllabus-coverage ol,.syllabus-coverage ul{padding-inline-start:26px;padding-inline-end:8px}
+.syllabus-coverage code,.syllabus-coverage kbd{direction:ltr;unicode-bidi:isolate;display:inline-block;max-width:100%;white-space:normal;overflow-wrap:anywhere;background:#edf2fa;border:1px solid #dfe5ef;border-radius:5px;padding:2px 5px;font-family:ui-monospace,SFMono-Regular,monospace;font-size:.92em}
+.course-table{max-width:100%;overflow-x:auto;margin:18px 0;border:1px solid #dfe5ef;border-radius:10px}
+.syllabus-coverage table{border-collapse:collapse;width:100%;min-width:480px;margin:0;font-size:.95em}
+.syllabus-coverage caption{text-align:right;font-weight:700;padding:12px;background:#f8faff}
+.syllabus-coverage td,.syllabus-coverage th{padding:11px;border:1px solid #e1e6ef;vertical-align:top;text-align:right}
+.syllabus-coverage th{background:#edf2ff;color:#203b8e}
+.course-figure{margin:24px 0;background:#f8faff;border:1px solid #dfe5ef;border-radius:14px;overflow-x:auto}
+.course-figure img{display:block;width:100%;min-width:560px;height:auto;object-fit:contain}
+.course-figure figcaption{padding:12px 16px;font-size:.9em;color:#526078;min-width:0}
+.syllabus-coverage .complete-practice{padding:18px;background:#eff8f4;border:1px solid #b9decf;border-radius:12px;margin:24px 0}
+.syllabus-coverage .complete-practice h3{margin-top:0;border:0;padding-top:0;color:#176448}
+.syllabus-coverage blockquote{margin:16px 0;padding:16px;border-right:4px solid #5575bd;background:#f1f5ff}
+.mastery-check{background:#fff7e6;border-right:4px solid #b8871a;padding:14px}
+.course-sources{font-size:.9em;border-top:1px solid #dfe5ef;padding-top:14px}
+.course-sources a{color:#2855d9}
+.visual{grid-template-columns:1fr!important}
+.course-reader-note{background:#edf2ff;border-right:4px solid #2855d9;padding:14px;margin:18px 0;border-radius:8px}
+.teacher-action{border-right:4px solid #805ad5;background:#f7f3ff;padding:20px;border-radius:12px;margin:20px 0;overflow-wrap:anywhere}
+.teacher-action h3{color:#493079;margin:16px 0 6px}
+.teacher-toc{display:flex;flex-wrap:wrap;gap:8px}
+.teacher-toc a{display:inline-block;padding:8px 12px;background:#edf2ff;border-radius:8px}
+@media(max-width:760px){.syllabus-coverage h3{font-size:20px}.syllabus-coverage .complete-practice{padding:12px}.course-reader-note{font-size:14px}}
+@media print{.syllabus-coverage,.teacher-action{break-inside:auto!important;box-shadow:none!important}.syllabus-coverage h2,.syllabus-coverage h3{break-after:avoid}.syllabus-coverage table{min-width:0;font-size:10pt}.course-table{overflow:visible}.course-figure{break-inside:avoid}.course-figure img{min-width:0;max-height:280px}.syllabus-coverage code{white-space:normal}.teacher-toc{display:none}}
+
+.lesson-toc{background:#f4f7ff;border:1px solid #dfe5ef;border-radius:12px;padding:14px 18px;margin:20px 0}.syllabus-coverage .lesson-toc h3{border:0;padding:0;margin:0 0 8px}.lesson-toc ol{columns:2;column-gap:28px;margin:0}.lesson-toc li{break-inside:avoid}.lesson-toc a,.image-reference a{color:#2855d9}.syllabus-coverage h3[id]{scroll-margin-top:85px}.image-reference{background:#f4f7ff;padding:12px 16px;border-radius:8px}@media(max-width:760px){.lesson-toc ol{columns:1}}@media print{.lesson-toc{display:none}}
+
+/* Clear separation between concepts, worked steps and practice. */
+.syllabus-coverage h3[id^="lesson-"]{background:#f0f4ff;border:1px solid #dce5f6;border-right:5px solid #315bc0;border-radius:10px;padding:12px 16px;margin:36px 0 12px}.syllabus-coverage .topic-goal{color:#344568;background:#f8faff;border-radius:8px;padding:10px 14px;margin:10px 0 18px}.syllabus-coverage .steps-label{font-weight:700;color:#176448;margin:20px 0 4px}.syllabus-coverage .topic-steps{background:#f5faf7;border:1px solid #dbeee3;border-radius:10px;padding:12px 40px 12px 18px;margin:6px 0 20px}.syllabus-coverage .topic-steps li{padding:4px 0}.syllabus-coverage .complete-practice h3{background:transparent;border:0;padding:0}.syllabus-coverage p{margin-block:10px 14px}
+</style>
+</head>
+
+<body>
+    <header class="top">
+        <div class="topin">
+            <div class="brand">Computer Skills & Microsoft Office — MRECode<small>Student Lesson 11</small></div><a
+                href="index.html">كل الدروس</a><a class="primary" href="https://wa.me/201553668845" target="_blank"
+                rel="noopener">تواصل</a>
+        </div>
+    </header>
+    <main class="wrap">
+        <section class="hero">
+            <div class="eyebrow">الأسبوع 6 • الحصة 11 • ICDL CORE: Spreadsheets</div>
+            <h1>Microsoft Excel 3 — IF وCOUNTIF وSUMIF والفرز والتصفية</h1>
+            <p>Excel IF, COUNTIF, SUMIF, Sort &amp; Filter — الدرس مكتوب بحيث تقدر تراجعه حتى لو غبت عن الحصة: اقرأ
+                بالترتيب، جرّب الأمثلة على جهازك، وبعدها حل الأسئلة والواجب.</p>
+            <div class="chips"><span class="chip">مدة الحصة: ساعتان</span><span class="chip">شرح + تطبيق</span><span
+                    class="chip">أسئلة بإجابات نموذجية</span><span class="chip">Homework عملي</span></div>
+        </section>
+        <div class="notice"><b>طريقة المذاكرة:</b> لا تفتح الإجابات مباشرة. حاول تجاوب/تنفذ أولًا، ثم استخدم زر
+            <b>الإجابة النموذجية</b> للمراجعة.</div>
+        <nav class="student-path card" aria-label="خطوات مذاكرة الدرس"><h2>امشِ في الدرس بالترتيب</h2><ol><li><a href="#learn-11">افهم الشرح ونفّذ أمثلته</a></li><li><a href="#student-practice">طبّق داخل الحصة وحل الواجب</a></li><li><a href="#student-summary">راجع الملخص والمصطلحات</a></li><li><a href="#student-quiz">اختبر نفسك ثم راجع الإجابات</a></li></ol></nav>
+        <section class="card leadq">
+            <div class="section-title"><span class="n">؟</span>
+                <div><small>قبل بداية الدرس</small>
+                    <h2>السؤال التوجيهي</h2>
+                </div>
+            </div>
+            <div class="question-text">لو عندك 500 طالب وعايز تعرف مين ناجح ومين راسب، هل تراجع كل درجة بعينك؟ إيه
+                الأدوات اللي تختصر ده؟</div><button class="reveal" onclick="toggleAnswer(this)">الإجابة
+                النموذجية</button>
+            <div class="answer">استخدم IF لتصنيف كل صف حسب شرط، ثم Filter لعرض فئة معينة، ويمكن COUNTIF لعد الناجحين
+                وSUMIF لجمع قيم مرتبطة بشرط. الأدوات تجعل التحليل قابلاً للتكرار بدل المراجعة اليدوية.</div>
+        </section>
+        <section class="card">
+            <div class="section-title"><span class="n">◎</span>
+                <div><small>بعد نهاية الدرس</small>
+                    <h2>أهداف التعلم</h2>
+                </div>
+            </div>
+            <div class="objectives">
+                <div class="objective">تكتب IF شرطية بسيطة.</div>
+                <div class="objective">تستخدم COUNTIF وSUMIF.</div>
+                <div class="objective">تفرز Sort وتصفّي Filter دون إفساد الجدول.</div>
+                <div class="objective">تستخدم Conditional Formatting باعتدال.</div>
+                <div class="objective">تميّز بين إخفاء النتائج بالتصفية وتغيير البيانات فعليًا.</div>
+            </div>
+        </section>
+        <!-- COURSE-CONTENT-START -->
+<section class="card lesson-body syllabus-coverage" id="learn-11">
+<h2>Excel: قرارات ودوال شرطية وفرز وتصفية</h2>
+<p>تعلمت المراجع والنطاقات في الدرس 10.</p>
+<p>هنا سنجيب عن أسئلة: من نجح؟</p>
+<p>كم ناجحًا؟</p>
+<p>ما مجموع مبالغ فئة؟ IF من دوال الأساس، ونضيف COUNTIF وSUMIF وFilter وData Validation كتطبيقات عملية موسعة.</p>
+<p>الفواصل بين الوسائط قد تكون فاصلة أو فاصلة منقوطة حسب جهازك.</p>
+<nav class="lesson-toc" aria-label="محتويات الدرس"><h3>محتويات الدرس</h3><ol><li><a href="#lesson-11-topic-1">1. بيانات المثال</a></li><li><a href="#lesson-11-topic-2">2. كيف تعمل IF؟</a></li><li><a href="#lesson-11-topic-3">3. العد المشروط COUNTIF</a></li><li><a href="#lesson-11-topic-4">4. الجمع المشروط SUMIF</a></li><li><a href="#lesson-11-topic-5">5. الفرز مع الحفاظ على الصفوف</a></li><li><a href="#lesson-11-topic-6">6. التصفية ليست حذفًا</a></li><li><a href="#lesson-11-topic-7">7. التنسيق الشرطي والتحقق من صحة البيانات</a></li><li><a href="#lesson-11-topic-8">مشروع تحليل درجات</a></li></ol></nav>
+<h3 id="lesson-11-topic-1">1. بيانات المثال</h3>
+<p class="topic-goal"><b>في هذا الجزء:</b> أنشئ بيانات الدرجات أولًا لتطبيق الدوال والفرز والتصفية عليها.</p>
+<div class="course-table" tabindex="0" role="region" aria-label="جدول بيانات الدرس"><table><caption>اكتب في A1:C7، واترك D للنتيجة</caption><tr><th>Name</th><th>Score</th><th>Amount</th></tr><tr><td>أحمد</td><td>45</td><td>100</td></tr><tr><td>سارة</td><td>50</td><td>150</td></tr><tr><td>منى</td><td>75</td><td>200</td></tr><tr><td>عمر</td><td>90</td><td>250</td></tr><tr><td>هدى</td><td>30</td><td>100</td></tr><tr><td>كريم</td><td>60</td><td>150</td></tr></table></div>
+<p>الأسماء والقيم تدريبية، وAmount مجرد مبلغ افتراضي لنشرح الجمع المشروط. اكتب Result في D1، وPassingScore في G1 والعدد 50 في G2. افصل حد النجاح في خلية لأنه افتراض يمكن تغييره.</p>
+<h3 id="lesson-11-topic-2">2. كيف تعمل IF؟</h3>
+<p class="topic-goal"><b>في هذا الجزء:</b> اختبر شرط النجاح لكل طالب باستخدام IF وراجع حالتي تحقق الشرط وعدم تحققه.</p>
+<p class="image-reference">صورة توضح هذا الجزء: <a href="https://media.licdn.com/dms/image/v2/D4D12AQEwszBLzLGeaw/article-inline_image-shrink_1000_1488/article-inline_image-shrink_1000_1488/0/1706859847858?e=2147483647&amp;t=t4IlvHAX5MVIIQZjpe8jOn94olFo5fMfel58niHR1xk&amp;v=beta">مثال IF يقارن قيمة ويعرض Yes أو No</a> — المصدر: media.licdn.com.</p>
+<p>الصيغة <code>=IF(logical_test,value_if_true,value_if_false)</code> تختبر شرطًا ثم تعيد قيمة من نتيجتين.</p>
+<p>المقارنات: = يساوي، &gt; أكبر، &lt; أصغر، &gt;= أكبر أو يساوي، &lt;= أصغر أو يساوي، &lt;&gt; لا يساوي.</p>
+<p>النص يوضع بين علامتي اقتباس مستقيمتين، أما رقم أو مرجع خلية فلا يحتاج ذلك.</p>
+<p class="steps-label">خطوات وأمثلة عملية</p>
+<ol class="topic-steps"><li>حدد D2 واكتب <code>=IF(B2&gt;=$G$2,"ناجح","راسب")</code> ثم Enter. أحمد راسب لأن 45 أقل من 50.</li><li>انسخ إلى D7. سارة ناجحة عند 50 لأن الشرط يشمل المساواة؛ منى وعمر وكريم ناجحون وهدى راسبة.</li><li>افحص D3 في Formula bar: B3 تغيرت و$G$2 بقيت ثابتة. إذا تحرك الحد إلى G3 فقد نسيت تثبيته.</li><li>جرب درجة 49 و50 و51 في نسخة تدريبية. هذه الحالات تختبر الحد أفضل من درجات بعيدة عنه. أعد البيانات الأصلية بعد الاختبار.</li></ol>
+<figure class="course-figure"><img src="assets/course/11.svg" alt="درجة أكبر من أو تساوي 50 تؤدي لناجح، وأقل منها تؤدي لراسب"><figcaption>الشرط يسأل سؤالًا واحدًا له نتيجتان واضحتان.</figcaption></figure>
+<p class="image-reference">صورة خارجية مرتبطة بالدرس: <a href="https://www.tutorialspoint.com/assets/questions/media/483469-1693973819.png">قائمة التصفية في Excel</a> — المصدر: www.tutorialspoint.com (تحتاج اتصالًا بالإنترنت؛ قد تختلف الواجهة حسب الإصدار).</p>
+<h3 id="lesson-11-topic-3">3. العد المشروط COUNTIF</h3>
+<p class="topic-goal"><b>في هذا الجزء:</b> عدّ الخلايا التي تحقق شرطًا محددًا باستخدام COUNTIF.</p>
+<p>COUNTIF(range,criteria) يعد الخلايا التي تحقق شرطًا. لا تجمع الأرقام، بل تعد عدد المطابقات. ضع الملخص خارج الجدول، مثل F4 عنوان «عدد الناجحين» وG4 الصيغة.</p>
+<p class="steps-label">خطوات وأمثلة عملية</p>
+<ol class="topic-steps"><li>اكتب <code>=COUNTIF(D2:D7,"ناجح")</code>: النتيجة 4.</li><li>يمكن العد من الدرجة مباشرة: <code>=COUNTIF(B2:B7,"&gt;=50")</code>؛ عامل المقارنة مع الرقم داخل تنصيص.</li><li>لربط الشرط بخلية الحد استخدم <code>=COUNTIF(B2:B7,"&gt;="&amp;$G$2)</code>. علامة &amp; تربط نص عامل المقارنة بالقيمة في الخلية.</li><li>لعدد الراسبين استخدم <code>=COUNTIF(D2:D7,"راسب")</code>: النتيجة 2. المجموع 6 يوافق عدد السجلات.</li></ol>
+<h3 id="lesson-11-topic-4">4. الجمع المشروط SUMIF</h3>
+<p class="topic-goal"><b>في هذا الجزء:</b> اجمع القيم المرتبطة بالصفوف المطابقة للشرط باستخدام SUMIF.</p>
+<p>SUMIF(range,criteria,sum_range) يفحص شرطًا في نطاق ويجمع الخلايا المناظرة في نطاق آخر.</p>
+<p>يجب أن تتوافق الصفوف والأحجام.</p>
+<p>مثال: نفحص Result في D ونجمع Amount من C؛ اختيار عمود الأسماء للجمع لن ينتج ما تريده.</p>
+<p class="steps-label">خطوات وأمثلة عملية</p>
+<ol class="topic-steps"><li>اكتب <code>=SUMIF(D2:D7,"ناجح",C2:C7)</code>. النتيجة 750 = 150+200+250+150.</li><li>اكتب <code>=SUMIF(B2:B7,"&gt;=50",B2:B7)</code>. النتيجة 275، مجموع درجات الناجحين، وليس عددهم.</li><li>غيّر درجة أحمد من 45 إلى 55 مؤقتًا. يجب أن يصبح عدد الناجحين 5 ومبلغهم 850. أعدها 45.</li></ol>
+<h3 id="lesson-11-topic-5">5. الفرز مع الحفاظ على الصفوف</h3>
+<p class="topic-goal"><b>في هذا الجزء:</b> افرز الجدول كله حتى يبقى كل اسم مرتبطًا بدرجته وبقية بياناته.</p>
+<p>Sort يعيد ترتيب البيانات؛ كل اسم ودرجة ومبلغ ونتيجة يجب أن ينتقلوا معًا. فرز عمود الدرجة وحده قد ينسب درجات لأشخاص مختلفين، وهذا خطأ خطير لا يكشفه جمال الجدول.</p>
+<p class="steps-label">خطوات وأمثلة عملية</p>
+<ol class="topic-steps"><li>احفظ نسخة، ثم حدد A1:D7 أو خلية داخل Table متصل. Data → Sort، وفعل My data has headers.</li><li>اختر Score ثم Largest to Smallest. إن ظهر Expand selection اختره. يجب أن يكون عمر أولًا بدرجة 90 ومبلغ 250.</li><li>لترتيب متعدد، Add Level ثم Name كترتيب ثانوي عند تساوي الدرجات. افحص صفين بأسمائهما وقيمهما بعد الفرز.</li></ol>
+<h3 id="lesson-11-topic-6">6. التصفية ليست حذفًا</h3>
+<p class="topic-goal"><b>في هذا الجزء:</b> اعرض الصفوف المطابقة مؤقتًا، ثم أزل التصفية لإظهار البيانات كلها.</p>
+<p class="steps-label">خطوات وأمثلة عملية</p>
+<ol class="topic-steps"><li>حدد الجدول ثم Data → Filter. افتح سهم Result وأزل تحديد الكل ثم حدد «راسب».</li><li>سترى صفين فقط في البيانات الأصلية؛ أرقام الصفوف قد تكون غير متتابعة. الصفوف الأخرى مخفية ولم تُحذف.</li><li>من سهم Score استخدم Number Filters مثل Greater Than لشرط عددي. اجتماع فلترين يعني أن الصف يحتاج تحقيق الشرطين.</li><li>Data → Clear يزيل شروط التصفية، وFilter يزيل أزرارها عند إيقافه. ارجع لعرض جميع الصفوف قبل التسليم إن لم يُطلب فلتر محدد.</li></ol>
+<p>SUM العادية قد تجمع صفوفًا مخفية بالفلتر أيضًا؛ لا تنسب ناتجها للصفوف الظاهرة فقط.</p>
+<p>استخدم العد/الجمع الشرطي بالسؤال المناسب في هذا الدرس.</p>
+<p>الدوال المخصصة للصفوف الظاهرة موضوع إضافي ولا نحتاجها لإتمام المهمة الحالية.</p>
+<h3 id="lesson-11-topic-7">7. التنسيق الشرطي والتحقق من صحة البيانات</h3>
+<p class="topic-goal"><b>في هذا الجزء:</b> ميّز القيم بصريًا وضع قيودًا للإدخال، ثم اختبر القواعد ببيانات حدودية.</p>
+<p class="steps-label">خطوات وأمثلة عملية</p>
+<ol class="topic-steps"><li>حدد B2:B7 ثم Home → Conditional Formatting → Highlight Cells Rules → Less Than واكتب 50 واختر تعبئة واضحة. اللون يتغير مع القيمة ولا يغير الدرجة نفسها.</li><li>من Manage Rules راجع Applies to. لتعديل الحد لاحقًا عدله في القاعدة أو استخدم قاعدة بصيغة <code>=B2&lt;$G$2</code> مع نطاق B2:B7، فتتبعه تلقائيًا.</li><li>حدد B2:B7 ثم Data → Data Validation. اختر Whole number وBetween وMinimum=0 وMaximum=100. ضع رسالة إدخال «درجة من 0 إلى 100» ورسالة خطأ بنمط Stop.</li><li>جرّب كتابة 101 في خلية محددة؛ يجب رفضها. بعض عمليات اللصق قد تتجاوز التحقق، لذلك راجع البيانات أيضًا ولا تعتبر القاعدة حماية مطلقة.</li><li>لخانة فئة محددة، اختر Validation → List وحدد نطاق أسماء الفئات بدل كتابتها بطرق مختلفة. اجعل قائمة المصدر ظاهرة ومنظمة.</li></ol>
+<section class="complete-practice"><h3 id="lesson-11-topic-8">مشروع تحليل درجات</h3><p>احفظ الملف باسم <code>L11_Grades.xlsx</code>.</p>
+<p>المطلوب نتيجة تلقائية لكل صف، وعدد ناجحين 4 وراسبين 2، ومبلغ ناجحين 750.</p>
+<p>اعرض الراسبين ثم أزل الفلتر؛ أضف قاعدة لون وتحقيق درجات بين 0 و100.</p>
+<p>في Notes اكتب الفرق بين IF وCOUNTIF وSUMIF وبين Sort وFilter.</p><p><b>اختبار الإتقان:</b> يغير المدرس درجة واحدة ويطلب تفسير تغير العد والمجموع. إذا كتبت النتيجة يدويًا لن يتحدث التحليل. احرص أن الفحص يعتمد على بيانات وصيغ لا لقطة شاشة فقط.</p></section>
+<p><b>حل المشاكل:</b> عد صفر مع وجود ناجحين قد يعني مسافة زائدة أو اختلاف هجاء «ناجح».</p>
+<p>مجموع خاطئ يستدعي مراجعة sum_range ونفس حدود الصفوف.</p>
+<p>صفوف مفقودة قد تكون فلاتر نشطة.</p>
+<p>ظهور علامة خطأ بالصيغة يستدعي مراجعة التنصيص والفواصل والمرجع الثابت.</p>
+<p class="course-sources">مراجع: <a href="https://icdl.org/wp-content/uploads/ICDL-Spreadsheets-Syllabus-6.0.pdf">Spreadsheets 6.0</a>؛ <a href="https://support.microsoft.com/excel">Microsoft Excel: الدوال والفرز والتصفية</a>.</p>
+</section>
+<!-- COURSE-CONTENT-END -->
+        
+<section class="card">
+            <div class="section-title"><span class="n">02</span>
+                <div><small>خلاصة ثابتة للمراجعة في البيت</small>
+                    <h2>خلاصة للمراجعة</h2>
+                </div>
+            </div>
+            <div class="visual">
+                <div class="board">
+                    <h3>✦ اكتب وافتكر</h3>
+                    <ul>
+                        <li>IF = قرار حسب شرط</li>
+                        <li>COUNTIF = عد حسب شرط • SUMIF = جمع حسب شرط</li>
+                        <li>Sort يعيد ترتيب • Filter يخفي مؤقتًا غير المطابق</li>
+                        <li>Conditional Formatting = تنسيق مبني على قاعدة.</li>
+                    </ul>
+                </div>
+                
+            </div>
+        </section>
+        <section class="two" id="student-practice">
+            <div class="card">
+                <div class="section-title"><span class="n">03</span>
+                    <div><small>نفّذ بإيدك</small>
+                        <h2>تطبيق داخل الحصة</h2>
+                    </div>
+                </div>
+                <ol class="steps">
+                    <li>أنشئ درجات 15 طالبًا واستخدم IF ناجح/راسب.</li>
+                    <li>احسب عدد الناجحين بـCOUNTIF.</li>
+                    <li>Sort من الأعلى للأقل.</li>
+                    <li>Filter لعرض الراسبين فقط.</li>
+                    <li>طبّق Conditional Formatting على الدرجات الأقل من 50.</li>
+                </ol><button class="reveal" onclick="toggleAnswer(this)">الإجابة النموذجية</button>
+                <div class="answer"><b>الناتج النموذجي:</b> نفّذ البنود بالترتيب وتأكد أن كل خطوة أنت قادر تكررها على
+                    مثال مختلف بدون تقليد حرفي. إذا كانت النتيجة ملفًا، استخدم اسمًا واضحًا واحفظه في مجلد الدرس.</div>
+            </div>
+            <div class="card homework">
+                <div class="section-title"><span class="n">🏠</span>
+                    <div><small>مرتبط بموضوع الدرس</small>
+                        <h2>تحليل كشف درجات</h2>
+                    </div>
+                </div>
+                <ol class="steps">
+                    <li>أنشئ 20 طالبًا: Name, Group, Score.</li>
+                    <li>أضف Result باستخدام IF بحد نجاح 50.</li>
+                    <li>احسب عدد الناجحين والراسبين باستخدام COUNTIF.</li>
+                    <li>استخدم Filter لعرض Group A فقط ثم Screenshot.</li>
+                    <li>استخدم Conditional Formatting للدرجات &lt; 50 و≥ 85.</li>
+                </ol>
+                <div class="deliver"><b>التسليم:</b> StudentName_L11_Grades_Analysis.xlsx</div>
+                <h3>معايير التقييم</h3>
+                <div class="rubric"><span>IF 30%</span><span>COUNTIF 20%</span><span>Sort/Filter
+                        20%</span><span>Conditional Formatting 15%</span><span>تنظيم البيانات 15%</span></div><button
+                    class="reveal" onclick="toggleAnswer(this)">الناتج/الإجابة النموذجية للواجب</button>
+                <div class="answer">كل صف له Result تلقائي، العد يتغير مع الدرجات، الفلتر لا يحذف بقية الصفوف، والتنسيق
+                    الشرطي يبرز فئات مفيدة فقط.</div>
+            </div>
+        </section>
+        <section class="card" id="student-summary">
+            <div class="section-title"><span class="n">04</span>
+                <div><small>قبل الامتحان أو المراجعة</small>
+                    <h2>ملخص المذاكرة</h2>
+                </div>
+            </div>
+            <div class="summary-grid">
+                <div>✓ IF تنفذ نتيجة حسب شرط.</div>
+                <div>✓ COUNTIF تعد حسب شرط، وSUMIF تجمع حسب شرط.</div>
+                <div>✓ Sort يغير الترتيب؛ Filter يعرض جزءًا من البيانات مؤقتًا.</div>
+                <div>✓ التنسيق الشرطي يجب أن يخدم تحليلًا واضحًا.</div>
+            </div>
+            <h3>مصطلحات الدرس</h3>
+            <div class="vocab">
+                <div class="term"><b>IF</b><br>دالة شرطية.</div>
+                <div class="term"><b>COUNTIF</b><br>عد القيم التي تحقق شرطًا.</div>
+                <div class="term"><b>SUMIF</b><br>جمع قيم مرتبطة بشرط.</div>
+                <div class="term"><b>Sort</b><br>إعادة ترتيب البيانات.</div>
+                <div class="term"><b>Filter</b><br>عرض الصفوف المطابقة وإخفاء غيرها مؤقتًا.</div>
+            </div>
+        </section>
+        <section class="card" id="student-quiz">
+            <div class="section-title"><span class="n">05</span>
+                <div><small>حاول أولًا ثم افتح الإجابة</small>
+                    <h2>اختيار من متعدد</h2>
+                </div>
+            </div>
+            <div class="qgrid">
+                <div class="q">
+                    <h4>1. أي دالة مناسبة لتصنيف ناجح/راسب؟</h4>
+                    <div class="choices"><button class="choice" data-correct="false" onclick="checkChoice(this)">A —
+                            SUM</button><button class="choice" data-correct="true" onclick="checkChoice(this)">B —
+                            IF</button><button class="choice" data-correct="false" onclick="checkChoice(this)">C —
+                            MAX</button><button class="choice" data-correct="false" onclick="checkChoice(this)">D —
+                            TODAY فقط</button></div>
+                    <div class="feedback"></div><button class="reveal" onclick="toggleAnswer(this)">الإجابة
+                        النموذجية</button>
+                    <div class="answer"><b>الإجابة:</b> IF<br><b>السبب:</b> IF تنفذ قرارًا شرطيًا.</div>
+                </div>
+                <div class="q">
+                    <h4>2. Filter يفعل ماذا؟</h4>
+                    <div class="choices"><button class="choice" data-correct="false" onclick="checkChoice(this)">A —
+                            يحذف الصفوف غير المطلوبة</button><button class="choice" data-correct="true"
+                            onclick="checkChoice(this)">B — يخفي مؤقتًا الصفوف غير المطابقة</button><button
+                            class="choice" data-correct="false" onclick="checkChoice(this)">C — يحول Excel إلى
+                            Word</button><button class="choice" data-correct="false" onclick="checkChoice(this)">D —
+                            يضغط الملف</button></div>
+                    <div class="feedback"></div><button class="reveal" onclick="toggleAnswer(this)">الإجابة
+                        النموذجية</button>
+                    <div class="answer"><b>الإجابة:</b> يخفي مؤقتًا الصفوف غير المطابقة<br><b>السبب:</b> Filter لا يحذف
+                        البيانات.</div>
+                </div>
+                <div class="q">
+                    <h4>3. COUNTIF تستخدم لـ؟</h4>
+                    <div class="choices"><button class="choice" data-correct="true" onclick="checkChoice(this)">A — عد
+                            خلايا حسب شرط</button><button class="choice" data-correct="false"
+                            onclick="checkChoice(this)">B — جمع كل الأرقام فقط</button><button class="choice"
+                            data-correct="false" onclick="checkChoice(this)">C — إنشاء Chart</button><button
+                            class="choice" data-correct="false" onclick="checkChoice(this)">D — طباعة</button></div>
+                    <div class="feedback"></div><button class="reveal" onclick="toggleAnswer(this)">الإجابة
+                        النموذجية</button>
+                    <div class="answer"><b>الإجابة:</b> عد خلايا حسب شرط<br><b>السبب:</b> COUNTIF = count with
+                        condition.</div>
+                </div>
+                <div class="q">
+                    <h4>4. Sort من الأكبر للأصغر يعني؟</h4>
+                    <div class="choices"><button class="choice" data-correct="true" onclick="checkChoice(this)">A — يعيد
+                            ترتيب الصفوف حسب القيمة</button><button class="choice" data-correct="false"
+                            onclick="checkChoice(this)">B — يخفي القيم</button><button class="choice"
+                            data-correct="false" onclick="checkChoice(this)">C — يغير الصيغة</button><button
+                            class="choice" data-correct="false" onclick="checkChoice(this)">D — يحذف العناوين</button>
+                    </div>
+                    <div class="feedback"></div><button class="reveal" onclick="toggleAnswer(this)">الإجابة
+                        النموذجية</button>
+                    <div class="answer"><b>الإجابة:</b> يعيد ترتيب الصفوف حسب القيمة<br><b>السبب:</b> Sort يعيد الترتيب.
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="card">
+            <div class="section-title"><span class="n">06</span>
+                <div><small>صح أم خطأ</small>
+                    <h2>تثبيت المفاهيم</h2>
+                </div>
+            </div>
+            <div class="qgrid">
+                <div class="q">
+                    <h4>1. IF تنفذ نتيجة حسب شرط.</h4>
+                    <div class="choices"><button class="choice" data-correct="true"
+                            onclick="checkChoice(this)">صح</button><button class="choice" data-correct="false"
+                            onclick="checkChoice(this)">خطأ</button></div>
+                    <div class="feedback"></div><button class="reveal" onclick="toggleAnswer(this)">الإجابة
+                        النموذجية</button>
+                    <div class="answer"><b>الإجابة:</b> صح<br>العبارة تتفق مع الفكرة الأساسية في الدرس.</div>
+                </div>
+                <div class="q">
+                    <h4>2. يمكن إتقان هذا الدرس من غير أي تطبيق عملي.</h4>
+                    <div class="choices"><button class="choice" data-correct="false"
+                            onclick="checkChoice(this)">صح</button><button class="choice" data-correct="true"
+                            onclick="checkChoice(this)">خطأ</button></div>
+                    <div class="feedback"></div><button class="reveal" onclick="toggleAnswer(this)">الإجابة
+                        النموذجية</button>
+                    <div class="answer"><b>الإجابة:</b> خطأ<br>المهارات الرقمية تحتاج تطبيقًا فعليًا وليس قراءة فقط.
+                    </div>
+                </div>
+                <div class="q">
+                    <h4>3. من الأفضل مراجعة النتيجة النهائية قبل تسليمها أو استخدامها.</h4>
+                    <div class="choices"><button class="choice" data-correct="true"
+                            onclick="checkChoice(this)">صح</button><button class="choice" data-correct="false"
+                            onclick="checkChoice(this)">خطأ</button></div>
+                    <div class="feedback"></div><button class="reveal" onclick="toggleAnswer(this)">الإجابة
+                        النموذجية</button>
+                    <div class="answer"><b>الإجابة:</b> صح<br>المراجعة تكشف أخطاء المحتوى أو التنسيق أو الإعدادات.</div>
+                </div>
+            </div>
+        </section>
+        <section class="card">
+            <div class="section-title"><span class="n">07</span>
+                <div><small>أسئلة مقالية وتفسير</small>
+                    <h2>اكتب بأسلوبك</h2>
+                </div>
+            </div>
+            <div class="qgrid">
+                <div class="q essay">
+                    <h4>اشرح أهم فكرة في هذا الدرس بكلماتك، ثم اذكر مثالًا من الدراسة أو العمل.</h4>
+                    <div class="writebox">اكتب إجابتك هنا على ورقة/مذكرة أو جاوب شفهيًا قبل فتح النموذج…</div><button
+                        class="reveal" onclick="toggleAnswer(this)">الإجابة النموذجية</button>
+                    <div class="answer">الإجابة النموذجية يجب أن تشرح فكرة أساسية من الدرس مثل: IF تنفذ نتيجة حسب شرط.،
+                        ثم تربطها بموقف عملي واضح بدل تكرار التعريف فقط.</div>
+                </div>
+                <div class="q essay">
+                    <h4>لو زميل غاب عن الحصة، اكتب له خطوات مختصرة يبدأ بها لتطبيق مهارة أساسية من الدرس.</h4>
+                    <div class="writebox">اكتب إجابتك هنا على ورقة/مذكرة أو جاوب شفهيًا قبل فتح النموذج…</div><button
+                        class="reveal" onclick="toggleAnswer(this)">الإجابة النموذجية</button>
+                    <div class="answer">إجابة نموذجية: يبدأ بقراءة الأهداف والملخص، ثم ينفذ التطبيق العملي بالترتيب.
+                        يمكن استخدام هذا المسار: أنشئ درجات 15 طالبًا واستخدم IF ناجح/راسب. → احسب عدد الناجحين
+                        بـCOUNTIF. → Sort من الأعلى للأقل.. المهم ذكر خطوات قابلة للتنفيذ والتحقق من النتيجة.</div>
+                </div>
+            </div>
+        </section>
+        <section class="card refs">
+            <div class="section-title"><span class="n">↗</span>
+                <div><small>للمراجعة الإضافية</small>
+                    <h2>مراجع وروابط موثوقة</h2>
+                </div>
+            </div><a href="https://support.microsoft.com/excel" target="_blank" rel="noopener">Microsoft Excel
+                Help</a><a href="https://icdl.org/workforce/spreadsheets/" target="_blank" rel="noopener">ICDL
+                Spreadsheets</a>
+        </section>
+        
+    </main>
+    <footer class="footer">
+        <div class="footerin">
+            <div><b>محمد الشوره</b><br><small>Computer Skills & Microsoft Office — MRECode • MRECode</small></div><a
+                href="https://wa.me/201553668845" target="_blank" rel="noopener">واتساب: 01553668845</a>
+        </div>
+    </footer>
+    <nav class="mobile-nav"><a href="MRECode_Student_Lesson_10_Excel_Formulas_Functions_References.html">الدرس
+            السابق</a><span>11 / 16</span><a class="primary"
+            href="MRECode_Student_Lesson_12_Excel_Charts_Output_Integrated_Project.html">الدرس التالي</a></nav>
+    <script>
+        function toggleAnswer(btn) { const a = btn.nextElementSibling; if (!a) return; a.classList.toggle('show'); btn.textContent = a.classList.contains('show') ? 'إخفاء الإجابة النموذجية' : 'الإجابة النموذجية'; }
+        function checkChoice(btn) { const q = btn.closest('.q'); if (!q || q.dataset.done === '1') return; q.dataset.done = '1'; const ok = btn.dataset.correct === 'true'; q.querySelectorAll('.choice').forEach(x => { x.classList.add('locked'); if (x.dataset.correct === 'true') x.classList.add('correct') }); if (!ok) btn.classList.add('wrong'); const f = q.querySelector('.feedback'); if (f) { f.textContent = ok ? '✓ إجابة صحيحة. يمكنك فتح الإجابة النموذجية لقراءة السبب.' : '✗ الإجابة غير صحيحة. افتح الإجابة النموذجية واقرأ السبب.'; f.className = 'feedback ' + (ok ? 'ok' : 'bad') } }
+    </script>
+</body>
+
+</html>

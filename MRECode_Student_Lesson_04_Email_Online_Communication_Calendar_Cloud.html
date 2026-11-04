@@ -1,0 +1,1161 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+    <meta name="theme-color" content="#2855d9">
+    <meta name="format-detection" content="telephone=no">
+    <title>الدرس 04 — البريد الإلكتروني والتواصل والتقويم والسحابة | Computer Skills & Microsoft Office — MRECode
+    </title>
+    <style>
+        :root {
+            --bg: #f5f7fb;
+            --surface: #fff;
+            --ink: #172033;
+            --muted: #657084;
+            --line: #e1e6ef;
+            --brand: #2855d9;
+            --brand2: #6338c6;
+            --green: #0b7a53;
+            --red: #b42318;
+            --amber: #a15c00;
+            --cyan: #087f9c;
+            --radius: 20px;
+            --shadow: 0 14px 38px rgba(20, 34, 66, .08)
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        html {
+            scroll-behavior: smooth
+        }
+
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+            background: var(--bg);
+            color: var(--ink);
+            line-height: 1.85
+        }
+
+        .top {
+            position: sticky;
+            top: 0;
+            z-index: 30;
+            background: rgba(255, 255, 255, .95);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--line)
+        }
+
+        .topin {
+            width: min(1100px, calc(100% - 28px));
+            margin: auto;
+            min-height: 64px;
+            display: flex;
+            align-items: center;
+            gap: 10px
+        }
+
+        .brand {
+            font-weight: 900;
+            margin-left: auto
+        }
+
+        .brand small {
+            display: block;
+            color: var(--muted);
+            font-weight: 600;
+            font-size: 11px
+        }
+
+        .top a,
+        .top button {
+            border: 1px solid var(--line);
+            background: #fff;
+            color: var(--ink);
+            text-decoration: none;
+            padding: 8px 11px;
+            border-radius: 11px;
+            font-weight: 700
+        }
+
+        .top a.primary {
+            background: var(--brand);
+            color: #fff;
+            border-color: var(--brand)
+        }
+
+        .wrap {
+            width: min(1100px, calc(100% - 28px));
+            margin: auto;
+            padding: 24px 0 90px
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #13204a, #2855d9 55%, #6338c6);
+            color: #fff;
+            border-radius: 28px;
+            padding: 38px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            position: relative
+        }
+
+        .hero:after {
+            content: "";
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: #ffffff10;
+            left: -110px;
+            top: -150px
+        }
+
+        .eyebrow {
+            font-size: 13px;
+            color: #dfe6ff;
+            font-weight: 800
+        }
+
+        .hero h1 {
+            font-size: clamp(29px, 5vw, 54px);
+            line-height: 1.18;
+            margin: 7px 0 12px
+        }
+
+        .hero p {
+            max-width: 850px;
+            color: #eef2ff;
+            margin: 0
+        }
+
+        .chips {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 18px
+        }
+
+        .chip {
+            background: #ffffff17;
+            border: 1px solid #ffffff2b;
+            padding: 7px 10px;
+            border-radius: 999px;
+            font-size: 12px
+        }
+
+        .notice {
+            margin-top: 14px;
+            background: #fff9e9;
+            border: 1px solid #f3dda0;
+            color: #654400;
+            border-radius: 16px;
+            padding: 13px 15px
+        }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 24px;
+            margin-top: 18px
+        }
+
+        .section-title {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            margin-bottom: 12px
+        }
+
+        .section-title .n {
+            width: 42px;
+            height: 42px;
+            display: grid;
+            place-items: center;
+            border-radius: 13px;
+            background: #edf2ff;
+            color: var(--brand);
+            font-weight: 900;
+            flex: 0 0 auto
+        }
+
+        .section-title h2 {
+            margin: 0;
+            font-size: clamp(21px, 3vw, 28px)
+        }
+
+        .section-title small {
+            color: var(--muted)
+        }
+
+        .leadq {
+            background: linear-gradient(135deg, #fff7df, #fff);
+            border-color: #f1d68f
+        }
+
+        .question-text {
+            font-size: 20px;
+            font-weight: 850;
+            margin: 7px 0 14px
+        }
+
+        .reveal {
+            border: 0;
+            background: #172033;
+            color: #fff;
+            border-radius: 11px;
+            padding: 9px 13px;
+            font-weight: 800
+        }
+
+        .answer {
+            display: none;
+            margin-top: 12px;
+            border-radius: 14px;
+            background: #edf9f3;
+            border: 1px solid #bce5d1;
+            padding: 14px;
+            color: #15533d
+        }
+
+        .answer.show {
+            display: block
+        }
+
+        .objectives {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 9px
+        }
+
+        .objective {
+            background: #f8faff;
+            border: 1px solid #e5eafb;
+            border-radius: 14px;
+            padding: 12px
+        }
+
+        .objective:before {
+            content: "✓";
+            color: var(--green);
+            font-weight: 900;
+            margin-left: 7px
+        }
+
+        .lesson-body .topic {
+            border-top: 1px dashed var(--line);
+            padding-top: 18px;
+            margin-top: 18px
+        }
+
+        .lesson-body .topic:first-child {
+            border-top: 0;
+            padding-top: 0;
+            margin-top: 0
+        }
+
+        .lesson-body h3 {
+            font-size: 22px;
+            margin: 0 0 6px;
+            color: #203b8e
+        }
+
+        .lesson-body p {
+            margin: 6px 0 10px
+        }
+
+        .lesson-body ul {
+            margin-top: 7px
+        }
+
+        .blue {
+            color: #1558b0
+        }
+
+        .purple {
+            color: #6b37ba
+        }
+
+        .note {
+            background: #f1f6ff;
+            border-right: 4px solid var(--brand);
+            padding: 12px 14px;
+            border-radius: 10px;
+            margin: 10px 0
+        }
+
+        .note.warning {
+            background: #fff7df;
+            border-color: #e6a700
+        }
+
+        .note.danger {
+            background: #fff0ee;
+            border-color: #d92d20
+        }
+
+        .flow {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+            margin: 14px 0
+        }
+
+        .flow b {
+            background: #eef3ff;
+            border: 1px solid #d8e2ff;
+            padding: 9px 11px;
+            border-radius: 12px
+        }
+
+        .flow span {
+            color: var(--brand);
+            font-weight: 900
+        }
+
+        kbd,
+        code {
+            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+            background: #f2f4f7;
+            border: 1px solid #e2e6ec;
+            border-radius: 6px;
+            padding: 2px 5px;
+            direction: ltr;
+            display: inline-block
+        }
+
+        .visual {
+            display: grid;
+            grid-template-columns: 1.1fr .9fr;
+            gap: 16px;
+            align-items: stretch
+        }
+
+        .board {
+            background: #112017;
+            color: #f4fff7;
+            border-radius: 18px;
+            padding: 22px;
+            min-height: 100%;
+            box-shadow: inset 0 0 0 1px #ffffff0d
+        }
+
+        .board h3 {
+            margin-top: 0;
+            color: #a8f0bd
+        }
+
+        .board ul {
+            padding-right: 20px
+        }
+
+        .board li {
+            margin: 10px 0
+        }
+
+        .board b {
+            color: #ffec99
+        }
+
+        .figure {
+            margin: 0;
+            border-radius: 18px;
+            overflow: hidden;
+            background: #e9eef7;
+            border: 1px solid var(--line);
+            position: relative
+        }
+
+        .figure img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            min-height: 260px;
+            object-fit: cover
+        }
+
+        .figure figcaption {
+            background: #fff;
+            padding: 9px 12px;
+            font-size: 11px;
+            color: var(--muted)
+        }
+
+        .figure figcaption a {
+            color: var(--brand)
+        }
+
+        .imgfallback {
+            display: none;
+            padding: 30px
+        }
+
+        .figure.failed img {
+            display: none
+        }
+
+        .figure.failed .imgfallback {
+            display: block
+        }
+
+        .two {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px
+        }
+
+        .steps {
+            counter-reset: s
+        }
+
+        .steps li {
+            margin: 10px 0
+        }
+
+        .homework {
+            border-right: 5px solid #805ad5;
+            background: #fff
+        }
+
+        .deliver {
+            background: #f7f0ff;
+            border: 1px dashed #c9a9ef;
+            border-radius: 12px;
+            padding: 10px 12px;
+            margin-top: 12px
+        }
+
+        .rubric {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 8px;
+            margin-top: 12px
+        }
+
+        .rubric span {
+            background: #faf7ff;
+            border: 1px solid #eadffc;
+            border-radius: 10px;
+            padding: 8px
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 8px
+        }
+
+        .summary-grid div {
+            background: #f7fafc;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            padding: 11px
+        }
+
+        .vocab {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 8px
+        }
+
+        .term {
+            background: #f8faff;
+            border: 1px solid #e4e9f5;
+            border-radius: 12px;
+            padding: 10px
+        }
+
+        .term b {
+            color: #284bad
+        }
+
+        .qgrid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px
+        }
+
+        .q {
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            padding: 16px;
+            background: #fff
+        }
+
+        .q h4 {
+            margin: 0 0 12px;
+            font-size: 17px
+        }
+
+        .choices {
+            display: grid;
+            gap: 7px
+        }
+
+        .choice {
+            border: 1px solid #d9e0ec;
+            background: #f9fbff;
+            border-radius: 10px;
+            padding: 9px 11px;
+            text-align: right
+        }
+
+        .choice:hover {
+            border-color: #9fb3ed
+        }
+
+        .choice.correct {
+            background: #eaf8f1;
+            border-color: #8ad1b0
+        }
+
+        .choice.wrong {
+            background: #fff0ee;
+            border-color: #ef9b92
+        }
+
+        .choice.locked {
+            pointer-events: none
+        }
+
+        .feedback {
+            font-size: 13px;
+            font-weight: 800;
+            margin-top: 8px
+        }
+
+        .feedback.ok {
+            color: var(--green)
+        }
+
+        .feedback.bad {
+            color: var(--red)
+        }
+
+        .q .reveal {
+            margin-top: 10px;
+            background: #334155
+        }
+
+        .essay {
+            background: #fcfcff
+        }
+
+        .writebox {
+            border: 1px dashed #b9c3d3;
+            border-radius: 12px;
+            min-height: 90px;
+            padding: 12px;
+            color: #97a0af;
+            margin: 10px 0
+        }
+
+        .refs a {
+            display: block;
+            color: var(--brand);
+            margin: 5px 0;
+            word-break: break-word
+        }
+
+        .footer {
+            background: #0f172a;
+            color: #dbe5f4;
+            padding: 24px 14px;
+            margin-top: 30px
+        }
+
+        .footerin {
+            width: min(1100px, calc(100% - 20px));
+            margin: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap
+        }
+
+        .footer a {
+            color: #fff;
+            background: #1f9d65;
+            text-decoration: none;
+            font-weight: 900;
+            padding: 10px 14px;
+            border-radius: 12px
+        }
+
+        .mobile-nav {
+            display: none
+        }
+
+        .printonly {
+            display: none
+        }
+
+        @media(max-width:760px) {
+            body {
+                line-height: 1.75
+            }
+
+            .topin {
+                width: calc(100% - 18px);
+                min-height: 58px
+            }
+
+            .top .brand {
+                font-size: 13px
+            }
+
+            .top .brand small {
+                display: none
+            }
+
+            .top a:not(.primary) {
+                display: none
+            }
+
+            .wrap {
+                width: calc(100% - 18px);
+                padding-top: 12px
+            }
+
+            .hero {
+                border-radius: 20px;
+                padding: 24px 18px
+            }
+
+            .hero h1 {
+                font-size: 31px
+            }
+
+            .card {
+                padding: 17px;
+                border-radius: 16px
+            }
+
+            .objectives,
+            .two,
+            .qgrid,
+            .summary-grid,
+            .vocab,
+            .rubric,
+            .visual {
+                grid-template-columns: 1fr
+            }
+
+            .figure img {
+                min-height: 190px
+            }
+
+            .question-text {
+                font-size: 18px
+            }
+
+            .section-title h2 {
+                font-size: 21px
+            }
+
+            .lesson-body h3 {
+                font-size: 19px
+            }
+
+            .footer {
+                padding-bottom: 82px
+            }
+
+            .mobile-nav {
+                position: fixed;
+                display: grid;
+                grid-template-columns: 1fr auto 1fr;
+                align-items: center;
+                bottom: 0;
+                left: 0;
+                right: 0;
+                z-index: 50;
+                background: #fff;
+                border-top: 1px solid var(--line);
+                padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
+                gap: 8px
+            }
+
+            .mobile-nav a {
+                text-decoration: none;
+                text-align: center;
+                background: #f1f4f9;
+                color: #172033;
+                border-radius: 10px;
+                padding: 9px 5px;
+                font-weight: 800;
+                font-size: 12px
+            }
+
+            .mobile-nav a.primary {
+                background: var(--brand);
+                color: #fff
+            }
+
+            .mobile-nav span {
+                text-align: center;
+                font-size: 11px;
+                color: var(--muted)
+            }
+        }
+
+        @media(max-width:390px) {
+            .hero h1 {
+                font-size: 27px
+            }
+
+            .chips {
+                gap: 5px
+            }
+
+            .chip {
+                font-size: 10px;
+                padding: 5px 7px
+            }
+
+            .card {
+                padding: 14px
+            }
+
+            .section-title .n {
+                width: 36px;
+                height: 36px
+            }
+
+            .top a.primary {
+                font-size: 11px;
+                padding: 7px 8px
+            }
+        }
+
+        @media print {
+
+            .top,
+            .mobile-nav,
+            .reveal,
+            .choice,
+            .footer a {
+                display: none !important
+            }
+
+            body {
+                background: #fff
+            }
+
+            .wrap {
+                width: 100%;
+                padding: 0
+            }
+
+            .hero,
+            .card {
+                box-shadow: none;
+                break-inside: avoid
+            }
+
+            .answer {
+                display: block !important
+            }
+
+            .figure img {
+                max-height: 360px
+            }
+
+            .printonly {
+                display: block
+            }
+        }
+    </style>
+<script>document.documentElement.classList.add("access-checking");</script><style>html.access-checking body{visibility:hidden}</style><script src="access-control.js" defer></script><style id="student-path-style">.student-path h2{margin:0 0 10px;font-size:1.15rem}.student-path ol{display:flex;flex-wrap:wrap;gap:8px 24px;margin:0;padding-inline-start:24px}.student-path li{padding:4px}.student-path a{color:#2855d9;font-weight:700}#student-practice,#student-summary,#student-quiz{scroll-margin-top:80px}.two{grid-template-columns:1fr!important}</style>
+<style id="course-content-style">
+.syllabus-coverage{scroll-margin-top:80px;overflow-wrap:anywhere}
+.syllabus-coverage h2{line-height:1.5;margin:0 0 20px}
+.syllabus-coverage h3{margin:30px 0 12px;padding-top:14px;border-top:1px solid #e1e6ef;color:#203b8e;line-height:1.6}
+.syllabus-coverage p,.syllabus-coverage li{line-height:1.95}
+.syllabus-coverage li{margin:9px 0}
+.syllabus-coverage ol,.syllabus-coverage ul{padding-inline-start:26px;padding-inline-end:8px}
+.syllabus-coverage code,.syllabus-coverage kbd{direction:ltr;unicode-bidi:isolate;display:inline-block;max-width:100%;white-space:normal;overflow-wrap:anywhere;background:#edf2fa;border:1px solid #dfe5ef;border-radius:5px;padding:2px 5px;font-family:ui-monospace,SFMono-Regular,monospace;font-size:.92em}
+.course-table{max-width:100%;overflow-x:auto;margin:18px 0;border:1px solid #dfe5ef;border-radius:10px}
+.syllabus-coverage table{border-collapse:collapse;width:100%;min-width:480px;margin:0;font-size:.95em}
+.syllabus-coverage caption{text-align:right;font-weight:700;padding:12px;background:#f8faff}
+.syllabus-coverage td,.syllabus-coverage th{padding:11px;border:1px solid #e1e6ef;vertical-align:top;text-align:right}
+.syllabus-coverage th{background:#edf2ff;color:#203b8e}
+.course-figure{margin:24px 0;background:#f8faff;border:1px solid #dfe5ef;border-radius:14px;overflow-x:auto}
+.course-figure img{display:block;width:100%;min-width:560px;height:auto;object-fit:contain}
+.course-figure figcaption{padding:12px 16px;font-size:.9em;color:#526078;min-width:0}
+.syllabus-coverage .complete-practice{padding:18px;background:#eff8f4;border:1px solid #b9decf;border-radius:12px;margin:24px 0}
+.syllabus-coverage .complete-practice h3{margin-top:0;border:0;padding-top:0;color:#176448}
+.syllabus-coverage blockquote{margin:16px 0;padding:16px;border-right:4px solid #5575bd;background:#f1f5ff}
+.mastery-check{background:#fff7e6;border-right:4px solid #b8871a;padding:14px}
+.course-sources{font-size:.9em;border-top:1px solid #dfe5ef;padding-top:14px}
+.course-sources a{color:#2855d9}
+.visual{grid-template-columns:1fr!important}
+.course-reader-note{background:#edf2ff;border-right:4px solid #2855d9;padding:14px;margin:18px 0;border-radius:8px}
+.teacher-action{border-right:4px solid #805ad5;background:#f7f3ff;padding:20px;border-radius:12px;margin:20px 0;overflow-wrap:anywhere}
+.teacher-action h3{color:#493079;margin:16px 0 6px}
+.teacher-toc{display:flex;flex-wrap:wrap;gap:8px}
+.teacher-toc a{display:inline-block;padding:8px 12px;background:#edf2ff;border-radius:8px}
+@media(max-width:760px){.syllabus-coverage h3{font-size:20px}.syllabus-coverage .complete-practice{padding:12px}.course-reader-note{font-size:14px}}
+@media print{.syllabus-coverage,.teacher-action{break-inside:auto!important;box-shadow:none!important}.syllabus-coverage h2,.syllabus-coverage h3{break-after:avoid}.syllabus-coverage table{min-width:0;font-size:10pt}.course-table{overflow:visible}.course-figure{break-inside:avoid}.course-figure img{min-width:0;max-height:280px}.syllabus-coverage code{white-space:normal}.teacher-toc{display:none}}
+
+.lesson-toc{background:#f4f7ff;border:1px solid #dfe5ef;border-radius:12px;padding:14px 18px;margin:20px 0}.syllabus-coverage .lesson-toc h3{border:0;padding:0;margin:0 0 8px}.lesson-toc ol{columns:2;column-gap:28px;margin:0}.lesson-toc li{break-inside:avoid}.lesson-toc a,.image-reference a{color:#2855d9}.syllabus-coverage h3[id]{scroll-margin-top:85px}.image-reference{background:#f4f7ff;padding:12px 16px;border-radius:8px}@media(max-width:760px){.lesson-toc ol{columns:1}}@media print{.lesson-toc{display:none}}
+
+/* Clear separation between concepts, worked steps and practice. */
+.syllabus-coverage h3[id^="lesson-"]{background:#f0f4ff;border:1px solid #dce5f6;border-right:5px solid #315bc0;border-radius:10px;padding:12px 16px;margin:36px 0 12px}.syllabus-coverage .topic-goal{color:#344568;background:#f8faff;border-radius:8px;padding:10px 14px;margin:10px 0 18px}.syllabus-coverage .steps-label{font-weight:700;color:#176448;margin:20px 0 4px}.syllabus-coverage .topic-steps{background:#f5faf7;border:1px solid #dbeee3;border-radius:10px;padding:12px 40px 12px 18px;margin:6px 0 20px}.syllabus-coverage .topic-steps li{padding:4px 0}.syllabus-coverage .complete-practice h3{background:transparent;border:0;padding:0}.syllabus-coverage p{margin-block:10px 14px}
+</style>
+</head>
+
+<body>
+    <header class="top">
+        <div class="topin">
+            <div class="brand">Computer Skills & Microsoft Office — MRECode<small>Student Lesson 04</small></div><a
+                href="index.html">كل الدروس</a><a class="primary" href="https://wa.me/201553668845" target="_blank"
+                rel="noopener">تواصل</a>
+        </div>
+    </header>
+    <main class="wrap">
+        <section class="hero">
+            <div class="eyebrow">الأسبوع 2 • الحصة 4 • ICDL CORE: Computer &amp; Online Essentials + Teamwork</div>
+            <h1>البريد الإلكتروني والتواصل والتقويم والسحابة</h1>
+            <p>Email, Online Communication, Calendar &amp; Cloud — الدرس مكتوب بحيث تقدر تراجعه حتى لو غبت عن الحصة:
+                اقرأ بالترتيب، جرّب الأمثلة على جهازك، وبعدها حل الأسئلة والواجب.</p>
+            <div class="chips"><span class="chip">مدة الحصة: ساعتان</span><span class="chip">شرح + تطبيق</span><span
+                    class="chip">أسئلة بإجابات نموذجية</span><span class="chip">Homework عملي</span></div>
+        </section>
+        <div class="notice"><b>طريقة المذاكرة:</b> لا تفتح الإجابات مباشرة. حاول تجاوب/تنفذ أولًا، ثم استخدم زر
+            <b>الإجابة النموذجية</b> للمراجعة.</div>
+        <nav class="student-path card" aria-label="خطوات مذاكرة الدرس"><h2>امشِ في الدرس بالترتيب</h2><ol><li><a href="#learn-04">افهم الشرح ونفّذ أمثلته</a></li><li><a href="#student-practice">طبّق داخل الحصة وحل الواجب</a></li><li><a href="#student-summary">راجع الملخص والمصطلحات</a></li><li><a href="#student-quiz">اختبر نفسك ثم راجع الإجابات</a></li></ol></nav>
+        <section class="card leadq">
+            <div class="section-title"><span class="n">؟</span>
+                <div><small>قبل بداية الدرس</small>
+                    <h2>السؤال التوجيهي</h2>
+                </div>
+            </div>
+            <div class="question-text">متى تستخدم CC ومتى تستخدم BCC؟ وليه إرسال رسالة رسمية بدون Subject أو Attachment
+                مذكور ممكن يعمل مشكلة؟</div><button class="reveal" onclick="toggleAnswer(this)">الإجابة
+                النموذجية</button>
+            <div class="answer">CC لنسخة ظاهرة لأشخاص يحتاجون الاطلاع، وBCC لنسخة مخفية عندما لا تريد إظهار عناوين
+                المستلمين لبعضهم. Subject الواضح يسهل فهم الرسالة والبحث عنها، ولو ذكرت مرفقًا يجب التأكد من إرفاقه قبل
+                الإرسال.</div>
+        </section>
+        <section class="card">
+            <div class="section-title"><span class="n">◎</span>
+                <div><small>بعد نهاية الدرس</small>
+                    <h2>أهداف التعلم</h2>
+                </div>
+            </div>
+            <div class="objectives">
+                <div class="objective">ترسل وتستقبل Email باحتراف.</div>
+                <div class="objective">تفهم To وCC وBCC وSubject وAttachment.</div>
+                <div class="objective">تنظم البريد بالبحث والمجلدات/Labels وSpam.</div>
+                <div class="objective">تستخدم Calendar لموعد أو اجتماع.</div>
+                <div class="objective">تفهم Cloud Storage والمشاركة وصلاحيات الروابط.</div>
+            </div>
+        </section>
+        <!-- COURSE-CONTENT-START -->
+<section class="card lesson-body syllabus-coverage" id="learn-04">
+<h2>البريد والتقويم والسحابة والعمل الجماعي</h2>
+<p>تستخدم حساب تدريب بإذن المدرس، وملف نص صغير من الدرس 2.</p>
+<p>الشرح العملي للبريد في Gmail، وللتعاون في Teams/OneDrive؛ المفاهيم تنتقل لمنصات أخرى، لكن بعض ميزات Teams تحتاج حساب مؤسسة وصلاحيات.</p>
+<p>إذا لم يسمح حسابك بإنشاء فريق، انضم لفريق التدريب الذي يجهزه المدرس بدل شراء اشتراك.</p>
+<nav class="lesson-toc" aria-label="محتويات الدرس"><h3>محتويات الدرس</h3><ol><li><a href="#lesson-04-topic-1">1. اختر وسيلة التواصل المناسبة</a></li><li><a href="#lesson-04-topic-2">2. البريد الإلكتروني وعناوين المستلمين</a></li><li><a href="#lesson-04-topic-3">3. قراءة الرسائل والرد والتنظيم</a></li><li><a href="#lesson-04-topic-4">4. التقويم والمهام</a></li><li><a href="#lesson-04-topic-5">5. الفرق والقنوات وإعدادات المنصة</a></li><li><a href="#lesson-04-topic-6">6. الاجتماعات ومشاركة الشاشة</a></li><li><a href="#lesson-04-topic-7">7. السحابة والإنتاج المشترك</a></li><li><a href="#lesson-04-topic-8">تطبيق محلول: تنظيم مراجعة مشتركة</a></li></ol></nav>
+<h3 id="lesson-04-topic-1">1. اختر وسيلة التواصل المناسبة</h3>
+<p class="topic-goal"><b>في هذا الجزء:</b> اختر وسيلة التواصل بناءً على المهمة والجمهور ودرجة الاستعجال.</p>
+<p>Email مناسب لطلب رسمي وسجل يمكن البحث عنه، وChat لسؤال قصير، واجتماع Video لنقاش مباشر، وWebinar لعرض منظم لجمهور أكبر.</p>
+<p>المتزامن يحتاج وجود المشاركين في الوقت نفسه؛ غير المتزامن يسمح بالرد لاحقًا.</p>
+<p>اختصر الرسالة، راعِ وقت الآخرين، ولا تكتب معلومات حساسة في قناة عامة.</p>
+<p>منصة التعاون تجمع محادثات وملفات ومواعيد ومهام لتقليل ضياع الاتفاقات بين التطبيقات.</p>
+<h3 id="lesson-04-topic-2">2. البريد الإلكتروني وعناوين المستلمين</h3>
+<p class="topic-goal"><b>في هذا الجزء:</b> تعرّف مكونات رسالة البريد والفرق بين To وCc وBcc قبل الإرسال.</p>
+<p>العنوان مثل <code>student@example.com</code> يتكون من اسم و@ ونطاق.</p>
+<p>المثال للتوضيح وليس عنوانًا نرسل إليه. To للمطلوب منه الرد أو التنفيذ، وCC لمن يحتاج الاطلاع، وBCC لإخفاء عناوين مستلمين عن بعضهم. BCC لا يشفر محتوى الرسالة؛ المستلم يستطيع إعادة إرسال المحتوى. Subject عنوان مختصر مثل «تسليم تطبيق الدرس 04 — الاسم».</p>
+<p class="steps-label">خطوات وأمثلة عملية</p>
+<ol class="topic-steps"><li>افتح Gmail واضغط Compose. في To اكتب عنوان التدريب الذي يحدده المدرس وتأكد من هجائه.</li><li>اكتب Subject، ثم «تحية طيبة، أرفق تطبيق الدرس الرابع للمراجعة. أرجو تأكيد الاستلام. شكرًا، اسم الطالب».</li><li>اضغط رمز المشبك Attach files، اختر الملف وانتظر اكتمال الرفع. إن كان كبيرًا فاستخدم رابط مشاركة مضبوط الصلاحية بدل تكرار المحاولة.</li><li>راجع المستلم والمحتوى والمرفق ثم Send. افتح Sent للتأكد من الإرسال. قبل الإرسال تُحفظ الرسالة في Drafts عادة؛ إغلاق المسودة لا يعني أنها أُرسلت.</li><li>من Settings → See all settings → General يمكن إنشاء Signature مناسب؛ لا تضف معلومات شخصية أكثر من الحاجة. فعّل الرد التلقائي عند غياب حقيقي وبصياغة لا تكشف تفاصيل حساسة.</li></ol>
+<h3 id="lesson-04-topic-3">3. قراءة الرسائل والرد والتنظيم</h3>
+<p class="topic-goal"><b>في هذا الجزء:</b> نظم الرسائل واختر طريقة الرد المناسبة للموقف.</p>
+<p>Reply يرد على المرسل، Reply all على المشاركين المناسبين في الرسالة، Forward ينشئ إرسالًا لطرف جديد.</p>
+<p>افحص السلسلة والمرفقات قبل Forward حتى لا تشارك محتوى سابقًا لم يكن مخصصًا له.</p>
+<p>لا تفترض أن اسم المرسل الظاهر يثبت هويته.</p>
+<p>افتح المرفقات فقط بعد تحقق السياق، واستخدم Download لحفظ ملف مسموح داخل L04.</p>
+<p class="steps-label">خطوات وأمثلة عملية</p>
+<ol class="topic-steps"><li>افتح رسالة تدريب ورد بجملة واضحة. جرّب Forward كمسودة دون إرسال لطرف غير مأذون.</li><li>استخدم مربع البحث مثل <code>subject:الدرس</code> أو <code>has:attachment</code> في Gmail، ثم أنشئ Label باسم Course من القائمة الجانبية وطبقه على الرسائل.</li><li>Star/Flag علامة متابعة؛ Mark unread لا يمسح الرسالة. Archive يزيلها من Inbox مع إبقائها في All Mail، وDelete ينقلها إلى Trash حسب سياسة الخدمة.</li><li>للاستعادة افتح Trash وحدد الرسالة ثم Move to Inbox. في Spam راجع الرسائل بحذر، واستخدم Report spam/report phishing للإبلاغ، لا Reply للمرسل المشبوه.</li><li>من Google Contacts اختر Create contact وأضف اسمًا وعنوان تدريب. يمكن تجميع جهات الاتصال بLabel؛ راجع أعضاء المجموعة قبل استخدامها في إرسال جماعي.</li></ol>
+<p><b>التصيد في البريد:</b> استعجال غير معتاد، أو طلب رمز تحقق، أو رابط نطاقه مختلف، أو مرفق غير متوقع، إشارات تستدعي التوقف والتحقق من جهة تعرفها.</p>
+<p>لا تفتح المرفق لتثبت أنه ضار؛ افتح الخدمة من عنوانها الرسمي واتصل بالمرسل عبر قناة مستقلة.</p>
+<h3 id="lesson-04-topic-4">4. التقويم والمهام</h3>
+<p class="topic-goal"><b>في هذا الجزء:</b> أنشئ موعدًا أو مهمة وحدد المشاركين والوقت والمتابعة.</p>
+<p class="steps-label">خطوات وأمثلة عملية</p>
+<ol class="topic-steps"><li>افتح Google Calendar واضغط Create → Event. اكتب «مراجعة L04»، واختر تاريخًا ووقت بداية ونهاية وراجع المنطقة الزمنية.</li><li>أضف وصفًا ورابط الاجتماع أو المكان، واختر Notification قبل الموعد بعشر دقائق. أضف مدعوًا تجريبيًا فقط ثم Save وأرسل الدعوة إن كانت مطلوبة.</li><li>لتعديل الحدث انقره ثم Edit. في الحدث المتكرر انتبه للاختيار بين هذه المرة أو السلسلة كلها. قبول دعوة أو رفضها يحدد موقفك لدى المنظم.</li><li>من Tasks أنشئ مهمة «مراجعة الملف»، ضع موعدًا، ثم علّمها Completed بعد الإنجاز. في Planner لفريق يمكن تعيين مسؤول وحالة ومتابعة التقدم؛ الموعد وحده لا يحدد من ينفذ العمل.</li></ol>
+<figure class="course-figure"><img src="assets/course/04.svg" alt="فريق ينسق محادثة وموعدًا ومهمة وملفًا مشتركًا"><figcaption>رسم تعليمي: كل أداة تجيب عن سؤال مختلف في عمل الفريق.</figcaption></figure>
+<p class="image-reference">صورة خارجية مرتبطة بالدرس: <a href="https://amso.pl/hpeciai/5aba02c844bce95481d47d70e555010b/pol_pl_Licencja-Microsoft-Office-365-Business-Standard-PL-ESD-12-miesiecy-5-stanowisk-KLQ-00211-257901_1.png">التقويم في Outlook</a> — المصدر: amso.pl (تحتاج اتصالًا بالإنترنت؛ قد تختلف الواجهة حسب الإصدار).</p>
+<h3 id="lesson-04-topic-5">5. الفرق والقنوات وإعدادات المنصة</h3>
+<p class="topic-goal"><b>في هذا الجزء:</b> ميّز بين الفريق والقناة، وتحقق من إعدادات التواصل والصلاحيات.</p>
+<p>Team مجموعة أشخاص يعملون لهدف، وChannel مساحة لموضوع مثل «مشروع Word».</p>
+<p>القناة Standard متاحة لأعضاء الفريق، وPrivate لمجموعة محددة.</p>
+<p>لا تنشئ قناة خاصة ثم تفترض أن رابطها وحده يمنح الدخول.</p>
+<p>الحساب والتنظيم ونوع العضوية تحدد الميزات.</p>
+<p class="steps-label">خطوات وأمثلة عملية</p>
+<ol class="topic-steps"><li>في Teams افتح Chat/Teams ثم New items أو Join or create a team بحسب الواجهة، واختر New team/Create team. سمّه Training وحدد خصوصيته وأضف حسابات التدريب.</li><li>بجوار اسم الفريق اختر More options → Add channel، واكتب Documents وشرح الغرض. إن كانت الصلاحية ممنوعة استخدم قناة جهزها المدرس.</li><li>من إعدادات الحساب راجع اللغة والمظهر والإشعارات والخصوصية. اختر إشعارات تساعدك دون إزعاج، ولا تثبت تطبيقًا مرتبطًا بالفريق دون فهم صلاحياته.</li><li>اكتب منشورًا في القناة ورد في المحادثة نفسها حتى يظل النقاش متصلًا. استخدم @mention عندما يحتاج شخص معين التصرف، لا عند كل رسالة.</li></ol>
+<h3 id="lesson-04-topic-6">6. الاجتماعات ومشاركة الشاشة</h3>
+<p class="topic-goal"><b>في هذا الجزء:</b> استعد للاجتماع وجرّب الصوت ومشاركة النافذة المطلوبة فقط.</p>
+<p>أنشئ اجتماعًا من Calendar في Teams بعنوان ووقت ومدعوين، ثم افتحه واختبر الميكروفون والكاميرا قبل Join.</p>
+<p>أثناء الاجتماع استخدم Mute عند عدم الكلام وRaise hand لطلب الدور وChat للسؤال المكتوب.</p>
+<p>من Share اختر نافذة التطبيق المقصود، وأغلق النوافذ الخاصة.</p>
+<p>إذا أردت مشاركة صوت مقطع فراجع خيار Include sound.</p>
+<p>اختبر ما يراه الطرف الآخر، ثم Stop sharing عند الانتهاء.</p>
+<p>التسجيل يحتاج صلاحية وإبلاغ المشاركين ومراعاة سياسة المكان؛ لا تسجل في التدريب دون ذلك. Webinar قد يضيف تسجيل حضور وأدوار منظم/مقدم/Q&amp;A؛ ليست كل خطط الحساب تدعمه.</p>
+<p>اشرح الفرق عن اجتماع عمل عادي ولا تطلب من الطالب ميزة غير موجودة في حسابه.</p>
+<h3 id="lesson-04-topic-7">7. السحابة والإنتاج المشترك</h3>
+<p class="topic-goal"><b>في هذا الجزء:</b> افهم حفظ الملفات السحابي وصلاحيات العرض والتعديل والعمل على نسخة مشتركة.</p>
+<p class="steps-label">خطوات وأمثلة عملية</p>
+<ol class="topic-steps"><li>افتح OneDrive واختر Upload → Files ثم ملف التدريب. انتظر اكتمال الرفع وافتح الملف من السحابة.</li><li>اضغط Share → Sharing settings، اختر أشخاصًا محددين وCan view للقراءة أو Can edit لمن سيعدل، ثم Copy link أو أرسل الدعوة. اسم Commenter في Drive يقابله نوع مراجعة مختلف حسب التطبيق؛ لا تفترض أن الصلاحيات متطابقة.</li><li>في Teams افتح Shared أو Files بالقناة ثم ارفع الملف. في الواجهات الحديثة قد توجد In library للوصول لمكتبة القناة.</li><li>ليفتح زميل مأذون الملف نفسه. عدلا فقرتين مختلفتين، وأضف Comment واضحًا بدل الكتابة فوق كلامه. راجعا Version history من قائمة الملف، وافتحا نسخة سابقة قبل اختيار Restore.</li><li>راجع Manage access وأزل إذنًا تجريبيًا لم يعد مطلوبًا. الرابط العام أوسع من المطلوب عادة. التنزيل ينشئ نسخة محلية لا تتلقى بالضرورة التعديلات اللاحقة.</li></ol>
+<section class="complete-practice"><h3 id="lesson-04-topic-8">تطبيق محلول: تنظيم مراجعة مشتركة</h3><p>أرسل رسالة التدريب ومرفقها؛ أنشئ موعدًا من 16:00 إلى 16:30 بتوقيت فريقك؛ أنشئ مهمة مراجعة بتاريخ واضح؛ ضع ملف «أفكار المشروع» في قناة التدريب.</p>
+<p>ليقترح شخص فكرة ويضيف الآخر تعليقًا، ثم سجلا القرار داخل الملف.</p>
+<p>شارك نسخة قراءة للمدرس، وصوّر الإعدادات بعد إخفاء بيانات الأشخاص.</p><p><b>الناتج المتوقع:</b> رسالة بعنوان ومرفق، دعوة صحيحة، مهمة بحالة، نقاش في قناة، وملف له سجل تعديل وصلاحية مقصودة. لا يشترط فيديو مسجل.</p></section>
+<p><b>حل المشاكل:</b> رفض الدخول للملف يعني غالبًا حسابًا أو إذنًا غير صحيح؛ اطلب من المالك مشاركة حسابك الصحيح ولا تجعل الرابط عامًا تلقائيًا.</p>
+<p>اختلاف وقت الاجتماع يُراجع من Time zone.</p>
+<p>صدى الصوت يعالج بكتم جهاز ثانٍ أو استخدام سماعة.</p>
+<p>عدم وصول رسالة يستدعي مراجعة العنوان وSent وSpam وإشعار الفشل.</p>
+<p><b>تسليم قبل تعلم Word:</b> يكفي نص الرسالة في TXT وصور إعدادات غير حساسة داخل ZIP.</p>
+<p>من Notepad استخدم File → Save As لحفظ النص، ومن أداة القص احفظ الصور ثم اضغط المجلد كما في الدرس 2.</p>
+<p>بعد تعلم Word يمكن جمعها في PDF؛ لا تحتاج معرفة لم تُشرح بعد.</p>
+<p class="mastery-check"><b>الإتقان:</b> تختار وسيلة التواصل، تدير رسالة وموعدًا ومهمة، تعمل في فريق وقناة، وتشارك ملفًا بأقل صلاحية لازمة.</p>
+<p class="course-sources">مراجع: <a href="https://icdl.org/wp-content/uploads/ICDL-Teamwork-Syllabus-1.0.pdf">Teamwork 1.0</a>؛ <a href="https://support.microsoft.com/en-us/teams/files/share-files-in-microsoft-teams">مشاركة ملفات Teams</a>؛ <a href="https://support.google.com/mail/">Gmail</a>؛ <a href="https://support.google.com/calendar/">Calendar</a>.</p>
+</section>
+<!-- COURSE-CONTENT-END -->
+        
+<section class="card">
+            <div class="section-title"><span class="n">02</span>
+                <div><small>خلاصة ثابتة للمراجعة في البيت</small>
+                    <h2>خلاصة للمراجعة</h2>
+                </div>
+            </div>
+            <div class="visual">
+                <div class="board">
+                    <h3>✦ اكتب وافتكر</h3>
+                    <ul>
+                        <li>To = الأساسي • CC = نسخة ظاهرة • BCC = نسخة مخفية</li>
+                        <li>Subject واضح + رسالة قصيرة + مرفق صحيح = Email احترافي</li>
+                        <li>Reply All ليس زرًا افتراضيًا؛ استخدمه عند حاجة الجميع.</li>
+                        <li>Cloud Share يحتاج صلاحية مناسبة: View / Comment / Edit.</li>
+                    </ul>
+                </div>
+                
+            </div>
+        </section>
+        <section class="two" id="student-practice">
+            <div class="card">
+                <div class="section-title"><span class="n">03</span>
+                    <div><small>نفّذ بإيدك</small>
+                        <h2>تطبيق داخل الحصة</h2>
+                    </div>
+                </div>
+                <ol class="steps">
+                    <li>اكتب Email تجريبي بعنوان واضح مع مرفق PDF صغير.</li>
+                    <li>جرّب CC وناقش لماذا BCC قد يكون مناسبًا في رسالة جماعية.</li>
+                    <li>أنشئ Label/Folder ونظم رسالة تجريبية.</li>
+                    <li>أنشئ Calendar Event لمدة 30 دقيقة مع Reminder.</li>
+                </ol><button class="reveal" onclick="toggleAnswer(this)">الإجابة النموذجية</button>
+                <div class="answer"><b>الناتج النموذجي:</b> نفّذ البنود بالترتيب وتأكد أن كل خطوة أنت قادر تكررها على
+                    مثال مختلف بدون تقليد حرفي. إذا كانت النتيجة ملفًا، استخدم اسمًا واضحًا واحفظه في مجلد الدرس.</div>
+            </div>
+            <div class="card homework">
+                <div class="section-title"><span class="n">🏠</span>
+                    <div><small>مرتبط بموضوع الدرس</small>
+                        <h2>مهمة التواصل الرقمي الاحترافي</h2>
+                    </div>
+                </div>
+                <ol class="steps">
+                    <li>اكتب رسالة بريد رسمية بعنوان: MRECode Homework — Lesson 04.</li>
+                    <li>النص يحتوي تحية، سبب الرسالة، 3 نقاط منظمة، وخاتمة باسمك.</li>
+                    <li>أرفق ملف الواجب السابق أو ملف PDF تجريبي.</li>
+                    <li>أنشئ حدث Calendar باسم Study Review وحدد Reminder.</li>
+                    <li>أنشئ مهمة للمراجعة بموعد وحالة، وحدث حالتها بعد الإنجاز.</li>
+                    <li>في فريق التدريب أنشئ أو انضم إلى قناة، أضف رسالة وتعليقًا، وجرّب اجتماعًا بمشاركة نافذة محددة دون تسجيل.</li>
+                    <li>ارفع ملفًا وشاركه بصلاحية قراءة للمدرس، وجرّب التحرير المشترك مع زميل مأذون وسجل الإصدارات. إن لم يتوفر حساب، نفذ على حساب التدريب تحت إشراف المدرس.</li>
+                </ol>
+                <div class="deliver"><b>التسليم:</b> TXT لنص الرسالة وصور غير حساسة داخل ZIP. PDF اختياري بعد تعلم Word.</div>
+                <h3>معايير التقييم</h3>
+                <div class="rubric"><span>البريد 25%</span><span>التقويم والمهام 20%</span><span>القناة والاجتماع 20%</span><span>الملفات والصلاحيات 25%</span><span>الخصوصية 10%</span></div><button
+                    class="reveal" onclick="toggleAnswer(this)">الناتج/الإجابة النموذجية للواجب</button>
+                <div class="answer">رسالة بعنوان ومرفق، وحدث بوقت صحيح ومهمة بحالة، ومشاركة في قناة واجتماع تجريبي، وملف له إذن قراءة للمدرس وتعديل للمشارك فقط وسجل تغيير مفهوم.</div>
+            </div>
+        </section>
+        <section class="card" id="student-summary">
+            <div class="section-title"><span class="n">04</span>
+                <div><small>قبل الامتحان أو المراجعة</small>
+                    <h2>ملخص المذاكرة</h2>
+                </div>
+            </div>
+            <div class="summary-grid">
+                <div>✓ البريد المهني يحتاج Subject وغرضًا واضحًا ومراجعة للمرفقات.</div>
+                <div>✓ CC ظاهر وBCC مخفي.</div>
+                <div>✓ Calendar ينظم المواعيد والاجتماعات.</div>
+                <div>✓ Cloud Sharing يعتمد على أقل صلاحية لازمة.</div>
+            </div>
+            <h3>مصطلحات الدرس</h3>
+            <div class="vocab">
+                <div class="term"><b>CC</b><br>نسخة ظاهرة لمستلمين إضافيين.</div>
+                <div class="term"><b>BCC</b><br>نسخة مخفية عن بقية المستلمين.</div>
+                <div class="term"><b>Attachment</b><br>ملف مرفق بالرسالة.</div>
+                <div class="term"><b>Calendar Event</b><br>موعد مسجل في التقويم.</div>
+                <div class="term"><b>Cloud Permission</b><br>صلاحية تحدد ما يستطيع الآخر فعله بالملف.</div>
+            </div>
+        </section>
+        <section class="card" id="student-quiz">
+            <div class="section-title"><span class="n">05</span>
+                <div><small>حاول أولًا ثم افتح الإجابة</small>
+                    <h2>اختيار من متعدد</h2>
+                </div>
+            </div>
+            <div class="qgrid">
+                <div class="q">
+                    <h4>1. BCC يستخدم أساسًا لـ؟</h4>
+                    <div class="choices"><button class="choice" data-correct="true" onclick="checkChoice(this)">A — نسخة
+                            مخفية من المستلمين</button><button class="choice" data-correct="false"
+                            onclick="checkChoice(this)">B — تشفير الملف</button><button class="choice"
+                            data-correct="false" onclick="checkChoice(this)">C — حذف الرسالة</button><button
+                            class="choice" data-correct="false" onclick="checkChoice(this)">D — إنشاء موعد</button>
+                    </div>
+                    <div class="feedback"></div><button class="reveal" onclick="toggleAnswer(this)">الإجابة
+                        النموذجية</button>
+                    <div class="answer"><b>الإجابة:</b> نسخة مخفية من المستلمين<br><b>السبب:</b> عناوين BCC لا تظهر
+                        للمستلمين الآخرين.</div>
+                </div>
+                <div class="q">
+                    <h4>2. متى يكون Reply All مناسبًا؟</h4>
+                    <div class="choices"><button class="choice" data-correct="false" onclick="checkChoice(this)">A —
+                            دائمًا</button><button class="choice" data-correct="true" onclick="checkChoice(this)">B —
+                            عندما يحتاج جميع المشاركين الرد</button><button class="choice" data-correct="false"
+                            onclick="checkChoice(this)">C — فقط لو يوجد مرفق</button><button class="choice"
+                            data-correct="false" onclick="checkChoice(this)">D — لا يستخدم أبدًا</button></div>
+                    <div class="feedback"></div><button class="reveal" onclick="toggleAnswer(this)">الإجابة
+                        النموذجية</button>
+                    <div class="answer"><b>الإجابة:</b> عندما يحتاج جميع المشاركين الرد<br><b>السبب:</b> استخدمه فقط عند
+                        حاجة الجميع للمعلومة.</div>
+                </div>
+                <div class="q">
+                    <h4>3. أفضل صلاحية لمجرد قراءة ملف؟</h4>
+                    <div class="choices"><button class="choice" data-correct="false" onclick="checkChoice(this)">A —
+                            Editor</button><button class="choice" data-correct="false" onclick="checkChoice(this)">B —
+                            Owner</button><button class="choice" data-correct="true" onclick="checkChoice(this)">C —
+                            Viewer</button><button class="choice" data-correct="false" onclick="checkChoice(this)">D —
+                            Admin</button></div>
+                    <div class="feedback"></div><button class="reveal" onclick="toggleAnswer(this)">الإجابة
+                        النموذجية</button>
+                    <div class="answer"><b>الإجابة:</b> Viewer<br><b>السبب:</b> Viewer يمنح المشاهدة دون تعديل.</div>
+                </div>
+                <div class="q">
+                    <h4>4. أي علامة قد تشير إلى Phishing؟</h4>
+                    <div class="choices"><button class="choice" data-correct="true" onclick="checkChoice(this)">A — طلب
+                            عاجل لكلمة المرور عبر رابط غريب</button><button class="choice" data-correct="false"
+                            onclick="checkChoice(this)">B — رسالة من زميل متوقع وبسياق معروف</button><button
+                            class="choice" data-correct="false" onclick="checkChoice(this)">C — موعد
+                            Calendar</button><button class="choice" data-correct="false" onclick="checkChoice(this)">D —
+                            ملف PDF أنشأته أنت</button></div>
+                    <div class="feedback"></div><button class="reveal" onclick="toggleAnswer(this)">الإجابة
+                        النموذجية</button>
+                    <div class="answer"><b>الإجابة:</b> طلب عاجل لكلمة المرور عبر رابط غريب<br><b>السبب:</b> الاستعجال
+                        وطلب البيانات وروابط غريبة علامات شائعة.</div>
+                </div>
+            </div>
+        </section>
+        <section class="card">
+            <div class="section-title"><span class="n">06</span>
+                <div><small>صح أم خطأ</small>
+                    <h2>تثبيت المفاهيم</h2>
+                </div>
+            </div>
+            <div class="qgrid">
+                <div class="q">
+                    <h4>1. البريد المهني يحتاج Subject وغرضًا واضحًا ومراجعة للمرفقات.</h4>
+                    <div class="choices"><button class="choice" data-correct="true"
+                            onclick="checkChoice(this)">صح</button><button class="choice" data-correct="false"
+                            onclick="checkChoice(this)">خطأ</button></div>
+                    <div class="feedback"></div><button class="reveal" onclick="toggleAnswer(this)">الإجابة
+                        النموذجية</button>
+                    <div class="answer"><b>الإجابة:</b> صح<br>العبارة تتفق مع الفكرة الأساسية في الدرس.</div>
+                </div>
+                <div class="q">
+                    <h4>2. يمكن إتقان هذا الدرس من غير أي تطبيق عملي.</h4>
+                    <div class="choices"><button class="choice" data-correct="false"
+                            onclick="checkChoice(this)">صح</button><button class="choice" data-correct="true"
+                            onclick="checkChoice(this)">خطأ</button></div>
+                    <div class="feedback"></div><button class="reveal" onclick="toggleAnswer(this)">الإجابة
+                        النموذجية</button>
+                    <div class="answer"><b>الإجابة:</b> خطأ<br>المهارات الرقمية تحتاج تطبيقًا فعليًا وليس قراءة فقط.
+                    </div>
+                </div>
+                <div class="q">
+                    <h4>3. من الأفضل مراجعة النتيجة النهائية قبل تسليمها أو استخدامها.</h4>
+                    <div class="choices"><button class="choice" data-correct="true"
+                            onclick="checkChoice(this)">صح</button><button class="choice" data-correct="false"
+                            onclick="checkChoice(this)">خطأ</button></div>
+                    <div class="feedback"></div><button class="reveal" onclick="toggleAnswer(this)">الإجابة
+                        النموذجية</button>
+                    <div class="answer"><b>الإجابة:</b> صح<br>المراجعة تكشف أخطاء المحتوى أو التنسيق أو الإعدادات.</div>
+                </div>
+            </div>
+        </section>
+        <section class="card">
+            <div class="section-title"><span class="n">07</span>
+                <div><small>أسئلة مقالية وتفسير</small>
+                    <h2>اكتب بأسلوبك</h2>
+                </div>
+            </div>
+            <div class="qgrid">
+                <div class="q essay">
+                    <h4>اشرح أهم فكرة في هذا الدرس بكلماتك، ثم اذكر مثالًا من الدراسة أو العمل.</h4>
+                    <div class="writebox">اكتب إجابتك هنا على ورقة/مذكرة أو جاوب شفهيًا قبل فتح النموذج…</div><button
+                        class="reveal" onclick="toggleAnswer(this)">الإجابة النموذجية</button>
+                    <div class="answer">الإجابة النموذجية يجب أن تشرح فكرة أساسية من الدرس مثل: البريد المهني يحتاج
+                        Subject وغرضًا واضحًا ومراجعة للمرفقات.، ثم تربطها بموقف عملي واضح بدل تكرار التعريف فقط.</div>
+                </div>
+                <div class="q essay">
+                    <h4>لو زميل غاب عن الحصة، اكتب له خطوات مختصرة يبدأ بها لتطبيق مهارة أساسية من الدرس.</h4>
+                    <div class="writebox">اكتب إجابتك هنا على ورقة/مذكرة أو جاوب شفهيًا قبل فتح النموذج…</div><button
+                        class="reveal" onclick="toggleAnswer(this)">الإجابة النموذجية</button>
+                    <div class="answer">إجابة نموذجية: يبدأ بقراءة الأهداف والملخص، ثم ينفذ التطبيق العملي بالترتيب.
+                        يمكن استخدام هذا المسار: اكتب Email تجريبي بعنوان واضح مع مرفق PDF صغير. → جرّب CC وناقش لماذا
+                        BCC قد يكون مناسبًا في رسالة جماعية. → أنشئ Label/Folder ونظم رسالة تجريبية.. المهم ذكر خطوات
+                        قابلة للتنفيذ والتحقق من النتيجة.</div>
+                </div>
+            </div>
+        </section>
+        <section class="card refs">
+            <div class="section-title"><span class="n">↗</span>
+                <div><small>للمراجعة الإضافية</small>
+                    <h2>مراجع وروابط موثوقة</h2>
+                </div>
+            </div><a href="https://support.google.com/mail/" target="_blank" rel="noopener">Google Gmail Help</a><a
+                href="https://support.google.com/calendar/" target="_blank" rel="noopener">Google Calendar Help</a><a
+                href="https://icdl.org/digital-student/computer-online-essentials/" target="_blank" rel="noopener">ICDL
+                Computer &amp; Online Essentials</a><a
+                href="https://icdl.org/wp-content/uploads/ICDL-Teamwork-Syllabus-1.0.pdf" target="_blank"
+                rel="noopener">ICDL Teamwork Syllabus 1.0</a>
+        </section>
+        
+    </main>
+    <footer class="footer">
+        <div class="footerin">
+            <div><b>محمد الشوره</b><br><small>Computer Skills & Microsoft Office — MRECode • MRECode</small></div><a
+                href="https://wa.me/201553668845" target="_blank" rel="noopener">واتساب: 01553668845</a>
+        </div>
+    </footer>
+    <nav class="mobile-nav"><a href="MRECode_Student_Lesson_03_Networks_Web_Search_Online_Information.html">الدرس
+            السابق</a><span>4 / 16</span><a class="primary"
+            href="MRECode_Student_Lesson_05_Word_Basics_Document_Creation_Editing.html">الدرس التالي</a></nav>
+    <script>
+        function toggleAnswer(btn) { const a = btn.nextElementSibling; if (!a) return; a.classList.toggle('show'); btn.textContent = a.classList.contains('show') ? 'إخفاء الإجابة النموذجية' : 'الإجابة النموذجية'; }
+        function checkChoice(btn) { const q = btn.closest('.q'); if (!q || q.dataset.done === '1') return; q.dataset.done = '1'; const ok = btn.dataset.correct === 'true'; q.querySelectorAll('.choice').forEach(x => { x.classList.add('locked'); if (x.dataset.correct === 'true') x.classList.add('correct') }); if (!ok) btn.classList.add('wrong'); const f = q.querySelector('.feedback'); if (f) { f.textContent = ok ? '✓ إجابة صحيحة. يمكنك فتح الإجابة النموذجية لقراءة السبب.' : '✗ الإجابة غير صحيحة. افتح الإجابة النموذجية واقرأ السبب.'; f.className = 'feedback ' + (ok ? 'ok' : 'bad') } }
+    </script>
+</body>
+
+</html>

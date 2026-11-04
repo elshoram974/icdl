@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#2855d9">
+  <meta name="format-detection" content="telephone=no">
+  <title>الدرس 08 — مشروع Word شامل + مراجعة وحدة Documents | Computer Skills & Microsoft Office — MRECode</title>
+  <style>
+  :root{--bg:#f5f7fb;--surface:#fff;--ink:#172033;--muted:#657084;--line:#e1e6ef;--brand:#2855d9;--brand2:#6338c6;--green:#0b7a53;--red:#b42318;--amber:#a15c00;--cyan:#087f9c;--radius:20px;--shadow:0 14px 38px rgba(20,34,66,.08)}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.85}.top{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.95);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}.topin{width:min(1100px,calc(100% - 28px));margin:auto;min-height:64px;display:flex;align-items:center;gap:10px}.brand{font-weight:900;margin-left:auto}.brand small{display:block;color:var(--muted);font-weight:600;font-size:11px}.top a,.top button{border:1px solid var(--line);background:#fff;color:var(--ink);text-decoration:none;padding:8px 11px;border-radius:11px;font-weight:700}.top a.primary{background:var(--brand);color:#fff;border-color:var(--brand)}.wrap{width:min(1100px,calc(100% - 28px));margin:auto;padding:24px 0 90px}.hero{background:linear-gradient(135deg,#13204a,#2855d9 55%,#6338c6);color:#fff;border-radius:28px;padding:38px;box-shadow:var(--shadow);overflow:hidden;position:relative}.hero:after{content:"";position:absolute;width:300px;height:300px;border-radius:50%;background:#ffffff10;left:-110px;top:-150px}.eyebrow{font-size:13px;color:#dfe6ff;font-weight:800}.hero h1{font-size:clamp(29px,5vw,54px);line-height:1.18;margin:7px 0 12px}.hero p{max-width:850px;color:#eef2ff;margin:0}.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}.chip{background:#ffffff17;border:1px solid #ffffff2b;padding:7px 10px;border-radius:999px;font-size:12px}.notice{margin-top:14px;background:#fff9e9;border:1px solid #f3dda0;color:#654400;border-radius:16px;padding:13px 15px}.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px;margin-top:18px}.section-title{display:flex;gap:12px;align-items:center;margin-bottom:12px}.section-title .n{width:42px;height:42px;display:grid;place-items:center;border-radius:13px;background:#edf2ff;color:var(--brand);font-weight:900;flex:0 0 auto}.section-title h2{margin:0;font-size:clamp(21px,3vw,28px)}.section-title small{color:var(--muted)}.leadq{background:linear-gradient(135deg,#fff7df,#fff);border-color:#f1d68f}.question-text{font-size:20px;font-weight:850;margin:7px 0 14px}.reveal{border:0;background:#172033;color:#fff;border-radius:11px;padding:9px 13px;font-weight:800}.answer{display:none;margin-top:12px;border-radius:14px;background:#edf9f3;border:1px solid #bce5d1;padding:14px;color:#15533d}.answer.show{display:block}.objectives{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.objective{background:#f8faff;border:1px solid #e5eafb;border-radius:14px;padding:12px}.objective:before{content:"✓";color:var(--green);font-weight:900;margin-left:7px}.lesson-body .topic{border-top:1px dashed var(--line);padding-top:18px;margin-top:18px}.lesson-body .topic:first-child{border-top:0;padding-top:0;margin-top:0}.lesson-body h3{font-size:22px;margin:0 0 6px;color:#203b8e}.lesson-body p{margin:6px 0 10px}.lesson-body ul{margin-top:7px}.blue{color:#1558b0}.purple{color:#6b37ba}.note{background:#f1f6ff;border-right:4px solid var(--brand);padding:12px 14px;border-radius:10px;margin:10px 0}.note.warning{background:#fff7df;border-color:#e6a700}.note.danger{background:#fff0ee;border-color:#d92d20}.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0}.flow b{background:#eef3ff;border:1px solid #d8e2ff;padding:9px 11px;border-radius:12px}.flow span{color:var(--brand);font-weight:900}kbd,code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:#f2f4f7;border:1px solid #e2e6ec;border-radius:6px;padding:2px 5px;direction:ltr;display:inline-block}.visual{display:grid;grid-template-columns:1.1fr .9fr;gap:16px;align-items:stretch}.board{background:#112017;color:#f4fff7;border-radius:18px;padding:22px;min-height:100%;box-shadow:inset 0 0 0 1px #ffffff0d}.board h3{margin-top:0;color:#a8f0bd}.board ul{padding-right:20px}.board li{margin:10px 0}.board b{color:#ffec99}.figure{margin:0;border-radius:18px;overflow:hidden;background:#e9eef7;border:1px solid var(--line);position:relative}.figure img{display:block;width:100%;height:100%;min-height:260px;object-fit:cover}.figure figcaption{background:#fff;padding:9px 12px;font-size:11px;color:var(--muted)}.figure figcaption a{color:var(--brand)}.imgfallback{display:none;padding:30px}.figure.failed img{display:none}.figure.failed .imgfallback{display:block}.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}.steps{counter-reset:s}.steps li{margin:10px 0}.homework{border-right:5px solid #805ad5;background:#fff}.deliver{background:#f7f0ff;border:1px dashed #c9a9ef;border-radius:12px;padding:10px 12px;margin-top:12px}.rubric{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}.rubric span{background:#faf7ff;border:1px solid #eadffc;border-radius:10px;padding:8px}.summary-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.summary-grid div{background:#f7fafc;border:1px solid var(--line);border-radius:12px;padding:11px}.vocab{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.term{background:#f8faff;border:1px solid #e4e9f5;border-radius:12px;padding:10px}.term b{color:#284bad}.qgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.q{border:1px solid var(--line);border-radius:16px;padding:16px;background:#fff}.q h4{margin:0 0 12px;font-size:17px}.choices{display:grid;gap:7px}.choice{border:1px solid #d9e0ec;background:#f9fbff;border-radius:10px;padding:9px 11px;text-align:right}.choice:hover{border-color:#9fb3ed}.choice.correct{background:#eaf8f1;border-color:#8ad1b0}.choice.wrong{background:#fff0ee;border-color:#ef9b92}.choice.locked{pointer-events:none}.feedback{font-size:13px;font-weight:800;margin-top:8px}.feedback.ok{color:var(--green)}.feedback.bad{color:var(--red)}.q .reveal{margin-top:10px;background:#334155}.essay{background:#fcfcff}.writebox{border:1px dashed #b9c3d3;border-radius:12px;min-height:90px;padding:12px;color:#97a0af;margin:10px 0}.refs a{display:block;color:var(--brand);margin:5px 0;word-break:break-word}.footer{background:#0f172a;color:#dbe5f4;padding:24px 14px;margin-top:30px}.footerin{width:min(1100px,calc(100% - 20px));margin:auto;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.footer a{color:#fff;background:#1f9d65;text-decoration:none;font-weight:900;padding:10px 14px;border-radius:12px}.mobile-nav{display:none}.printonly{display:none}@media(max-width:760px){body{line-height:1.75}.topin{width:calc(100% - 18px);min-height:58px}.top .brand{font-size:13px}.top .brand small{display:none}.top a:not(.primary){display:none}.wrap{width:calc(100% - 18px);padding-top:12px}.hero{border-radius:20px;padding:24px 18px}.hero h1{font-size:31px}.card{padding:17px;border-radius:16px}.objectives,.two,.qgrid,.summary-grid,.vocab,.rubric,.visual{grid-template-columns:1fr}.figure img{min-height:190px}.question-text{font-size:18px}.section-title h2{font-size:21px}.lesson-body h3{font-size:19px}.footer{padding-bottom:82px}.mobile-nav{position:fixed;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;bottom:0;left:0;right:0;z-index:50;background:#fff;border-top:1px solid var(--line);padding:8px 10px calc(8px + env(safe-area-inset-bottom));gap:8px}.mobile-nav a{text-decoration:none;text-align:center;background:#f1f4f9;color:#172033;border-radius:10px;padding:9px 5px;font-weight:800;font-size:12px}.mobile-nav a.primary{background:var(--brand);color:#fff}.mobile-nav span{text-align:center;font-size:11px;color:var(--muted)}}@media(max-width:390px){.hero h1{font-size:27px}.chips{gap:5px}.chip{font-size:10px;padding:5px 7px}.card{padding:14px}.section-title .n{width:36px;height:36px}.top a.primary{font-size:11px;padding:7px 8px}}@media print{.top,.mobile-nav,.reveal,.choice,.footer a{display:none!important}body{background:#fff}.wrap{width:100%;padding:0}.hero,.card{box-shadow:none;break-inside:avoid}.answer{display:block!important}.figure img{max-height:360px}.printonly{display:block}}
+  </style>
+  <script>
+  document.documentElement.classList.add("access-checking");
+  </script>
+  <style>
+  html.access-checking body{visibility:hidden}
+  </style>
+  <script src="access-control.js" defer></script>
+<style id="student-path-style">.student-path h2{margin:0 0 10px;font-size:1.15rem}.student-path ol{display:flex;flex-wrap:wrap;gap:8px 24px;margin:0;padding-inline-start:24px}.student-path li{padding:4px}.student-path a{color:#2855d9;font-weight:700}#student-practice,#student-summary,#student-quiz{scroll-margin-top:80px}.two{grid-template-columns:1fr!important}</style>
+<style id="course-content-style">
+.syllabus-coverage{scroll-margin-top:80px;overflow-wrap:anywhere}
+.syllabus-coverage h2{line-height:1.5;margin:0 0 20px}
+.syllabus-coverage h3{margin:30px 0 12px;padding-top:14px;border-top:1px solid #e1e6ef;color:#203b8e;line-height:1.6}
+.syllabus-coverage p,.syllabus-coverage li{line-height:1.95}
+.syllabus-coverage li{margin:9px 0}
+.syllabus-coverage ol,.syllabus-coverage ul{padding-inline-start:26px;padding-inline-end:8px}
+.syllabus-coverage code,.syllabus-coverage kbd{direction:ltr;unicode-bidi:isolate;display:inline-block;max-width:100%;white-space:normal;overflow-wrap:anywhere;background:#edf2fa;border:1px solid #dfe5ef;border-radius:5px;padding:2px 5px;font-family:ui-monospace,SFMono-Regular,monospace;font-size:.92em}
+.course-table{max-width:100%;overflow-x:auto;margin:18px 0;border:1px solid #dfe5ef;border-radius:10px}
+.syllabus-coverage table{border-collapse:collapse;width:100%;min-width:480px;margin:0;font-size:.95em}
+.syllabus-coverage caption{text-align:right;font-weight:700;padding:12px;background:#f8faff}
+.syllabus-coverage td,.syllabus-coverage th{padding:11px;border:1px solid #e1e6ef;vertical-align:top;text-align:right}
+.syllabus-coverage th{background:#edf2ff;color:#203b8e}
+.course-figure{margin:24px 0;background:#f8faff;border:1px solid #dfe5ef;border-radius:14px;overflow-x:auto}
+.course-figure img{display:block;width:100%;min-width:560px;height:auto;object-fit:contain}
+.course-figure figcaption{padding:12px 16px;font-size:.9em;color:#526078;min-width:0}
+.syllabus-coverage .complete-practice{padding:18px;background:#eff8f4;border:1px solid #b9decf;border-radius:12px;margin:24px 0}
+.syllabus-coverage .complete-practice h3{margin-top:0;border:0;padding-top:0;color:#176448}
+.syllabus-coverage blockquote{margin:16px 0;padding:16px;border-right:4px solid #5575bd;background:#f1f5ff}
+.mastery-check{background:#fff7e6;border-right:4px solid #b8871a;padding:14px}
+.course-sources{font-size:.9em;border-top:1px solid #dfe5ef;padding-top:14px}
+.course-sources a{color:#2855d9}
+.visual{grid-template-columns:1fr!important}
+.course-reader-note{background:#edf2ff;border-right:4px solid #2855d9;padding:14px;margin:18px 0;border-radius:8px}
+.teacher-action{border-right:4px solid #805ad5;background:#f7f3ff;padding:20px;border-radius:12px;margin:20px 0;overflow-wrap:anywhere}
+.teacher-action h3{color:#493079;margin:16px 0 6px}
+.teacher-toc{display:flex;flex-wrap:wrap;gap:8px}
+.teacher-toc a{display:inline-block;padding:8px 12px;background:#edf2ff;border-radius:8px}
+@media(max-width:760px){.syllabus-coverage h3{font-size:20px}.syllabus-coverage .complete-practice{padding:12px}.course-reader-note{font-size:14px}}
+@media print{.syllabus-coverage,.teacher-action{break-inside:auto!important;box-shadow:none!important}.syllabus-coverage h2,.syllabus-coverage h3{break-after:avoid}.syllabus-coverage table{min-width:0;font-size:10pt}.course-table{overflow:visible}.course-figure{break-inside:avoid}.course-figure img{min-width:0;max-height:280px}.syllabus-coverage code{white-space:normal}.teacher-toc{display:none}}
+
+.lesson-toc{background:#f4f7ff;border:1px solid #dfe5ef;border-radius:12px;padding:14px 18px;margin:20px 0}.syllabus-coverage .lesson-toc h3{border:0;padding:0;margin:0 0 8px}.lesson-toc ol{columns:2;column-gap:28px;margin:0}.lesson-toc li{break-inside:avoid}.lesson-toc a,.image-reference a{color:#2855d9}.syllabus-coverage h3[id]{scroll-margin-top:85px}.image-reference{background:#f4f7ff;padding:12px 16px;border-radius:8px}@media(max-width:760px){.lesson-toc ol{columns:1}}@media print{.lesson-toc{display:none}}
+
+/* Clear separation between concepts, worked steps and practice. */
+.syllabus-coverage h3[id^="lesson-"]{background:#f0f4ff;border:1px solid #dce5f6;border-right:5px solid #315bc0;border-radius:10px;padding:12px 16px;margin:36px 0 12px}.syllabus-coverage .topic-goal{color:#344568;background:#f8faff;border-radius:8px;padding:10px 14px;margin:10px 0 18px}.syllabus-coverage .steps-label{font-weight:700;color:#176448;margin:20px 0 4px}.syllabus-coverage .topic-steps{background:#f5faf7;border:1px solid #dbeee3;border-radius:10px;padding:12px 40px 12px 18px;margin:6px 0 20px}.syllabus-coverage .topic-steps li{padding:4px 0}.syllabus-coverage .complete-practice h3{background:transparent;border:0;padding:0}.syllabus-coverage p{margin-block:10px 14px}
+</style>
+</head>
+<body>
+  <header class="top">
+    <div class="topin">
+      <div class="brand">
+        Computer Skills & Microsoft Office — MRECode<small>Student Lesson 08</small>
+      </div><a href="index.html">كل الدروس</a><a class="primary" href="https://wa.me/201553668845" target="_blank" rel="noopener">تواصل</a>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="hero">
+      <div class="eyebrow">
+        الأسبوع 4 • الحصة 8 • ICDL CORE: Documents
+      </div>
+      <h1>مشروع Word شامل + مراجعة وحدة Documents</h1>
+      <p>Word Integrated Project & Documents Review — الدرس مكتوب بحيث تقدر تراجعه حتى لو غبت عن الحصة: اقرأ بالترتيب، جرّب الأمثلة على جهازك، وبعدها حل الأسئلة والواجب.</p>
+      <div class="chips">
+        <span class="chip">مدة الحصة: ساعتان</span><span class="chip">شرح + تطبيق</span><span class="chip">أسئلة بإجابات نموذجية</span><span class="chip">Homework عملي</span>
+      </div>
+    </section>
+    <div class="notice">
+      <b>طريقة المذاكرة:</b> لا تفتح الإجابات مباشرة. حاول تجاوب/تنفذ أولًا، ثم استخدم زر <b>الإجابة النموذجية</b> للمراجعة.
+    </div>
+    <nav class="student-path card" aria-label="خطوات مذاكرة الدرس"><h2>امشِ في الدرس بالترتيب</h2><ol><li><a href="#learn-08">افهم الشرح ونفّذ أمثلته</a></li><li><a href="#student-practice">طبّق داخل الحصة وحل الواجب</a></li><li><a href="#student-summary">راجع الملخص والمصطلحات</a></li><li><a href="#student-quiz">اختبر نفسك ثم راجع الإجابات</a></li></ol></nav>
+        <section class="card leadq">
+      <div class="section-title">
+        <span class="n">؟</span>
+        <div>
+          <small>قبل بداية الدرس</small>
+          <h2>السؤال التوجيهي</h2>
+        </div>
+      </div>
+      <div class="question-text">
+        إزاي تعرف إنك «اتعلمت Word» فعلًا بدل ما تكون حفظت أماكن شوية أزرار؟
+      </div><button class="reveal" onclick="toggleAnswer(this)">الإجابة النموذجية</button>
+      <div class="answer">
+        لما تقدر تأخذ متطلبات حقيقية وتقرر الأدوات المناسبة بنفسك: Styles للعناوين، جدول للبيانات، صورة بإعداد التفاف صحيح، Page Layout مناسب، ثم تراجع وتصدر PDF بدون تقليد خطوة بخطوة.
+      </div>
+    </section>
+    <section class="card">
+      <div class="section-title">
+        <span class="n">◎</span>
+        <div>
+          <small>بعد نهاية الدرس</small>
+          <h2>أهداف التعلم</h2>
+        </div>
+      </div>
+      <div class="objectives">
+        <div class="objective">
+          تجمع مهارات Word في مشروع واحد.
+        </div>
+        <div class="objective">
+          تحلل متطلبات مستند قبل التنفيذ.
+        </div>
+        <div class="objective">
+          تطبق تنسيقًا متسقًا.
+        </div>
+        <div class="objective">
+          تراجع المستند وتكتشف الأخطاء.
+        </div>
+        <div class="objective">
+          تنتج DOCX وPDF جاهزين للتسليم.
+        </div>
+      </div>
+    </section>
+    <!-- COURSE-CONTENT-START -->
+<section class="card lesson-body syllabus-coverage" id="learn-08">
+<h2>مشروع Word متكامل: من المتطلبات إلى ملفات تسليم سليمة</h2>
+<p>هذا الدرس يجمع مهارات 5–7.</p>
+<p>سوف تنشئ CV وخطاب تقديم وسجل مراجعة.</p>
+<p>كل البيانات التالية تدريبية؛ لا تقدمها كسيرة حقيقية.</p>
+<p>المشروع لا يشترط صورة شخصية، ولا يجبرك على إدراج جدول لمجرد وجود أمر Table؛ نختار الأدوات حسب المحتوى.</p>
+<nav class="lesson-toc" aria-label="محتويات الدرس"><h3>محتويات الدرس</h3><ol><li><a href="#lesson-08-topic-1">1. افهم المطلوب وحدد شكل التسليم</a></li><li><a href="#lesson-08-topic-2">2. أنشئ ملفات المشروع قبل التنسيق</a></li><li><a href="#lesson-08-topic-3">3. طبّق بنية السيرة بدل التنسيق العشوائي</a></li><li><a href="#lesson-08-topic-4">4. خطاب تقديم مكتمل بمثال</a></li><li><a href="#lesson-08-topic-5">5. اختبار مستقل للجداول والصور والدمج</a></li><li><a href="#lesson-08-topic-6">6. المراجعة خطوة بخطوة</a></li><li><a href="#lesson-08-topic-7">7. التصدير وحزمة التسليم</a></li><li><a href="#lesson-08-topic-8">نموذج فحص النتيجة</a></li></ol></nav>
+<h3 id="lesson-08-topic-1">1. افهم المطلوب وحدد شكل التسليم</h3>
+<p class="topic-goal"><b>في هذا الجزء:</b> اقرأ المطلوب وحدد الملفات النهائية قبل البدء في تصميم المستندات.</p>
+<p>الجمهور مسؤول تدريب يريد قراءة مؤهلات المرشح بسرعة. CV يلخص الخلفية والمهارات والمشروعات، والخطاب يوضح سبب التقديم وما تطلبه.</p>
+<p>نحتاج DOCX قابلًا للتعديل وPDF للعرض لكل مستند، وReadMe يذكر الملفات والمهارات.</p>
+<p>اجعل السيرة صفحة واحدة لهذا التدريب والخطاب صفحة؛ عدد الصفحات في الحياة العملية يحدده المحتوى لا قاعدة جامدة.</p>
+<div class="course-table" tabindex="0" role="region" aria-label="جدول بيانات الدرس"><table><caption>بيانات شخصية تدريبية للمشروع</caption><tr><th>البند</th><th>المحتوى الذي ستستخدمه</th></tr><tr><td>الاسم</td><td>نور أحمد — اسم تدريبي</td></tr><tr><td>التواصل</td><td>student@example.com — عنوان توضيحي لا ترسل إليه</td></tr><tr><td>الهدف</td><td>التقدم لتدريب يساعد على إعداد مستندات وتنظيم بيانات مكتبية.</td></tr><tr><td>التعليم</td><td>طالب/طالبة في برنامج مهارات رقمية، 2026.</td></tr><tr><td>المهارات</td><td>تنظيم ملفات؛ كتابة مستندات؛ بحث وتقييم مصادر؛ بريد مهني.</td></tr><tr><td>مشروع</td><td>دليل من 3 صفحات وخطابات مخصصة بثلاثة أسماء تجريبية.</td></tr></table></div>
+<h3 id="lesson-08-topic-2">2. أنشئ ملفات المشروع قبل التنسيق</h3>
+<p class="topic-goal"><b>في هذا الجزء:</b> أنشئ ملفات المشروع واحفظها بأسماء واضحة في مجلد واحد.</p>
+<p class="steps-label">خطوات وأمثلة عملية</p>
+<ol class="topic-steps"><li>في Explorer أنشئ <code>L08_Documents_Project</code> وداخله Source وPDF. افتح Word → Blank Document.</li><li>File → Save As → احفظ <code>Source/CV_Nour.docx</code>. اكتب الاسم ووسيلة التواصل ثم عناوين «نبذة، التعليم، المهارات، المشروعات» في فقرات منفصلة.</li><li>أدخل المحتوى تحت عناوينه. استخدم نقاطًا للمهارات، وفقرتين قصيرتين لوصف المشروع: ماذا أنجزت، وكيف راجعته.</li><li>لا تضف خبرة لم تحدث. في التطبيق الحقيقي استبدل البيانات التدريبية ببيانات صحيحة فقط.</li></ol>
+<h3 id="lesson-08-topic-3">3. طبّق بنية السيرة بدل التنسيق العشوائي</h3>
+<p class="topic-goal"><b>في هذا الجزء:</b> نظم السيرة بعناوين ومحتوى مناسبين، ثم طبّق الأنماط والتنسيق.</p>
+<p class="steps-label">خطوات وأمثلة عملية</p>
+<ol class="topic-steps"><li>Layout → Size → A4، وMargins → Normal. اختر اتجاهًا رأسيًا وخطًا واضحًا وحجمًا مناسبًا للمتن.</li><li>طبق Title على الاسم وHeading 1 على الأقسام وNormal على الفقرات. عدّل Heading 1 مرة من Modify إذا احتجت تصغيره ليتناسب مع السيرة.</li><li>من Paragraph اضبط اتجاه العربية ومحاذاتها و6 pt بعد الفقرات. لا تملأ الفراغات بSpace ولا تضع Enter لتثبيت السيرة في صفحة.</li><li>إذا أردت بيانات منظمة عن تدريبين، استخدم Insert → Table لعمودي «التدريب، السنة» ثم اضبط العرض؛ لا تضف جدولًا فارغًا للزينة.</li><li>افتح Navigation Pane وافحص أن الأقسام عناوين فعلية. افتح Print Preview؛ إذا زادت صفحة فاختصر التكرار أولًا قبل تصغير الخط حتى يصعب قراءته.</li></ol>
+<figure class="course-figure"><img src="assets/course/08.svg" alt="متطلبات المشروع ثم إنشاء المصدر ثم مراجعة ثم تصدير ملف PDF"><figcaption>المشروع ينجح عندما يصل القارئ إلى محتوى واضح ويمكنك تعديل مصدره.</figcaption></figure>
+<p class="image-reference">صورة خارجية مرتبطة بالدرس: <a href="https://1.bp.blogspot.com/-_u6HF7K2B0w/XQC-FSKaWrI/AAAAAAAATZU/ywu_KLECImYHfoFOu6ERtZ8K8OsLH1TnACLcBGAs/s1600/Template%2BRiwayat%2BHidup%2BNo.%2B1.jpg">مثال على تصميم سيرة ذاتية</a> — المصدر: 1.bp.blogspot.com (تحتاج اتصالًا بالإنترنت؛ قد تختلف الواجهة حسب الإصدار).</p>
+<h3 id="lesson-08-topic-4">4. خطاب تقديم مكتمل بمثال</h3>
+<p class="topic-goal"><b>في هذا الجزء:</b> اكتب خطاب تقديم يوضح الغرض والمهارات المناسبة باستخدام المثال المعروض.</p>
+<p>افتح مستندًا جديدًا واحفظ <code>Source/Cover_Letter.docx</code>.</p>
+<p>اكتب تاريخًا ثابتًا ثم «إلى مسؤول التدريب»، وموضوع «طلب الانضمام إلى تدريب المهارات الرقمية».</p>
+<p>المتن المقترح: «أتقدم للانضمام إلى التدريب لتطوير قدرتي على إعداد مستندات العمل.</p>
+<p>تعلمت تنظيم الملفات، وبناء دليل باستخدام أنماط العناوين، وإنشاء خطابات مخصصة.</p>
+<p>أرفق سيرة تدريبية توضح المهارات، وأرجو إبلاغي بمتطلبات القبول والموعد المناسب.</p>
+<p>مع الشكر، نور أحمد».</p>
+<p>حدد الموضوع واجعله واضحًا، واضبط الفقرات من Paragraph.</p>
+<p>لا تنسخ كل السيرة داخل الخطاب؛ اختر ما يفسر سبب التقديم.</p>
+<p>استخدم Save As لإنشاء نسخة إلى جهة ثانية، ثم Ctrl+H للاستبدال بعد مراجعة المواضع.</p>
+<p>هذه خطوة تثبت الفرق بين تحديث النسخة وإنشاء نسخة جديدة.</p>
+<h3 id="lesson-08-topic-5">5. اختبار مستقل للجداول والصور والدمج</h3>
+<p class="topic-goal"><b>في هذا الجزء:</b> طبّق مهارات الجدول والصورة والدمج على عناصر تدريب مستقلة.</p>
+<p>قد لا تحتاج السيرة لصورة أو Mail Merge، لكن وحدة Documents تتطلب هذه المهارات.</p>
+<p>أنشئ <code>Source/Skills_Check.docx</code>: جدول 3 أعمدة و4 صفوف عن الدورات، أضف صفًا واحذف عمودًا تجريبيًا ثم تراجع، وأدرج صورة تملكها مع وصف بديل.</p>
+<p>اجعل عرض الصورة مناسبًا واختر In Line with Text ثم جرّب Square.</p>
+<p>أعد استخدام مصدر أسماء الدرس 7 لإنشاء ثلاثة خطابات تدريب، واحتفظ بالمصدر والنتيجة في مجلد Merge.</p>
+<p>بذلك لا تحشر أدوات غير مناسبة في السيرة.</p>
+<h3 id="lesson-08-topic-6">6. المراجعة خطوة بخطوة</h3>
+<p class="topic-goal"><b>في هذا الجزء:</b> راجع المحتوى والتنسيق والصفحات وفق خطوات فحص واضحة.</p>
+<p class="steps-label">خطوات وأمثلة عملية</p>
+<ol class="topic-steps"><li>المحتوى: هل الاسم والتواريخ ووسيلة التواصل والغرض صحيحون؟ هل توجد عبارات مكررة أو مهارات بلا دليل؟</li><li>التحرير: Ctrl+F للبحث عن اسم الجهة القديم. فعّل ¶ وابحث بصريًا عن Enter/Space زائدين. استخدم Review → Editor مع مراجعة اقتراحاته.</li><li>البنية: عدّل Heading 1 وتأكد أن العناوين تتغير معًا. أضف سطرًا في المتن لترى هل يظل التنظيم سليمًا.</li><li>الصور والجداول: هل النص مقروء؟ هل الصورة غير مشوهة؟ هل الجدول داخل الهوامش؟ راجع الروابط بالنقر عليها.</li><li>الطباعة: File → Print وافحص كل صفحة والحجم والاتجاه. إن ظهرت صفحة فارغة، افحص Page Break أو Section Break أو الفقرة بعد آخر جدول؛ لا تحذف فاصل قسم دون فهم أثره.</li></ol>
+<h3 id="lesson-08-topic-7">7. التصدير وحزمة التسليم</h3>
+<p class="topic-goal"><b>في هذا الجزء:</b> صدر الملفات المطلوبة وتحقق من فتحها قبل تجهيز حزمة التسليم.</p>
+<p class="steps-label">خطوات وأمثلة عملية</p>
+<ol class="topic-steps"><li>احفظ DOCX ثم Export/Save As → PDF إلى مجلد PDF، باسم يطابق المستند.</li><li>افتح PDF نفسه وافحص كل صفحة؛ لا تعتمد على معاينة Word. فقد رابط أو خط أو موضع صورة يستدعي مراجعة المصدر ثم إعادة التصدير.</li><li>أنشئ ReadMe.txt في جذر المشروع، واكتب أسماء الملفات والمهارات المستخدمة وأي مواد خارجية ومصادرها.</li><li>أغلق كل الملفات، ثم افتحها من مجلد التسليم لا من Recent للتأكد أنك تسلم النسخة الصحيحة. اضغط المجلد إلى ZIP وافتحه للتحقق.</li></ol>
+<section class="complete-practice"><h3 id="lesson-08-topic-8">نموذج فحص النتيجة</h3><p>المجلد النهائي يحتوي Source وفيه السيرة والخطاب واختبار المهارات، وPDF لنسخ العرض، وMerge لمصدر الدمج ونتيجته، وReadMe.</p>
+<p>يستطيع القارئ فهم الطلب وقراءة الوثائق، وتستطيع أنت تعديل عنوان دون إعادة تنسيق كل المستند.</p><p><b>التقييم:</b> المحتوى والبنية 25%، أدوات Word الصحيحة 30%، المراجعة وPDF 20%، تنظيم الملفات 15%، تفسير الاختيارات 10%. إذا الملف جميل لكنه غير قابل للتعديل أو ناقص بيانات، لا يحصل على درجة الإتقان.</p></section>
+<p class="mastery-check"><b>بعد الدرس:</b> تستطيع تحويل طلب عمل إلى مستندات، واختيار أداة مناسبة لكل جزء، واكتشاف الأخطاء وتصحيحها وتسليم مصدر ونسخة عرض.</p>
+<p class="course-sources">مرجع المراجعة: <a href="https://icdl.org/wp-content/uploads/ICDL-Documents-Syllabus-6.0.pdf">Documents Syllabus 6.0</a>؛ <a href="https://support.microsoft.com/word">مساعدة Word الرسمية</a>.</p>
+</section>
+<!-- COURSE-CONTENT-END -->
+    
+    <section class="card">
+      <div class="section-title">
+        <span class="n">02</span>
+        <div>
+          <small>خلاصة ثابتة للمراجعة في البيت</small>
+          <h2>خلاصة للمراجعة</h2>
+        </div>
+      </div>
+      <div class="visual">
+        <div class="board">
+          <h3>✦ اكتب وافتكر</h3>
+          <ul>
+            <li>Plan → Create → Format → Review → Export</li>
+            <li>الأداة تأتي بعد فهم المطلوب.</li>
+            <li>DOCX للتحرير • PDF للتسليم/المشاركة النهائية غالبًا.</li>
+            <li>Checklist قبل التسليم = أخطاء أقل.</li>
+          </ul>
+        </div>
+        
+      </div>
+    </section>
+    <section class="two" id="student-practice">
+      <div class="card">
+        <div class="section-title">
+          <span class="n">03</span>
+          <div>
+            <small>نفّذ بإيدك</small>
+            <h2>تطبيق داخل الحصة</h2>
+          </div>
+        </div>
+        <ol class="steps">
+          <li>أنشئ CV من صفحة واحدة ببيانات تجريبية.</li>
+          <li>أنشئ خطاب رسمي من صفحة واحدة.</li>
+          <li>بدّل الملفات مع زميل واعمل Review Checklist.</li>
+          <li>صدّر الملفين PDF.</li>
+        </ol><button class="reveal" onclick="toggleAnswer(this)">الإجابة النموذجية</button>
+        <div class="answer">
+          <b>الناتج النموذجي:</b> نفّذ البنود بالترتيب وتأكد أن كل خطوة أنت قادر تكررها على مثال مختلف بدون تقليد حرفي. إذا كانت النتيجة ملفًا، استخدم اسمًا واضحًا واحفظه في مجلد الدرس.
+        </div>
+      </div>
+      <div class="card homework">
+        <div class="section-title">
+          <span class="n">🏠</span>
+          <div>
+            <small>مرتبط بموضوع الدرس</small>
+            <h2>مشروع Documents النهائي</h2>
+          </div>
+        </div>
+        <ol class="steps">
+          <li>أنشئ CV من صفحة واحدة أو صفحتين كحد أقصى.</li>
+          <li>أنشئ خطاب تقديم Job/Application Letter مرتبطًا بالـCV.</li>
+          <li>استخدم تنسيقًا متسقًا وStyles للعناوين، واختبر تعديل النمط، ثم صدّر PDF نهائيًا.</li>
+          <li>أنشئ Folder باسم Documents_Project يحتوي DOCX + PDF لكل ملف.</li>
+          <li>أضف ملف ReadMe.txt يكتب فيه الطالب 5 مهارات Word استخدمها.</li>
+        </ol>
+        <div class="deliver">
+          <b>التسليم:</b> StudentName_Documents_Project.zip
+        </div>
+        <h3>معايير التقييم</h3>
+        <div class="rubric">
+          <span>المحتوى والبنية 25%</span><span>تنسيق Word 30%</span><span>المراجعة وPDF 20%</span><span>تنظيم الملفات 15%</span><span>شرح المهارات 10%</span>
+        </div><button class="reveal" onclick="toggleAnswer(this)">الناتج/الإجابة النموذجية للواجب</button>
+        <div class="answer">
+          CV وخطاب متناسقان، بلا مسافات يدوية مبالغ فيها، ملفات DOCX قابلة للتعديل وPDF مطابق، ومجلد منظم.
+        </div>
+      </div>
+    </section>
+    <section class="card" id="student-summary">
+      <div class="section-title">
+        <span class="n">04</span>
+        <div>
+          <small>قبل الامتحان أو المراجعة</small>
+          <h2>ملخص المذاكرة</h2>
+        </div>
+      </div>
+      <div class="summary-grid">
+        <div>
+          ✓ إتقان Word يعني حل مهمة، لا حفظ مكان زر.
+        </div>
+        <div>
+          ✓ خطط قبل التنفيذ ثم راجع قبل التصدير.
+        </div>
+        <div>
+          ✓ CV والخطاب أمثلة عملية تجمع مهارات الوحدة.
+        </div>
+      </div>
+      <h3>مصطلحات الدرس</h3>
+      <div class="vocab">
+        <div class="term">
+          <b>Requirements</b><br>
+          المتطلبات التي يجب أن يحققها المستند.
+        </div>
+        <div class="term">
+          <b>Consistency</b><br>
+          ثبات نمط التنسيق.
+        </div>
+        <div class="term">
+          <b>Review</b><br>
+          مراجعة المحتوى والتنسيق قبل التسليم.
+        </div>
+        <div class="term">
+          <b>Export</b><br>
+          إخراج نسخة بصيغة أخرى مثل PDF.
+        </div>
+        <div class="term">
+          <b>Deliverable</b><br>
+          الملف أو النتيجة المطلوب تسليمها.
+        </div>
+      </div>
+    </section>
+    <section class="card" id="student-quiz">
+      <div class="section-title">
+        <span class="n">05</span>
+        <div>
+          <small>حاول أولًا ثم افتح الإجابة</small>
+          <h2>اختيار من متعدد</h2>
+        </div>
+      </div>
+      <div class="qgrid">
+        <div class="q">
+          <h4>1. أي ترتيب أفضل للمشروع؟</h4>
+          <div class="choices">
+            <button class="choice" data-correct="false" onclick="checkChoice(this)">A — Format → Guess → Print</button><button class="choice" data-correct="true" onclick="checkChoice(this)">B — Plan → Create → Format → Review → Export</button><button class="choice" data-correct="false" onclick="checkChoice(this)">C — Print → Delete → Save</button><button class="choice" data-correct="false" onclick="checkChoice(this)">D — Copy → Paste فقط</button>
+          </div>
+          <div class="feedback"></div><button class="reveal" onclick="toggleAnswer(this)">الإجابة النموذجية</button>
+          <div class="answer">
+            <b>الإجابة:</b> Plan → Create → Format → Review → Export<br>
+            <b>السبب:</b> التخطيط والمراجعة جزء أساسي.
+          </div>
+        </div>
+        <div class="q">
+          <h4>2. PDF غالبًا مناسب لـ؟</h4>
+          <div class="choices">
+            <button class="choice" data-correct="true" onclick="checkChoice(this)">A — التسليم النهائي</button><button class="choice" data-correct="false" onclick="checkChoice(this)">B — تعديل المحتوى بكفاءة</button><button class="choice" data-correct="false" onclick="checkChoice(this)">C — تشغيل Windows</button><button class="choice" data-correct="false" onclick="checkChoice(this)">D — إنشاء Folder</button>
+          </div>
+          <div class="feedback"></div><button class="reveal" onclick="toggleAnswer(this)">الإجابة النموذجية</button>
+          <div class="answer">
+            <b>الإجابة:</b> التسليم النهائي<br>
+            <b>السبب:</b> PDF شائع للمشاركة النهائية.
+          </div>
+        </div>
+        <div class="q">
+          <h4>3. أداة المراجعة الأفضل؟</h4>
+          <div class="choices">
+            <button class="choice" data-correct="true" onclick="checkChoice(this)">A — Checklist واضحة</button><button class="choice" data-correct="false" onclick="checkChoice(this)">B — زيادة الألوان</button><button class="choice" data-correct="false" onclick="checkChoice(this)">C — حذف العناوين</button><button class="choice" data-correct="false" onclick="checkChoice(this)">D — تغيير الامتداد</button>
+          </div>
+          <div class="feedback"></div><button class="reveal" onclick="toggleAnswer(this)">الإجابة النموذجية</button>
+          <div class="answer">
+            <b>الإجابة:</b> Checklist واضحة<br>
+            <b>السبب:</b> Checklist تساعد على اكتشاف أخطاء متكررة.
+          </div>
+        </div>
+        <div class="q">
+          <h4>4. CV الجيد يجب أن يكون؟</h4>
+          <div class="choices">
+            <button class="choice" data-correct="false" onclick="checkChoice(this)">A — مزدحمًا قدر الإمكان</button><button class="choice" data-correct="true" onclick="checkChoice(this)">B — واضحًا ومتسقًا ومناسبًا للهدف</button><button class="choice" data-correct="false" onclick="checkChoice(this)">C — 10 صفحات للمبتدئ</button><button class="choice" data-correct="false" onclick="checkChoice(this)">D — كل سطر بلون مختلف</button>
+          </div>
+          <div class="feedback"></div><button class="reveal" onclick="toggleAnswer(this)">الإجابة النموذجية</button>
+          <div class="answer">
+            <b>الإجابة:</b> واضحًا ومتسقًا ومناسبًا للهدف<br>
+            <b>السبب:</b> الوضوح والاتساق أهم.
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="card">
+      <div class="section-title">
+        <span class="n">06</span>
+        <div>
+          <small>صح أم خطأ</small>
+          <h2>تثبيت المفاهيم</h2>
+        </div>
+      </div>
+      <div class="qgrid">
+        <div class="q">
+          <h4>1. إتقان Word يعني حل مهمة، لا حفظ مكان زر.</h4>
+          <div class="choices">
+            <button class="choice" data-correct="true" onclick="checkChoice(this)">صح</button><button class="choice" data-correct="false" onclick="checkChoice(this)">خطأ</button>
+          </div>
+          <div class="feedback"></div><button class="reveal" onclick="toggleAnswer(this)">الإجابة النموذجية</button>
+          <div class="answer">
+            <b>الإجابة:</b> صح<br>
+            العبارة تتفق مع الفكرة الأساسية في الدرس.
+          </div>
+        </div>
+        <div class="q">
+          <h4>2. يمكن إتقان هذا الدرس من غير أي تطبيق عملي.</h4>
+          <div class="choices">
+            <button class="choice" data-correct="false" onclick="checkChoice(this)">صح</button><button class="choice" data-correct="true" onclick="checkChoice(this)">خطأ</button>
+          </div>
+          <div class="feedback"></div><button class="reveal" onclick="toggleAnswer(this)">الإجابة النموذجية</button>
+          <div class="answer">
+            <b>الإجابة:</b> خطأ<br>
+            المهارات الرقمية تحتاج تطبيقًا فعليًا وليس قراءة فقط.
+          </div>
+        </div>
+        <div class="q">
+          <h4>3. من الأفضل مراجعة النتيجة النهائية قبل تسليمها أو استخدامها.</h4>
+          <div class="choices">
+            <button class="choice" data-correct="true" onclick="checkChoice(this)">صح</button><button class="choice" data-correct="false" onclick="checkChoice(this)">خطأ</button>
+          </div>
+          <div class="feedback"></div><button class="reveal" onclick="toggleAnswer(this)">الإجابة النموذجية</button>
+          <div class="answer">
+            <b>الإجابة:</b> صح<br>
+            المراجعة تكشف أخطاء المحتوى أو التنسيق أو الإعدادات.
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="card">
+      <div class="section-title">
+        <span class="n">07</span>
+        <div>
+          <small>أسئلة مقالية وتفسير</small>
+          <h2>اكتب بأسلوبك</h2>
+        </div>
+      </div>
+      <div class="qgrid">
+        <div class="q essay">
+          <h4>اشرح أهم فكرة في هذا الدرس بكلماتك، ثم اذكر مثالًا من الدراسة أو العمل.</h4>
+          <div class="writebox">
+            اكتب إجابتك هنا على ورقة/مذكرة أو جاوب شفهيًا قبل فتح النموذج…
+          </div><button class="reveal" onclick="toggleAnswer(this)">الإجابة النموذجية</button>
+          <div class="answer">
+            الإجابة النموذجية يجب أن تشرح فكرة أساسية من الدرس مثل: إتقان Word يعني حل مهمة، لا حفظ مكان زر.، ثم تربطها بموقف عملي واضح بدل تكرار التعريف فقط.
+          </div>
+        </div>
+        <div class="q essay">
+          <h4>لو زميل غاب عن الحصة، اكتب له خطوات مختصرة يبدأ بها لتطبيق مهارة أساسية من الدرس.</h4>
+          <div class="writebox">
+            اكتب إجابتك هنا على ورقة/مذكرة أو جاوب شفهيًا قبل فتح النموذج…
+          </div><button class="reveal" onclick="toggleAnswer(this)">الإجابة النموذجية</button>
+          <div class="answer">
+            إجابة نموذجية: يبدأ بقراءة الأهداف والملخص، ثم ينفذ التطبيق العملي بالترتيب. يمكن استخدام هذا المسار: أنشئ CV من صفحة واحدة ببيانات تجريبية. → أنشئ خطاب رسمي من صفحة واحدة. → بدّل الملفات مع زميل واعمل Review Checklist.. المهم ذكر خطوات قابلة للتنفيذ والتحقق من النتيجة.
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="card refs">
+      <div class="section-title">
+        <span class="n">↗</span>
+        <div>
+          <small>للمراجعة الإضافية</small>
+          <h2>مراجع وروابط موثوقة</h2>
+        </div>
+      </div><a href="https://icdl.org/workforce/documents-icdl-core/" target="_blank" rel="noopener">ICDL Documents</a><a href="https://support.microsoft.com/word" target="_blank" rel="noopener">Microsoft Word Help</a>
+    </section>
+    
+  </main>
+  <footer class="footer">
+    <div class="footerin">
+      <div>
+        <b>محمد الشوره</b><br>
+        <small>Computer Skills & Microsoft Office — MRECode • MRECode</small>
+      </div><a href="https://wa.me/201553668845" target="_blank" rel="noopener">واتساب: 01553668845</a>
+    </div>
+  </footer>
+  <nav class="mobile-nav">
+    <a href="MRECode_Student_Lesson_07_Word_Tables_Images_Mail_Merge_Output.html">الدرس السابق</a><span>8 / 16</span><a class="primary" href="MRECode_Student_Lesson_09_Excel_Cells_Data_Worksheets_Formatting.html">الدرس التالي</a>
+  </nav>
+  <script>
+  function toggleAnswer(btn){const a=btn.nextElementSibling;if(!a)return;a.classList.toggle('show');btn.textContent=a.classList.contains('show')?'إخفاء الإجابة النموذجية':'الإجابة النموذجية';}
+  function checkChoice(btn){const q=btn.closest('.q');if(!q||q.dataset.done==='1')return;q.dataset.done='1';const ok=btn.dataset.correct==='true';q.querySelectorAll('.choice').forEach(x=>{x.classList.add('locked');if(x.dataset.correct==='true')x.classList.add('correct')});if(!ok)btn.classList.add('wrong');const f=q.querySelector('.feedback');if(f){f.textContent=ok?'✓ إجابة صحيحة. يمكنك فتح الإجابة النموذجية لقراءة السبب.':'✗ الإجابة غير صحيحة. افتح الإجابة النموذجية واقرأ السبب.';f.className='feedback '+(ok?'ok':'bad')}}
+  </script>
+</body>
+</html>

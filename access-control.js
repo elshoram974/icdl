@@ -3,9 +3,45 @@
 
   const accessFile = 'course-access.json';
   const lessonPattern = /MRECode_Student_Lesson_(\d{2})_[^/]+\.html$/;
-  // Browsers block fetch() for file:// URLs. Keep this in sync with the
-  // default published list so opening index.html directly still works.
-  const localPreviewConfig = Object.freeze({ openLessons: [1, 2] });
+  // Local files provide the full downloaded course; web access uses the JSON schedule.
+  const localPreviewConfig = Object.freeze({
+  "openLessons": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16
+  ],
+  "lessonFiles": {
+    "10": "MRECode_Student_Lesson_10_Excel_Formulas_Functions_References.html",
+    "11": "MRECode_Student_Lesson_11_Excel_IF_COUNTIF_SUMIF_Sort_Filter.html",
+    "12": "MRECode_Student_Lesson_12_Excel_Charts_Output_Integrated_Project.html",
+    "13": "MRECode_Student_Lesson_13_PowerPoint_Slides_Structure_Visual_Design.html",
+    "14": "MRECode_Student_Lesson_14_PowerPoint_Objects_Charts_Effects_Delivery.html",
+    "15": "MRECode_Student_Lesson_15_Cyber_Security_Safe_Web_Data_Protection.html",
+    "16": "MRECode_Student_Lesson_16_AI_Essentials_Responsible_Generative_AI.html",
+    "01": "MRECode_Student_Lesson_01_ICDL_Introduction_Computers_Devices.html",
+    "02": "MRECode_Student_Lesson_02_Windows_Applications_Files_Storage.html",
+    "03": "MRECode_Student_Lesson_03_Networks_Web_Search_Online_Information.html",
+    "04": "MRECode_Student_Lesson_04_Email_Online_Communication_Calendar_Cloud.html",
+    "05": "MRECode_Student_Lesson_05_Word_Basics_Document_Creation_Editing.html",
+    "06": "MRECode_Student_Lesson_06_Word_Paragraphs_Lists_Styles_Page_Layout.html",
+    "07": "MRECode_Student_Lesson_07_Word_Tables_Images_Mail_Merge_Output.html",
+    "08": "MRECode_Student_Lesson_08_Word_Integrated_Project_Documents_Review.html",
+    "09": "MRECode_Student_Lesson_09_Excel_Cells_Data_Worksheets_Formatting.html"
+  }
+});
 
   document.documentElement.classList.add('access-checking');
 
@@ -24,6 +60,10 @@
       .mobile-nav[data-buttons="next"] { grid-template-columns: auto 1fr; }
       .mobile-nav[data-buttons="previous"] { grid-template-columns: 1fr auto; }
       .mobile-nav[data-buttons="none"] { grid-template-columns: 1fr; }
+      .complete-practice { border-right: 5px solid #2855d9; }
+      .complete-practice h3 { color: #203b8e; margin: 18px 0 7px; }
+      .complete-practice .step-check { background:#edf9f3; border:1px solid #bce5d1; border-radius:12px; padding:12px 14px; margin-top:14px; color:#15533d; }
+      .complete-practice .step-warn { background:#fff7df; border-right:4px solid #d69e00; border-radius:10px; padding:10px 12px; }
       @media (min-width: 761px) {
         .mobile-nav {
           position: fixed;
@@ -130,7 +170,9 @@
       if (currentLesson !== null && !openLessons.has(currentLesson)) {
         showUnavailable();
       } else {
-        if (currentLesson !== null) updateLessonNavigation(currentLesson, openLessons, config.lessonFiles);
+        if (currentLesson !== null) {
+          updateLessonNavigation(currentLesson, openLessons, config.lessonFiles);
+        }
         lockClosedLinks(openLessons);
       }
     } catch (error) {
