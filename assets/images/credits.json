@@ -1,0 +1,154 @@
+[
+ {
+  "key": "mouse",
+  "file": "mouse.jpg",
+  "title": "File:3-Tasten-Maus Microsoft.jpg",
+  "author": "Darkone",
+  "license": "CC BY-SA 2.5",
+  "source": "https://commons.wikimedia.org/wiki/File:3-Tasten-Maus_Microsoft.jpg"
+ },
+ {
+  "key": "router",
+  "file": "router.jpg",
+  "title": "File:D-Link DI-524.jpg",
+  "author": "Weihao Chiu @ Chinese Wikipedia",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:D-Link_DI-524.jpg"
+ },
+ {
+  "key": "cloud",
+  "file": "cloud.png",
+  "title": "File:Cloud computing.svg",
+  "author": "Sam Johnston",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Cloud_computing.svg"
+ },
+ {
+  "key": "keyboard",
+  "file": "keyboard.png",
+  "title": "File:Computer keyboard US.svg",
+  "author": "_Computer_keyboard_Danish_layout.svg: Mysid derivative work: Incnis Mrsi (talk)",
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Computer_keyboard_US.svg"
+ },
+ {
+  "key": "usbflash",
+  "file": "usbflash.jpg",
+  "title": "File:SanDisk-Cruzer-USB-4GB-ThumbDrive.jpg",
+  "author": "Evan-Amos",
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:SanDisk-Cruzer-USB-4GB-ThumbDrive.jpg"
+ },
+ {
+  "key": "hdmi",
+  "file": "hdmi.jpg",
+  "title": "File:HDMI-Connector.jpg",
+  "author": "Evan-Amos",
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:HDMI-Connector.jpg"
+ },
+ {
+  "key": "printer",
+  "file": "printer.jpg",
+  "title": "File:HP Laserjet 5 DN 1.jpg",
+  "author": "Thiemo Schuff",
+  "license": "CC BY-SA 3.0 de",
+  "source": "https://commons.wikimedia.org/wiki/File:HP_Laserjet_5_DN_1.jpg"
+ },
+ {
+  "key": "ram",
+  "file": "ram.jpg",
+  "title": "File:Swissbit 2GB PC2-5300U-555.jpg",
+  "author": "An-d",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Swissbit_2GB_PC2-5300U-555.jpg"
+ },
+ {
+  "key": "securitykey",
+  "file": "securitykey.jpg",
+  "title": "File:U2F Hardware Authentication Security Keys (Yubico Yubikey 4 and Feitian MultiPass FIDO) (42286852310).jpg",
+  "author": "Tony Webster from Minneapolis, Minnesota, United States",
+  "license": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:U2F_Hardware_Authentication_Security_Keys_(Yubico_Yubikey_4_and_Feitian_MultiPass_FIDO)_(42286852310).jpg"
+ },
+ {
+  "key": "usbc",
+  "file": "usbc.jpg",
+  "title": "File:USB-C plug, focus stacked.jpg",
+  "author": "Tomato86",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:USB-C_plug,_focus_stacked.jpg"
+ },
+ {
+  "key": "webcam",
+  "file": "webcam.jpg",
+  "title": "File:Logicool StreamCam (cropped).jpg",
+  "author": "Masahiko OHKUBO from Kobe, Japan",
+  "license": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Logicool_StreamCam_(cropped).jpg"
+ },
+ {
+  "key": "laptop",
+  "file": "laptop.jpg",
+  "title": "File:Laptop collage.jpg",
+  "author": "Top left: PremeditatedTop right: Tom PageBottom left and right: Maurizio Pesce",
+  "license": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Laptop_collage.jpg"
+ },
+ {
+  "key": "scanner",
+  "file": "scanner.jpg",
+  "title": "File:Epson V850 scanner open 20230920.jpg",
+  "author": "Santeri Viinamäki",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Epson_V850_scanner_open_20230920.jpg"
+ },
+ {
+  "key": "desktop",
+  "file": "desktop.png",
+  "title": "File:Desktop computer system diagram (English).svg",
+  "author": "Photograph: kjarrett on Flickr",
+  "license": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Desktop_computer_system_diagram_(English).svg"
+ },
+ {
+  "key": "cpu",
+  "file": "cpu.jpg",
+  "title": "File:Intel i9-14900KF CPU.jpg",
+  "author": "Pstrahl",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Intel_i9-14900KF_CPU.jpg"
+ },
+ {
+  "key": "phishing",
+  "file": "phishing.png",
+  "title": "File:Example bank phishing email.svg",
+  "author": "Original template by User:Isochrone, amended by User:Belbury",
+  "license": "CC BY 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Example_bank_phishing_email.svg"
+ },
+ {
+  "key": "pwmanager",
+  "file": "pwmanager.webp",
+  "title": "File:Bitwarden Desktop 2025.7.0 screenshot.webp",
+  "author": "Software: Bitwarden Inc.Screenshot: VulcanSphere",
+  "license": "GPLv3",
+  "source": "https://commons.wikimedia.org/wiki/File:Bitwarden_Desktop_2025.7.0_screenshot.webp"
+ },
+ {
+  "key": "ethernet",
+  "file": "ethernet.webp",
+  "title": "File:Ethernet connector.webp",
+  "author": "Wikideas1",
+  "license": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Ethernet_connector.webp"
+ },
+ {
+  "key": "ssd",
+  "file": "ssd.jpg",
+  "title": "File:NVMe SSd.jpg",
+  "author": "User5515",
+  "license": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:NVMe_SSd.jpg"
+ }
+]

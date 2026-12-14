@@ -2,7 +2,7 @@
   'use strict';
 
   const accessFile = 'course-access.json';
-  const lessonPattern = /MRECode_Student_Lesson_(\d{2})_[^/]+\.html$/;
+  const lessonPattern = /MRECode_Student_Lesson_(\d{2})_[^/]+?(?:\.html)?$/;
   // Local files provide the full downloaded course; web access uses the JSON schedule.
   const localPreviewConfig = Object.freeze({
   "openLessons": [
@@ -21,25 +21,59 @@
     13,
     14,
     15,
-    16
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33
   ],
   "lessonFiles": {
-    "10": "MRECode_Student_Lesson_10_Excel_Formulas_Functions_References.html",
-    "11": "MRECode_Student_Lesson_11_Excel_IF_COUNTIF_SUMIF_Sort_Filter.html",
-    "12": "MRECode_Student_Lesson_12_Excel_Charts_Output_Integrated_Project.html",
-    "13": "MRECode_Student_Lesson_13_PowerPoint_Slides_Structure_Visual_Design.html",
-    "14": "MRECode_Student_Lesson_14_PowerPoint_Objects_Charts_Effects_Delivery.html",
-    "15": "MRECode_Student_Lesson_15_Cyber_Security_Safe_Web_Data_Protection.html",
-    "16": "MRECode_Student_Lesson_16_AI_Essentials_Responsible_Generative_AI.html",
-    "01": "MRECode_Student_Lesson_01_ICDL_Introduction_Computers_Devices.html",
-    "02": "MRECode_Student_Lesson_02_Windows_Applications_Files_Storage.html",
-    "03": "MRECode_Student_Lesson_03_Networks_Web_Search_Online_Information.html",
-    "04": "MRECode_Student_Lesson_04_Email_Online_Communication_Calendar_Cloud.html",
-    "05": "MRECode_Student_Lesson_05_Word_Basics_Document_Creation_Editing.html",
-    "06": "MRECode_Student_Lesson_06_Word_Paragraphs_Lists_Styles_Page_Layout.html",
-    "07": "MRECode_Student_Lesson_07_Word_Tables_Images_Mail_Merge_Output.html",
-    "08": "MRECode_Student_Lesson_08_Word_Integrated_Project_Documents_Review.html",
-    "09": "MRECode_Student_Lesson_09_Excel_Cells_Data_Worksheets_Formatting.html"
+    "10": "MRECode_Student_Lesson_10_Word_Select_Copy_Font.html",
+    "11": "MRECode_Student_Lesson_11_Word_Paragraphs_Lists.html",
+    "12": "MRECode_Student_Lesson_12_Word_Styles_Page_Layout.html",
+    "13": "MRECode_Student_Lesson_13_Word_Tables_Pictures.html",
+    "14": "MRECode_Student_Lesson_14_Word_Mail_Merge_Print.html",
+    "15": "MRECode_Student_Lesson_15_Word_Project_CV.html",
+    "16": "MRECode_Student_Lesson_16_Word_Project_Letter_Delivery.html",
+    "17": "MRECode_Student_Lesson_17_Excel_Start_Cells_Data.html",
+    "18": "MRECode_Student_Lesson_18_Excel_Columns_Format_Sheets_Sort.html",
+    "19": "MRECode_Student_Lesson_19_Excel_Formulas_First.html",
+    "20": "MRECode_Student_Lesson_20_Excel_References_Functions.html",
+    "21": "MRECode_Student_Lesson_21_Excel_IF_COUNTIF_SUMIF.html",
+    "22": "MRECode_Student_Lesson_22_Excel_Sort_Filter_Validation.html",
+    "23": "MRECode_Student_Lesson_23_Excel_Project_Data_Summary.html",
+    "24": "MRECode_Student_Lesson_24_Excel_Charts_Printing.html",
+    "25": "MRECode_Student_Lesson_25_PowerPoint_Start_Slides.html",
+    "26": "MRECode_Student_Lesson_26_PowerPoint_Design_Master_Pictures.html",
+    "27": "MRECode_Student_Lesson_27_PowerPoint_Tables_Charts_Shapes.html",
+    "28": "MRECode_Student_Lesson_28_PowerPoint_Effects_Delivery.html",
+    "29": "MRECode_Student_Lesson_29_Security_Threats_Phishing.html",
+    "30": "MRECode_Student_Lesson_30_Security_Passwords_Backup.html",
+    "31": "MRECode_Student_Lesson_31_AI_Basics_Uses.html",
+    "32": "MRECode_Student_Lesson_32_AI_Prompt_Verify.html",
+    "33": "MRECode_Student_Lesson_33_AI_Tools_By_Field.html",
+    "01": "MRECode_Student_Lesson_01_Computer_And_Parts.html",
+    "02": "MRECode_Student_Lesson_02_Mouse_Keyboard_Ports_Power.html",
+    "03": "MRECode_Student_Lesson_03_Windows_Desktop_Apps_Settings.html",
+    "04": "MRECode_Student_Lesson_04_Files_Folders.html",
+    "05": "MRECode_Student_Lesson_05_Network_Internet_Browser.html",
+    "06": "MRECode_Student_Lesson_06_Search_Evaluate_Download.html",
+    "07": "MRECode_Student_Lesson_07_Email.html",
+    "08": "MRECode_Student_Lesson_08_Calendar_Cloud_Teams.html",
+    "09": "MRECode_Student_Lesson_09_Word_Start_Typing_Save.html"
   }
 });
 
@@ -99,13 +133,13 @@
   }
 
   function showUnavailable() {
-    document.title = 'الدرس غير متاح';
+    document.title = 'الحصة غير متاحة';
     document.body.innerHTML = `
       <main style="min-height:100vh;display:grid;place-items:center;padding:24px;background:#f5f7fb;font-family:Segoe UI,Tahoma,Arial;text-align:center;color:#172033">
         <section style="max-width:500px;background:#fff;padding:32px;border-radius:20px;box-shadow:0 14px 38px rgba(20,34,66,.08)">
-          <div style="font-size:42px">🔒</div><h1>الدرس غير متاح الآن</h1>
-          <p>هذا الدرس لم يتم فتحه بعد. ارجع إلى قائمة الدروس أو تواصل مع المدرّس.</p>
-          <a href="index.html" style="display:inline-block;margin-top:10px;padding:10px 16px;border-radius:10px;background:#2855d9;color:#fff;text-decoration:none;font-weight:700">قائمة الدروس</a>
+          <div style="font-size:42px">🔒</div><h1>الحصة غير متاحة الآن</h1>
+          <p>هذه الحصة لم تُفتح بعد. ارجع إلى قائمة الحصص أو تواصل مع المدرّس.</p>
+          <a href="index.html" style="display:inline-block;margin-top:10px;padding:10px 16px;border-radius:10px;background:#2855d9;color:#fff;text-decoration:none;font-weight:700">قائمة الحصص</a>
         </section>
       </main>`;
   }
@@ -140,14 +174,14 @@
 
     if (previousLesson) {
       previousLink.href = lessonFiles[String(previousLesson).padStart(2, '0')];
-      previousLink.textContent = 'الدرس السابق';
+      previousLink.textContent = 'الحصة السابقة';
     } else {
       previousLink.remove();
     }
 
     if (nextLesson) {
       nextLink.href = lessonFiles[String(nextLesson).padStart(2, '0')];
-      nextLink.textContent = 'الدرس التالي';
+      nextLink.textContent = 'الحصة التالية';
     } else {
       nextLink.remove();
     }
